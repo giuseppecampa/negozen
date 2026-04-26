@@ -15,13 +15,12 @@ export const TENANT_ROUTES = {
 } as const
 
 export const ROUTES = {
+  ADMIN_ITEMS: (slug: string) => `/${slug}${TENANT_ROUTES.ADMIN_ITEMS}`,
+  ANONYMOUS_HOME: (slug: string) => `/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}`,
   HOME: "/",
-  NEGOZEN_ADMIN_ITEMS: (slug: string) => `/${slug}${TENANT_ROUTES.ADMIN_ITEMS}`,
-  NEGOZEN_ANONYMOUS_HOME: (slug: string) => `/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}`,
-  NEGOZEN_HOME: "",
-  NEGOZEN_INVITE: (slug: string, token: string) => `/${slug}/invite/${token}`,
-  NEGOZEN_OWNER_TENANT: (id: string) => `/owner/tenants/${id}`,
-  NEGOZEN_OWNER_TENANT_CACHE: (id: string) => `/owner/tenants/${id}/cache`,
-  NEGOZEN_OWNER_TENANTS: "/owner/tenants",
-  NEGOZEN_OWNER_TENANTS_CREATE: "/owner/tenants/create",
+  INVITE: (slug: string, token: string) => `/${slug}/invite/${token}`,
+  OWNER_TENANT: (id: string) => `/owner/tenants/${id}`,
+  OWNER_TENANT_CACHE: (id: string) => `/owner/tenants/${id}/cache`,
+  OWNER_TENANTS: "/owner/tenants",
+  OWNER_TENANTS_CREATE: "/owner/tenants/create",
 } as const

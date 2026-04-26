@@ -17,7 +17,7 @@ async function Tenants() {
           buttonVariants({ variant: "outline" }),
           "border-foreground! flex h-auto min-h-30 w-full flex-col gap-2 border-dashed"
         )}
-        href={ROUTES.NEGOZEN_OWNER_TENANTS_CREATE}
+        href={ROUTES.OWNER_TENANTS_CREATE}
       >
         <CirclePlus className="size-8" strokeWidth={1} />
         {"Crea tenant"}

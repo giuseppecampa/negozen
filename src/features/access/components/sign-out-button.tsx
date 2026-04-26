@@ -18,7 +18,7 @@ function SignOutButton({ slug }: { slug?: string }) {
           fetchOptions: {
             onSuccess: () => {
               window.location.replace(
-                slug ? `/${locale}/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}` : ROUTES.NEGOZEN_HOME
+                slug ? `/${locale}/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}` : ROUTES.HOME
               )
             },
           },

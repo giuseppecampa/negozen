@@ -26,7 +26,7 @@ export async function redirectAfterAccess(revalidate?: boolean) {
   }
 
   if (personType === "OWNER") {
-    redirect({ href: `${ROUTES.NEGOZEN_OWNER_TENANTS}?welcome=1`, locale })
+    redirect({ href: `${ROUTES.OWNER_TENANTS}?welcome=1`, locale })
   }
 
   if (personType === "ADMIN") {

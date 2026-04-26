@@ -39,7 +39,7 @@ export async function createTenant(values: CreateTenantOutput) {
   }
 
   updateTag(TAGS.TENANTS)
-  redirect({ href: `${ROUTES.NEGOZEN_OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
+  redirect({ href: `${ROUTES.OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
 }
 
 export async function updateTenant(values: UpdateTenantOutput) {
@@ -57,7 +57,7 @@ export async function updateTenant(values: UpdateTenantOutput) {
 
   updateTag(TAGS.TENANTS)
   updateTag(TAGS.TENANT(parsed.data.slug))
-  redirect({ href: `${ROUTES.NEGOZEN_OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
+  redirect({ href: `${ROUTES.OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
 }
 
 export async function setTenantIsActive(tenantId: string, isActive: boolean) {
@@ -95,7 +95,7 @@ export async function createTenantInvite(tenantId: string) {
     select: { token: true },
   })
 
-  return { inviteUrl: ROUTES.NEGOZEN_INVITE(slug, token) }
+  return { inviteUrl: ROUTES.INVITE(slug, token) }
 }
 
 export async function acceptTenantInvite(token: string) {

@@ -49,7 +49,7 @@ export async function queryTenants() {
 export const requireTenant = cache(async function () {
   const tenant = await cachedTenant(await getTenantSlug())
   if (!tenant) {
-    redirect({ href: ROUTES.NEGOZEN_HOME, locale: await getLocale() })
+    redirect({ href: ROUTES.HOME, locale: await getLocale() })
   }
   return tenant as Tenant
 })

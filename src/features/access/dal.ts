@@ -21,7 +21,7 @@ export const requireUser = cache(async function () {
 export const requirePlatformOwner = cache(async function () {
   const user = await requireUser()
   if (user.role !== UserRole.PLATFORM_OWNER) {
-    redirect({ href: ROUTES.NEGOZEN_HOME, locale: await getLocale() })
+    redirect({ href: ROUTES.HOME, locale: await getLocale() })
   }
   return user
 })

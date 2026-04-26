@@ -53,21 +53,21 @@ function TenantCard(props: TenantCardProps) {
         </Button>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
-          href={ROUTES.NEGOZEN_OWNER_TENANT_CACHE(tenant.id)}
+          href={ROUTES.OWNER_TENANT_CACHE(tenant.id)}
         >
           {"Cache"}
           <RefreshCw />
         </Link>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
-          href={ROUTES.NEGOZEN_OWNER_TENANT(tenant.id)}
+          href={ROUTES.OWNER_TENANT(tenant.id)}
         >
           {"Impostazioni"}
           <Settings />
         </Link>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
-          href={`${ROUTES.NEGOZEN_ADMIN_ITEMS(tenant.slug)}?welcome=1`}
+          href={`${ROUTES.ADMIN_ITEMS(tenant.slug)}?welcome=1`}
           rel="noopener noreferrer"
           target="_blank"
         >
