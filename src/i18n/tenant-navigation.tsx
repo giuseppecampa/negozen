@@ -8,7 +8,7 @@ import { useTenantProvider } from "@/providers/tenant.provider"
 
 function useTenantBase() {
   const slug = useTenantProvider()
-  return `/negozen/${slug}` // TODO: remove "/negozen" for after project migration (negozen.it/[locale]/[tenant])
+  return `/${slug}`
 }
 
 function useTenantRouter() {

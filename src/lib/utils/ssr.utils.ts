@@ -10,11 +10,6 @@ export function extractTenantSlug(pathname: string) {
   if ((routing.locales as readonly string[]).includes(segments[idx] ?? "")) {
     idx++
   }
-  // TODO: remove this for after project migration (negozen.it/[locale]/[slug])
-  for (const seg of ["negozen"]) {
-    if (segments[idx] !== seg) return ""
-    idx++
-  }
   return segments[idx] ?? ""
 }
 

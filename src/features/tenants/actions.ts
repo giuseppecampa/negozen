@@ -174,7 +174,7 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
 
   updateTag(TAGS.TENANT_CUSTOMERS(tenant.id))
   updateTag(TAGS.TENANT_MEMBER(tenant.id, user.id))
-  revalidatePath(`/negozen/${tenant.slug}${TENANT_ROUTES.USER_SETTINGS}`)
+  revalidatePath(`/${tenant.slug}${TENANT_ROUTES.USER_SETTINGS}`)
 
   const t = await getTranslations("actions.tenants")
   return { success: t("membershipRequested") }

@@ -103,7 +103,7 @@ export async function resetCartFromOrder(orderId: string) {
     return createActionError(error)
   }
 
-  revalidatePath(`/negozen/${tenant.slug}`, "layout")
+  revalidatePath(`/${tenant.slug}`, "layout")
   tenantRedirect({
     locale: await getLocale(),
     path: TENANT_ROUTES.USER_CART,

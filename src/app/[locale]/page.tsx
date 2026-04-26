@@ -1,29 +1,49 @@
-import Image from "next/image"
+import { ExternalLink } from "lucide-react"
+import { Suspense } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { Heading } from "@/components/ui/heading"
+import { Loader } from "@/components/ui/loader"
+import { ModeToggle } from "@/components/ui/mode-toggle"
 import { ROUTES } from "@/constants/routes.constants"
+import { queryTenants } from "@/features/tenants/queries"
 import { Link } from "@/i18n/navigation"
+import { cn } from "@/utils/tailwind.utils"
+
+async function Tenants() {
+  const tenants = await queryTenants()
+  return (
+    <ul className="flex gap-3">
+      {tenants.map((tenant) => (
+        <Link
+          className={cn(buttonVariants({ size: "sm" }), "gap-2 rounded-full")}
+          href={ROUTES.NEGOZEN_ANONYMOUS_HOME(tenant.slug)}
+          key={tenant.id}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {tenant.name}
+          <ExternalLink />
+        </Link>
+      ))}
+    </ul>
+  )
+}
 
 export default function () {
   return (
-    <div className="bg-background flex h-svh flex-col items-center justify-center gap-8">
-      <Link
-        className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-        href={ROUTES.SHOWCASES}
-      >
-        <Image
-          alt="GC"
-          className="cursor-pointer self-center transition-transform duration-300 hover:scale-110"
-          height={64}
-          priority
-          src="/images/gc.svg"
-          width={64}
-        />
-      </Link>
-      <div className="absolute right-8 bottom-8 flex items-center gap-4">
-        <Link className={buttonVariants({ variant: "outline" })} href={ROUTES.NEGOZEN_HOME}>
+    <div className="bg-background flex h-svh flex-col items-center justify-center gap-16">
+      <div className="absolute top-2 right-2">
+        <ModeToggle />
+      </div>
+      <div className="flex flex-col items-center gap-8">
+        <Heading as="h1" variant="hero">
           {"Negozen"}
-        </Link>
+        </Heading>
+        <Heading as="h2">{"Il tuo negozio online, senza stress."}</Heading>
+        <Suspense fallback={<Loader />}>
+          <Tenants />
+        </Suspense>
       </div>
     </div>
   )

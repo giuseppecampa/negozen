@@ -22,7 +22,7 @@ export async function redirectAfterAccess(revalidate?: boolean) {
   ])
 
   if (revalidate) {
-    revalidatePath(`/${locale}/negozen/${slug}`, "layout") // TODO: remove "/negozen" for after project migration (negozen.it/[locale]/[tenant])
+    revalidatePath(`/${locale}/${slug}`, "layout")
   }
 
   if (personType === "OWNER") {
