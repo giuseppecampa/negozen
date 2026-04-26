@@ -1,0 +1,112 @@
+"use client"
+
+import { Copy, ExternalLink, RefreshCw, Settings } from "lucide-react"
+import { toast } from "sonner"
+
+import { Button, buttonVariants } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
+import { ROUTES } from "@/constants/routes.constants"
+import { Tenant } from "@/generated/prisma/browser"
+import { Link } from "@/i18n/navigation"
+import { cn } from "@/utils/tailwind.utils"
+
+import { createTenantInvite } from "../actions"
+import { TenantActiveToggle } from "./tenant-active-toggle"
+
+type TenantCardProps = {
+  className?: string
+  tenant: Omit<Tenant, "createdAt" | "updatedAt">
+}
+
+function TenantCard(props: TenantCardProps) {
+  const { className, tenant } = props
+
+  async function handleInvite() {
+    toast.promise(createTenantInvite(tenant.id), {
+      error: "Errore nella creazione dell’invito",
+      loading: "Creazione dell’invito in corso...",
+      success: async (invite) => {
+        if (invite.inviteUrl) {
+          const fullUrl = `${window.location.origin}${invite.inviteUrl}`
+          await navigator.clipboard.writeText(fullUrl)
+          return "Link di invito copiato negli appunti"
+        }
+        return "Errore nella creazione dell'invito"
+      },
+    })
+  }
+
+  return (
+    <Card className={cn("w-full py-3", className)}>
+      <CardHeader className="gap-0 px-3">
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle>{tenant.name}</CardTitle>
+          <TenantActiveToggle isActive={!!tenant.isActive} tenantId={tenant.id} />
+        </div>
+        <CardDescription className="font-mono text-sm">{tenant.id}</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center justify-end gap-3 px-3">
+        <Button className="mr-auto gap-2" onClick={handleInvite} size="sm">
+          <Copy />
+          {"Invita admin"}
+        </Button>
+        <Link
+          className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
+          href={ROUTES.NEGOZEN_OWNER_TENANT_CACHE(tenant.id)}
+        >
+          {"Cache"}
+          <RefreshCw />
+        </Link>
+        <Link
+          className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
+          href={ROUTES.NEGOZEN_OWNER_TENANT(tenant.id)}
+        >
+          {"Impostazioni"}
+          <Settings />
+        </Link>
+        <Link
+          className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
+          href={`${ROUTES.NEGOZEN_ADMIN_ITEMS(tenant.slug)}?welcome=1`}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {"Admin"}
+          <ExternalLink />
+        </Link>
+      </CardContent>
+    </Card>
+  )
+}
+
+function TenantCardSkeleton() {
+  return (
+    <Card className="w-full py-3">
+      <CardHeader className="gap-1 px-3">
+        <div className="flex items-center justify-between gap-2">
+          <Skeleton className="h-6 w-40" />
+          <Skeleton className="size-9 rounded-md" />
+        </div>
+        <Skeleton className="h-4 w-56" />
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center justify-end gap-3 px-3">
+        <Skeleton className="mr-auto h-8 w-28 rounded-md" />
+        <Skeleton className="h-8 w-20 rounded-full" />
+        <Skeleton className="h-8 w-28 rounded-full" />
+        <Skeleton className="h-8 w-20 rounded-full" />
+      </CardContent>
+    </Card>
+  )
+}
+
+function TenantsSkeleton() {
+  return (
+    <>
+      {Array.from({ length: 6 }).map((_, index) => (
+        <TenantCardSkeleton key={index} />
+      ))}
+    </>
+  )
+}
+
+export { TenantCard, TenantCardSkeleton, TenantsSkeleton }

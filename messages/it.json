@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Next.js Boilerplate",
+    "description": "Realizzato per supportare lo sviluppo di applicazioni Next.js"
+  },
+  "actions": {
+    "errors": {
+      "generic": "Si è verificato un errore temporaneo, per favore riprova più tardi.",
+      "validation": "Errore di validazione, per favore ricontrolla i campi."
+    },
+    "auth": {
+      "profileUpdated": "Profilo aggiornato"
+    },
+    "cache": {
+      "tagInvalidated": "Tag {tag} invalidato"
+    },
+    "tenants": {
+      "invalidInvite": "Il link di invito non è valido o è scaduto.",
+      "loginRequired": "Devi effettuare l’accesso per accettare l’invito.",
+      "membershipRequested": "Richiesta inviata",
+      "slugAlreadyExists": "Lo slug è già in uso"
+    },
+    "items": {
+      "duplicateName": "Esiste già un articolo con questo nome.",
+      "imageRemoved": "Immagine rimossa"
+    }
+  },
+  "components": {
+    "Dialog": {
+      "confirm": {
+        "titleConfirm": "Confermo",
+        "titleCancel": "Annulla"
+      },
+      "error": {
+        "description": "Si è verificato un errore temporaneo. Si prega di riprovare più tardi.",
+        "title": "Attenzione",
+        "titleConfirm": "Ok"
+      }
+    },
+    "InputAutocomplete": {
+      "noSuggestions": "Nessun suggerimento trovato",
+      "placeholder": "Digita.."
+    },
+    "InputDate": {
+      "placeholder": "Seleziona data"
+    },
+    "InputFile": {
+      "title": "Trascina qui un file",
+      "or": "oppure",
+      "browse": "Clicca per sfogliare"
+    },
+    "InputPassword": {
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password"
+    },
+    "InputSelect": {
+      "noOptions": "Nessun elemento trovato",
+      "placeholder": "Seleziona",
+      "placeholderSearch": "Cerca.."
+    },
+    "InputText": {
+      "placeholder": "Digita.."
+    },
+    "InputTextarea": {
+      "placeholder": "Digita.."
+    },
+    "Table": {
+      "noResults": "Nessun risultato trovato",
+      "rowSelection": "{count} righe selezionate",
+      "pagination": "{pageIndex} di {totalPages} pagine"
+    }
+  },
+  "enums": {
+    "OrderStatus": {
+      "ACCEPTED": "Accettato",
+      "CLOSED": "Completato",
+      "OPEN": "In attesa",
+      "REJECTED": "Rifiutato"
+    },
+    "TenantMemberStatus": {
+      "APPROVED": "Approvato",
+      "REQUESTING": "In attesa"
+    }
+  },
+  "pages": {
+    "Error": {
+      "message": "Si è verificato un errore temporaneo, ci scusiamo per il disagio",
+      "home": "Torna alla home"
+    }
+  },
+  "zod": {
+    "invalid": {
+      "date": "Data non valida",
+      "dateRange": "Data fuori dall’intervallo consentito",
+      "decimal": "Massimo 2 cifre decimali",
+      "integer": "Intero non valido",
+      "email": "E-mail non valida",
+      "number": "Numero non valido",
+      "percentage": "Percentuale non valida",
+      "phone": "Telefono non valido",
+      "price": "Prezzo non valido",
+      "taxCode": "Codice fiscale non valido",
+      "vatCode": "Codice IVA non valido"
+    },
+    "required": {
+      "_": "Campo obbligatorio",
+      "date": "Data obbligatoria",
+      "integer": "Intero obbligatorio",
+      "email": "E-mail obbligatoria",
+      "number": "Numero obbligatorio",
+      "phone": "Telefono obbligatorio",
+      "taxCode": "Codice fiscale obbligatorio",
+      "vatCode": "Codice IVA obbligatorio"
+    }
+  }
+}

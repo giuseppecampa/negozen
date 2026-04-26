@@ -1,0 +1,83 @@
+"use client"
+
+import { User } from "better-auth"
+import { ArrowLeft } from "lucide-react"
+import { useSearchParams, useSelectedLayoutSegments } from "next/navigation"
+import React from "react"
+
+import { AppHeader } from "@/components/app/app-header"
+import { AppNavigator } from "@/components/app/app-navigator"
+import { BackLink } from "@/components/ui/back-link"
+import { ModeToggle } from "@/components/ui/mode-toggle"
+import { Text } from "@/components/ui/text"
+import { SignOutButton } from "@/features/access/components/sign-out-button"
+import { PersonType } from "@/features/tenants/queries"
+import { Tenant } from "@/generated/prisma/browser"
+import { cn } from "@/utils/tailwind.utils"
+
+type AppScreenProps = React.PropsWithChildren<{
+  personType: PersonType
+  tenant?: Tenant
+  user?: User
+}>
+
+function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
+  const segments = useSelectedLayoutSegments()
+  const searchParams = useSearchParams()
+  const l1Segment = segments.slice(-1)[0]
+  const l2Segment = segments.slice(-2)[0]
+  const withDoubleHeader = l1Segment === "items"
+  const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
+  const withNavigator = l1Segment !== "invite"
+  return (
+    <>
+      <AppHeader
+        tenant={tenant}
+        user={user}
+        withBack={withBack}
+        withDoubleHeader={withDoubleHeader}
+      />
+      <main
+        className={cn({
+          "mb-footer": withNavigator,
+          "mt-[calc(2*var(--header-height))]": withDoubleHeader,
+          "mt-header": !withDoubleHeader,
+        })}
+      >
+        {children}
+      </main>
+      {withNavigator && <AppNavigator personType={personType} />}
+    </>
+  )
+}
+
+function AppOwnerScreen({ children }: React.PropsWithChildren) {
+  const segments = useSelectedLayoutSegments()
+  const searchParams = useSearchParams()
+  const l2Segment = segments.slice(-2)[0]
+  const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
+  return (
+    <div className="bg-background flex min-h-svh flex-col">
+      <header className="glass fixed top-0 z-40 w-full gap-1">
+        <div className="h-header flex items-center justify-between gap-3 p-2">
+          <BackLink
+            className={cn(
+              "overflow-hidden transition-all duration-300 ease-in-out",
+              withBack ? "w-9 opacity-100" : "-ml-3 w-0 opacity-0"
+            )}
+            size="icon"
+            variant="ghost"
+          >
+            <ArrowLeft className="size-5" />
+          </BackLink>
+          <Text className="grow">{"Negozen Owner"}</Text>
+          <SignOutButton />
+          <ModeToggle />
+        </div>
+      </header>
+      <div className="mt-header">{children}</div>
+    </div>
+  )
+}
+
+export { AppOwnerScreen, AppScreen }

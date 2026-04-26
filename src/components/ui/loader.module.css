@@ -1,0 +1,124 @@
+.loaderSimple > span {
+  width: 8%;
+  height: 24%;
+  position: absolute;
+  left: 46%;
+  top: 39%;
+  opacity: 0;
+  border-radius: 50px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+  animation: fadeLoading 1s linear infinite;
+}
+.loaderSimple > span:nth-child(1) {
+  transform: rotate(0deg) translate(0, -130%);
+  animation-delay: 0s;
+}
+.loaderSimple > span:nth-child(2) {
+  transform: rotate(30deg) translate(0, -130%);
+  animation-delay: -1.1s;
+}
+.loaderSimple > span:nth-child(3) {
+  transform: rotate(60deg) translate(0, -130%);
+  animation-delay: -1s;
+}
+.loaderSimple > span:nth-child(4) {
+  transform: rotate(90deg) translate(0, -130%);
+  animation-delay: -0.9s;
+}
+.loaderSimple > span:nth-child(5) {
+  transform: rotate(120deg) translate(0, -130%);
+  animation-delay: -0.8s;
+}
+.loaderSimple > span:nth-child(6) {
+  transform: rotate(150deg) translate(0, -130%);
+  animation-delay: -0.7s;
+}
+.loaderSimple > span:nth-child(7) {
+  transform: rotate(180deg) translate(0, -130%);
+  animation-delay: -0.6s;
+}
+.loaderSimple > span:nth-child(8) {
+  transform: rotate(210deg) translate(0, -130%);
+  animation-delay: -0.5s;
+}
+.loaderSimple > span:nth-child(9) {
+  transform: rotate(240deg) translate(0, -130%);
+  animation-delay: -0.4s;
+}
+.loaderSimple > span:nth-child(10) {
+  transform: rotate(270deg) translate(0, -130%);
+  animation-delay: -0.3s;
+}
+.loaderSimple > span:nth-child(11) {
+  transform: rotate(300deg) translate(0, -130%);
+  animation-delay: -0.2s;
+}
+.loaderSimple > span:nth-child(12) {
+  transform: rotate(330deg) translate(0, -130%);
+  animation-delay: -0.1s;
+}
+
+.loaderPro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 6rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+.loaderPro:before,
+.loaderPro:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  animation: pulsOut 2s ease-in-out infinite;
+  filter: drop-shadow(
+    0 0 0.5rem color-mix(in srgb, var(--loader) 75%, transparent)
+  );
+}
+.loaderPro:before {
+  width: 100%;
+  padding-bottom: 100%;
+  box-shadow: inset 0 0 0 0.5rem var(--loader);
+  animation-name: pulsIn;
+}
+.loaderPro:after {
+  width: calc(100% - 1rem);
+  padding-bottom: calc(100% - 1rem);
+  box-shadow: 0 0 0 0 var(--loader);
+}
+
+@keyframes fadeLoading {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes pulsIn {
+  0% {
+    box-shadow: inset 0 0 0 0.5rem var(--loader);
+    opacity: 1;
+  }
+  50%,
+  100% {
+    box-shadow: inset 0 0 0 0 var(--loader);
+    opacity: 0;
+  }
+}
+
+@keyframes pulsOut {
+  0%,
+  50% {
+    box-shadow: 0 0 0 0 var(--loader);
+    opacity: 0;
+  }
+  100% {
+    box-shadow: 0 0 0 0.5rem var(--loader);
+    opacity: 1;
+  }
+}

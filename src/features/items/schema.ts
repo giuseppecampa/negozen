@@ -1,0 +1,94 @@
+import z from "zod"
+
+import { Item } from "@/generated/prisma/client"
+import { computeEffectivePrice } from "@/utils/basic.utils"
+import { znum } from "@/utils/input.utils"
+import { safeField } from "@/utils/safety.utils"
+
+export type CreateItemInput = z.input<typeof createItemSchema>
+export type CreateItemOutput = z.output<typeof createItemSchema>
+export type DeleteItemInput = z.input<typeof deleteItemSchema>
+export type DeleteItemOutput = z.output<typeof deleteItemSchema>
+export type UpdateItemInput = z.input<typeof updateItemSchema>
+export type UpdateItemOutput = z.output<typeof updateItemSchema>
+
+export const createItemSchema = z.object({
+  available: z.boolean(),
+  brand: z.string().trim().min(1, "Digita la marca dell’articolo"),
+  category: z.string().trim().min(1, "Digita la categoria dell’articolo"),
+  description: z.string(),
+  discount: z.preprocess(
+    znum,
+    z.coerce
+      .number()
+      .min(0, "zod.invalid.percentage")
+      .max(100, "zod.invalid.percentage")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+  ),
+  image: z.instanceof(File).optional(),
+  name: z.string().trim().min(1, "Digita il nome dell’articolo"),
+  packagingSize: z.preprocess(
+    znum,
+    z.coerce.number().int("zod.invalid.integer").min(1, "Almeno 1 pezzo").optional()
+  ),
+  price: z.preprocess(
+    znum,
+    z.coerce
+      .number("Digita il prezzo dell’articolo")
+      .min(0, "zod.invalid.price")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+  ),
+  vat: z.preprocess(
+    znum,
+    z.coerce
+      .number()
+      .min(0, "zod.invalid.percentage")
+      .max(100, "zod.invalid.percentage")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+  ),
+})
+
+export const deleteItemSchema = z.object({ id: z.string().min(1) })
+
+export const updateItemSchema = createItemSchema.extend(deleteItemSchema.shape)
+
+export const itemAdapter = {
+  toData: (
+    values: CreateItemInput
+  ): Omit<Item, "createdAt" | "id" | "imagePublicId" | "imageUrl" | "tenantId" | "updatedAt"> => {
+    const shape = createItemSchema.shape
+    const parsedValues = {
+      available: safeField(shape.available, values.available, values.available),
+      brand: safeField(shape.brand, values.brand, values.brand),
+      category: safeField(shape.category, values.category, values.category),
+      description: safeField(shape.description, values.description, values.description),
+      discount: safeField(shape.discount, values.discount, null) ?? null,
+      name: safeField(shape.name, values.name, values.name),
+      packagingSize: safeField(shape.packagingSize, values.packagingSize, 1) ?? 1,
+      price: safeField(shape.price, values.price, null) ?? null,
+      vat: safeField(shape.vat, values.vat, null) ?? null,
+    }
+    return {
+      ...parsedValues,
+      effectivePrice: computeEffectivePrice(
+        parsedValues.price ?? null,
+        parsedValues.discount ?? null
+      ),
+    }
+  },
+  toForm: (item: Item): UpdateItemInput => ({
+    available: item.available,
+    brand: item.brand,
+    category: item.category,
+    description: item.description ?? "",
+    discount: item.discount?.toString() ?? "",
+    id: item.id,
+    name: item.name,
+    packagingSize: item.packagingSize.toString(),
+    price: item.price?.toString() ?? "",
+    vat: item.vat?.toString() ?? "",
+  }),
+}

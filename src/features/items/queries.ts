@@ -1,0 +1,163 @@
+import "server-only"
+import { cacheTag } from "next/cache"
+
+import prisma from "@/clients/prisma.client"
+import { TAGS } from "@/constants/tag.constants"
+import { Prisma, Tenant } from "@/generated/prisma/client"
+
+import { canSeePrices, requireTenant } from "../tenants/queries"
+import { getFilterValues, getSortingValues, ItemsSearchParams } from "./parsers"
+
+async function cachedItems(searchParams: ItemsSearchParams, tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEMS(tenant.id))
+  const q = searchParams.q.trim()
+  const onlyAvailable = getFilterValues(searchParams, "onlyAvailable").length > 0
+  const onlyDiscounted = getFilterValues(searchParams, "onlyDiscounted").length > 0
+  const brands = getFilterValues(searchParams, "brand")
+  const categories = getFilterValues(searchParams, "category")
+  const where: Prisma.ItemWhereInput = {
+    tenantId: tenant.id,
+    ...(onlyAvailable && { available: true }),
+    ...(brands.length > 0 && { brand: { in: brands } }),
+    ...(categories.length > 0 && { category: { in: categories } }),
+    ...(onlyDiscounted && { discount: { gt: 0 } }),
+    ...(q && {
+      OR: [
+        { brand: { contains: q, mode: Prisma.QueryMode.insensitive } },
+        { name: { contains: q, mode: Prisma.QueryMode.insensitive } },
+        { category: { contains: q, mode: Prisma.QueryMode.insensitive } },
+      ],
+    }),
+  }
+  const [rows, totalCount] = await Promise.all([
+    prisma.item.findMany({
+      orderBy: getSortingValues(searchParams),
+      skip: searchParams.pageIndex * searchParams.pageSize,
+      take: searchParams.pageSize,
+      where,
+    }),
+    prisma.item.count({ where }),
+  ])
+  return {
+    rows,
+    totalCount,
+    totalPages: Math.max(1, Math.ceil(totalCount / searchParams.pageSize)),
+  }
+}
+
+async function cachedItem(id: string, tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM(tenant.id, id))
+  return await prisma.item.findUnique({ where: { id, tenantId: tenant.id } })
+}
+
+async function cachedItemCategories(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_CATEGORIES(tenant.id))
+  return await prisma.item
+    .findMany({
+      distinct: ["category"],
+      orderBy: { category: "asc" },
+      select: { category: true },
+      where: { tenantId: tenant.id },
+    })
+    .then((items) => items.map((item) => item.category))
+}
+
+async function cachedItemBrands(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_BRANDS(tenant.id))
+  return await prisma.item
+    .findMany({
+      distinct: ["brand"],
+      orderBy: { brand: "asc" },
+      select: { brand: true },
+      where: { tenantId: tenant.id },
+    })
+    .then((items) => items.map((item) => item.brand))
+}
+
+async function cachedItemFilters(searchParams: ItemsSearchParams, tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_FILTERS(tenant.id))
+  const q = searchParams.q.trim()
+  const where: Prisma.ItemWhereInput = {
+    ...(q && {
+      OR: [
+        { brand: { contains: q, mode: "insensitive" } },
+        { name: { contains: q, mode: "insensitive" } },
+        { category: { contains: q, mode: "insensitive" } },
+      ],
+    }),
+    tenantId: tenant.id,
+  }
+  const [categories, brands, availability, discounts] = await Promise.all([
+    prisma.item.findMany({ distinct: ["category"], select: { category: true }, where }),
+    prisma.item.findMany({ distinct: ["brand"], select: { brand: true }, where }),
+    prisma.item.findFirst({ select: { id: true }, where: { ...where, available: true } }),
+    prisma.item.findFirst({ select: { id: true }, where: { ...where, discount: { not: null } } }),
+  ])
+  return [
+    { filters: availability ? ["Solo disponibili"] : [], id: "onlyAvailable" },
+    { filters: discounts ? ["Solo scontati"] : [], id: "onlyDiscounted" },
+    {
+      filters: categories.map((c) => c.category).filter(Boolean),
+      id: "category",
+      title: "Categorie",
+    },
+    { filters: brands.map((b) => b.brand).filter(Boolean), id: "brand", title: "Brand" },
+  ]
+}
+
+async function cachedItemSuggestions(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_SUGGESTIONS(tenant.id))
+  const fields = ["category", "brand", "name"] as const
+  const suggestions = await Promise.all(
+    fields.map((field) =>
+      prisma.item.findMany({
+        distinct: [field],
+        select: { [field]: true },
+        where: { tenantId: tenant.id },
+      })
+    )
+  )
+  return suggestions
+    .flatMap((items, i) => items.map((item) => item[fields[i]]))
+    .map((s) => ({ label: s, value: s }))
+}
+
+export function stripPrices<
+  T extends { discount: null | number; effectivePrice: null | number; price: null | number },
+>(item: T): T {
+  return { ...item, effectivePrice: null, price: null }
+}
+
+export async function queryItems(searchParams: ItemsSearchParams) {
+  const result = await cachedItems(searchParams, await requireTenant())
+  if (await canSeePrices()) return result
+  return { ...result, rows: result.rows.map(stripPrices) }
+}
+
+export async function queryItem(id: string) {
+  const item = await cachedItem(id, await requireTenant())
+  if (!item || (await canSeePrices())) return item
+  return stripPrices(item)
+}
+
+export async function queryItemCategories() {
+  return cachedItemCategories(await requireTenant())
+}
+
+export async function queryItemBrands() {
+  return cachedItemBrands(await requireTenant())
+}
+
+export async function queryItemFilters(searchParams: ItemsSearchParams) {
+  return cachedItemFilters(searchParams, await requireTenant())
+}
+
+export async function queryItemSuggestions() {
+  return cachedItemSuggestions(await requireTenant())
+}

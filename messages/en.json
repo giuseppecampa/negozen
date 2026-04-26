@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Next.js Boilerplate",
+    "description": "Built to support the development of Next.js applications"
+  },
+  "actions": {
+    "errors": {
+      "generic": "A temporary error occurred, please try again later.",
+      "validation": "Validation error, please check the fields."
+    },
+    "auth": {
+      "profileUpdated": "Profile updated"
+    },
+    "cache": {
+      "tagInvalidated": "Tag {tag} invalidated"
+    },
+    "tenants": {
+      "invalidInvite": "This invite link is invalid or has expired.",
+      "loginRequired": "You must log in to accept this invite.",
+      "membershipRequested": "Request sent",
+      "slugAlreadyExists": "The slug is already in use"
+    },
+    "items": {
+      "duplicateName": "An item with this name already exists.",
+      "imageRemoved": "Image removed"
+    }
+  },
+  "components": {
+    "Dialog": {
+      "confirm": {
+        "titleConfirm": "Confirm",
+        "titleCancel": "Cancel"
+      },
+      "error": {
+        "description": "A temporary error occurred. Please try again later.",
+        "title": "Attention",
+        "titleConfirm": "Ok"
+      }
+    },
+    "InputAutocomplete": {
+      "noSuggestions": "No suggestions found",
+      "placeholder": "Type.."
+    },
+    "InputDate": {
+      "placeholder": "Select date"
+    },
+    "InputFile": {
+      "title": "Drag and drop a file here",
+      "or": "or",
+      "browse": "Click to browse"
+    },
+    "InputPassword": {
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "InputSelect": {
+      "noOptions": "No elements found",
+      "placeholder": "Select",
+      "placeholderSearch": "Search.."
+    },
+    "InputText": {
+      "placeholder": "Digit.."
+    },
+    "InputTextarea": {
+      "placeholder": "Digit.."
+    },
+    "Table": {
+      "noResults": "No results found",
+      "rowSelection": "{count} rows selected",
+      "pagination": "{pageIndex} of {totalPages} pages"
+    }
+  },
+  "enums": {
+    "OrderStatus": {
+      "ACCEPTED": "Accepted",
+      "CLOSED": "Completed",
+      "OPEN": "Pending",
+      "REJECTED": "Rejected"
+    },
+    "TenantMemberStatus": {
+      "APPROVED": "Approved",
+      "REQUESTING": "Requesting"
+    }
+  },
+  "pages": {
+    "Error": {
+      "message": "A temporary error occurred, we apologize for the inconvenience",
+      "home": "Return to home"
+    }
+  },
+  "zod": {
+    "invalid": {
+      "date": "Invalid date",
+      "dateRange": "Date out of the allowed range",
+      "decimal": "Maximum 2 decimal places",
+      "integer": "Invalid integer",
+      "email": "Invalid email",
+      "number": "Invalid number",
+      "percentage": "Invalid percentage",
+      "phone": "Invalid phone",
+      "price": "Invalid price",
+      "taxCode": "Invalid tax code",
+      "vatCode": "Invalid VAT code"
+    },
+    "required": {
+      "_": "Field required",
+      "date": "Date required",
+      "integer": "Integer required",
+      "email": "E-mail required",
+      "number": "Number required",
+      "phone": "Phone required",
+      "taxCode": "Tax code required",
+      "vatCode": "VAT code required"
+    }
+  }
+}

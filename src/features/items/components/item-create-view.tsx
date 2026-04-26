@@ -1,0 +1,83 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+
+import { Text } from "@/components/ui/text"
+import { createItem } from "@/features/items/actions"
+import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/items/schema"
+import { TenantMemberRole } from "@/generated/prisma/browser"
+import { checkActionResult } from "@/utils/action.client.utils"
+
+import { ItemCard } from "./item-card"
+import { ItemForm } from "./item-form"
+import { ItemPreviewDialog } from "./item-preview-dialog"
+
+type ItemCreateViewProps = {
+  brands: string[]
+  categories: string[]
+}
+
+function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
+  const form = useForm({
+    defaultValues: {
+      available: true,
+      brand: "",
+      category: "",
+      description: "",
+      discount: "",
+      image: undefined,
+      name: "",
+      packagingSize: "1",
+      price: "",
+      vat: "",
+    },
+    resolver: zodResolver(createItemSchema),
+  })
+
+  useEffect(form.reset, [])
+
+  async function handleCreate(values: CreateItemOutput) {
+    toast.promise(
+      createItem(values).catch(() => {}),
+      {
+        error: (error) => error.message,
+        loading: "Creazione in corso...",
+        success: (result) => {
+          checkActionResult(result)
+          return "Articolo creato"
+        },
+      }
+    )
+  }
+
+  return (
+    <div className="flex flex-col justify-center gap-4 p-2 md:flex-row">
+      <ItemPreviewDialog
+        item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}
+        uploadedImage={form.watch("image")}
+      />
+      <ItemForm
+        brands={brands}
+        categories={categories}
+        form={form as never}
+        mode="create"
+        onSubmit={handleCreate as never}
+      />
+      <div className="bg-card hidden h-fit w-full max-w-70 flex-col rounded-2xl border p-1 lg:flex">
+        <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
+          {"ANTEPRIMA"}
+        </Text>
+        <ItemCard
+          item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}
+          role={TenantMemberRole.ADMIN}
+          uploadedImage={form.watch("image")}
+        />
+      </div>
+    </div>
+  )
+}
+
+export { ItemCreateView }

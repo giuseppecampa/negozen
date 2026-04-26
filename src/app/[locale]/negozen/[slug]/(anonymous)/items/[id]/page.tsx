@@ -1,0 +1,72 @@
+import { SearchX } from "lucide-react"
+import z from "zod"
+
+import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
+import { Heading } from "@/components/ui/heading"
+import { Image } from "@/components/ui/image"
+import { PageShell } from "@/components/ui/page-shell"
+import { Text } from "@/components/ui/text"
+import { ItemCardFooter } from "@/features/items/components/item-card"
+import { ItemDiscountBadge } from "@/features/items/components/item-discount-badge"
+import { ItemPriceTag } from "@/features/items/components/item-price-tag"
+import { ItemShareButton } from "@/features/items/components/item-share-button"
+import { queryItem } from "@/features/items/queries"
+import { TenantMemberRole } from "@/generated/prisma/client"
+import { PageProps } from "@/lib/types"
+import { formatAmount } from "@/utils/format.utils"
+
+const ParamsSchema = z.object({ id: z.string().default("") })
+
+export default async function ({ params }: PageProps) {
+  const { id } = ParamsSchema.parse(await params)
+
+  const item = await queryItem(id)
+
+  if (item) {
+    return (
+      <PageShell centered className="p-2" offset="header-footer">
+        <Card className="relative mx-auto grid w-4xl max-w-full grid-cols-1 gap-0 overflow-hidden rounded-4xl p-0 sm:grid-cols-2">
+          <div className="relative">
+            <Image
+              alt={item.name}
+              classNameContainer="aspect-square w-full overflow-hidden"
+              classNamePlaceholder="border-b sm:border-r sm:border-b-0"
+              fill
+              imageUrl={item.imageUrl}
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <ItemDiscountBadge discount={item.discount} size="lg" />
+          </div>
+          <div className="flex grow flex-col gap-4 p-4 sm:border-l">
+            <Heading as="h1">{item.name}</Heading>
+            <div className="flex flex-wrap gap-3">
+              <Badge size="sm">{item.category}</Badge>
+              <Badge size="sm">{item.brand}</Badge>
+              {item.vat && <Badge size="sm">{formatAmount(item.vat, 0)}%</Badge>}
+            </div>
+            {item.description && <Text tone="muted">{item.description}</Text>}
+            <ItemShareButton />
+            <ItemPriceTag
+              className="mt-auto p-1.5"
+              discount={item.discount}
+              effectivePrice={item.effectivePrice}
+              price={item.price}
+              size="lg"
+            />
+            <ItemCardFooter item={item} role={TenantMemberRole.CUSTOMER} />
+          </div>
+        </Card>
+      </PageShell>
+    )
+  }
+
+  return (
+    <PageShell centered className="gap-2 p-4" offset="header-footer">
+      <SearchX className="text-muted-foreground size-10" />
+      <Text tone="muted" variant="lead">
+        {"Nessun articolo trovato"}
+      </Text>
+    </PageShell>
+  )
+}

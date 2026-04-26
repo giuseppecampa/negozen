@@ -1,0 +1,55 @@
+"use server"
+
+import "server-only"
+import { getTranslations } from "next-intl/server"
+import { updateTag } from "next/cache"
+
+import { TAGS } from "@/constants/tag.constants"
+import { createActionError } from "@/utils/action.utils"
+
+import { requirePlatformOwner } from "../access/dal"
+
+export type RevalidateTenantTagInput =
+  | { itemId: string; tag: "ITEM"; tenantId: string }
+  | { slug: string; tag: "TENANT" }
+  | { tag: "ITEM_BRANDS"; tenantId: string }
+  | { tag: "ITEM_CATEGORIES"; tenantId: string }
+  | { tag: "ITEM_FILTERS"; tenantId: string }
+  | { tag: "ITEM_SUGGESTIONS"; tenantId: string }
+  | { tag: "ITEMS"; tenantId: string }
+  | { tag: "TENANT_CUSTOMERS"; tenantId: string }
+  | { tag: "TENANT_MEMBER"; tenantId: string; userId: string }
+  | { tag: "TENANTS" }
+
+type TagResolvers = {
+  [K in RevalidateTenantTagInput["tag"]]: (
+    input: Extract<RevalidateTenantTagInput, { tag: K }>
+  ) => string
+}
+
+const TAG_RESOLVERS: TagResolvers = {
+  ITEM: ({ itemId, tenantId }) => TAGS.TENANT_ITEM(tenantId, itemId),
+  ITEM_BRANDS: ({ tenantId }) => TAGS.TENANT_ITEM_BRANDS(tenantId),
+  ITEM_CATEGORIES: ({ tenantId }) => TAGS.TENANT_ITEM_CATEGORIES(tenantId),
+  ITEM_FILTERS: ({ tenantId }) => TAGS.TENANT_ITEM_FILTERS(tenantId),
+  ITEM_SUGGESTIONS: ({ tenantId }) => TAGS.TENANT_ITEM_SUGGESTIONS(tenantId),
+  ITEMS: ({ tenantId }) => TAGS.TENANT_ITEMS(tenantId),
+  TENANT: ({ slug }) => TAGS.TENANT(slug),
+  TENANT_CUSTOMERS: ({ tenantId }) => TAGS.TENANT_CUSTOMERS(tenantId),
+  TENANT_MEMBER: ({ tenantId, userId }) => TAGS.TENANT_MEMBER(tenantId, userId),
+  TENANTS: () => TAGS.TENANTS,
+}
+
+export async function revalidateTenantTag(input: RevalidateTenantTagInput) {
+  await requirePlatformOwner()
+
+  try {
+    const resolve = TAG_RESOLVERS[input.tag] as (_: RevalidateTenantTagInput) => string
+    updateTag(resolve(input))
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  const t = await getTranslations("actions.cache")
+  return { success: t("tagInvalidated", { tag: input.tag }) }
+}

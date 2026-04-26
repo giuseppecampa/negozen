@@ -19,7 +19,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/clients/*": ["./src/lib/clients/*"],
+      "@/constants/*": ["./src/lib/constants/*"],
+      "@/hooks/*": ["./src/lib/hooks/*"],
+      "@/providers/*": ["./src/lib/providers/*"],
+      "@/regex": ["./src/lib/regex/index.ts"],
+      "@/services/*": ["./src/lib/services/*"],
+      "@/utils/*": ["./src/lib/utils/*"],
+      "@/generated/*": ["./generated/*"],
+      "@/*": ["./src/*"]
     }
   },
   "include": [

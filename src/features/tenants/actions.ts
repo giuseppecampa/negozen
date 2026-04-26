@@ -1,0 +1,181 @@
+"use server"
+
+import "server-only"
+import { getLocale, getTranslations } from "next-intl/server"
+import { revalidatePath, updateTag } from "next/cache"
+
+import prisma from "@/clients/prisma.client"
+import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
+import { TAGS } from "@/constants/tag.constants"
+import { requirePlatformOwner, requireUser } from "@/features/access/dal"
+import { getUser } from "@/features/access/queries"
+import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
+import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
+import { redirect } from "@/i18n/navigation"
+import { createActionError, parseValues } from "@/utils/action.utils"
+import { tenantRedirect } from "@/utils/tenant.utils"
+
+import { queryTenantInvite, requireTenant } from "./queries"
+import {
+  CreateTenantOutput,
+  createTenantSchema,
+  tenantAdapter,
+  UpdateTenantOutput,
+  updateTenantSchema,
+} from "./schema"
+
+const TENANT_PRISMA_ERRORS = { P2002: "actions.tenants.slugAlreadyExists" }
+
+export async function createTenant(values: CreateTenantOutput) {
+  await requirePlatformOwner()
+
+  const parsed = await parseValues(createTenantSchema, values)
+  if (parsed.error) return parsed.error
+
+  try {
+    await prisma.tenant.create({ data: tenantAdapter.toData(parsed.data) })
+  } catch (error) {
+    return createActionError(error, TENANT_PRISMA_ERRORS)
+  }
+
+  updateTag(TAGS.TENANTS)
+  redirect({ href: `${ROUTES.NEGOZEN_OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
+}
+
+export async function updateTenant(values: UpdateTenantOutput) {
+  await requirePlatformOwner()
+
+  const parsed = await parseValues(updateTenantSchema, values)
+  if (parsed.error) return parsed.error
+
+  const { id } = parsed.data
+  try {
+    await prisma.tenant.update({ data: tenantAdapter.toData(parsed.data), where: { id } })
+  } catch (error) {
+    return createActionError(error, TENANT_PRISMA_ERRORS)
+  }
+
+  updateTag(TAGS.TENANTS)
+  updateTag(TAGS.TENANT(parsed.data.slug))
+  redirect({ href: `${ROUTES.NEGOZEN_OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
+}
+
+export async function setTenantIsActive(tenantId: string, isActive: boolean) {
+  await requirePlatformOwner()
+
+  let slug: string
+  try {
+    const tenant = await prisma.tenant.update({
+      data: { isActive },
+      select: { slug: true },
+      where: { id: tenantId },
+    })
+    slug = tenant.slug
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  updateTag(TAGS.TENANTS)
+  updateTag(TAGS.TENANT(slug))
+}
+
+export async function createTenantInvite(tenantId: string) {
+  await requirePlatformOwner()
+
+  const { slug } = await prisma.tenant.findUniqueOrThrow({
+    where: { id: tenantId },
+  })
+
+  const { token } = await prisma.tenantInvite.create({
+    data: {
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      role: TenantMemberRole.ADMIN,
+      tenantId,
+    },
+    select: { token: true },
+  })
+
+  return { inviteUrl: ROUTES.NEGOZEN_INVITE(slug, token) }
+}
+
+export async function acceptTenantInvite(token: string) {
+  const [t, invite] = await Promise.all([
+    getTranslations("actions.tenants"),
+    queryTenantInvite(token),
+  ])
+
+  if (!invite) {
+    return createActionError(t("invalidInvite"))
+  }
+
+  const user = await getUser()
+  if (!user) {
+    return createActionError(t("loginRequired"))
+  }
+
+  try {
+    await prisma.$transaction([
+      prisma.tenantMember.upsert({
+        create: {
+          role: invite.role,
+          status: TenantMemberStatus.APPROVED,
+          tenantId: invite.tenant.id,
+          userId: user.id,
+        },
+        update: {
+          role: invite.role,
+          status: TenantMemberStatus.APPROVED,
+        },
+        where: {
+          userId_tenantId: { tenantId: invite.tenant.id, userId: user.id },
+        },
+      }),
+      prisma.tenantInvite.delete({
+        where: { id: invite.id },
+      }),
+    ])
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  updateTag(TAGS.TENANT_CUSTOMERS(invite.tenant.id))
+  updateTag(TAGS.TENANT_MEMBER(invite.tenant.id, user.id))
+
+  tenantRedirect({
+    locale: await getLocale(),
+    path: TENANT_ROUTES.ADMIN_ITEMS,
+    slug: invite.tenant.slug,
+  })
+}
+
+export async function requestTenantMembership(values: CustomerProfileOutput) {
+  const parsed = await parseValues(customerProfileSchema, values)
+  if (parsed.error) return parsed.error
+
+  const [user, tenant] = await Promise.all([requireUser(), requireTenant()])
+
+  try {
+    await prisma.$transaction([
+      prisma.user.update({ data: parsed.data, where: { id: user.id } }),
+      prisma.tenantMember.upsert({
+        create: {
+          role: TenantMemberRole.CUSTOMER,
+          status: TenantMemberStatus.REQUESTING,
+          tenantId: tenant.id,
+          userId: user.id,
+        },
+        update: { status: TenantMemberStatus.REQUESTING },
+        where: { userId_tenantId: { tenantId: tenant.id, userId: user.id } },
+      }),
+    ])
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  updateTag(TAGS.TENANT_CUSTOMERS(tenant.id))
+  updateTag(TAGS.TENANT_MEMBER(tenant.id, user.id))
+  revalidatePath(`/negozen/${tenant.slug}${TENANT_ROUTES.USER_SETTINGS}`)
+
+  const t = await getTranslations("actions.tenants")
+  return { success: t("membershipRequested") }
+}

@@ -1,0 +1,301 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2, Minus, Pencil, Plus, Trash, X } from "lucide-react"
+import { useEffect, useState } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import z from "zod"
+
+import { FormInputText } from "@/components/input/input-text"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
+import { Image } from "@/components/ui/image"
+import { Text } from "@/components/ui/text"
+import { TENANT_ROUTES } from "@/constants/routes.constants"
+import { Item, TenantMemberRole } from "@/generated/prisma/browser"
+import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
+import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
+import { dialog } from "@/services/dialog.service"
+import { hasKeys } from "@/utils/basic.utils"
+import { formatAmount } from "@/utils/format.utils"
+import { znum } from "@/utils/input.utils"
+import { cn } from "@/utils/tailwind.utils"
+
+import { ItemDiscountBadge } from "./item-discount-badge"
+import { ItemPriceTag } from "./item-price-tag"
+
+const formSchema = z.object({
+  quantity: z.preprocess(
+    znum,
+    z.coerce
+      .number("Digita la quantità")
+      .int("La quantità deve essere un numero intero")
+      .min(1, "Almeno 1 quantità")
+  ),
+})
+
+type QuantityDialogProps = {
+  isOpen: boolean
+  onRemove: () => void
+  onUpdate: (quantity: number) => void
+  quantity: number
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
+}
+
+function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: QuantityDialogProps) {
+  const form = useForm({
+    defaultValues: { quantity: quantity.toString() },
+    resolver: zodResolver(formSchema),
+  })
+
+  useEffect(() => {
+    if (isOpen) form.reset({ quantity: quantity.toString() })
+  }, [isOpen, quantity, form])
+
+  return (
+    <Dialog onOpenChange={setIsOpen} open={isOpen}>
+      <DialogContent
+        className="gap-8 p-4 sm:max-w-xs"
+        isDisabled={form.formState.isSubmitting}
+        isOutsideClickAllowed
+      >
+        <FieldSet className="contents">
+          <DialogHeader className="flex flex-row items-center justify-between">
+            <DialogTitle>{"Aggiorna quantità"}</DialogTitle>
+            <DialogClose asChild>
+              <Button size="icon-sm" variant="ghost">
+                <X />
+              </Button>
+            </DialogClose>
+          </DialogHeader>
+          <form
+            className="flex flex-col gap-3"
+            onSubmit={form.handleSubmit(({ quantity: next }) => onUpdate(next))}
+          >
+            <FieldGroup>
+              <FormInputText
+                className="col-span-full"
+                control={form.control}
+                label={null}
+                name="quantity"
+                required
+                type="number"
+              />
+            </FieldGroup>
+            <DialogFooter>
+              <Field className="gap-4" orientation="horizontal">
+                <Button onClick={onRemove} type="button" variant="outline">
+                  <Trash />
+                  {"Rimuovi"}
+                </Button>
+                <Button className="flex-1" disabled={hasKeys(form.formState.errors)} type="submit">
+                  {"Aggiorna"}
+                </Button>
+              </Field>
+            </DialogFooter>
+          </form>
+        </FieldSet>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+type CartQuantityControlsProps = {
+  cart: CartContextProviderValue
+  isPending: boolean
+  item: ItemCardProps["item"]
+  quantity: number
+}
+
+function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const isTrash = !item.available || quantity <= 1
+
+  function updateQuantity(next: number) {
+    cart?.setItemQuantity(item.id, next)
+    setIsOpen(false)
+  }
+
+  const removeQuantity = () => updateQuantity(0)
+  const decrementQuantity = () => cart?.setItemQuantity(item.id, quantity - 1)
+
+  return (
+    <>
+      <div
+        className={cn(
+          "flex min-w-0 items-center gap-1.5 overflow-hidden transition-[max-width] duration-300 ease-out",
+          {
+            "flex-1": item.available,
+            "max-w-0": quantity === 0,
+            "max-w-10": quantity > 0 && !item.available,
+            "max-w-full": quantity > 0 && item.available,
+          }
+        )}
+      >
+        <Button
+          disabled={quantity === 0}
+          onClick={isTrash ? removeQuantity : decrementQuantity}
+          size="icon-sm"
+          variant="outline"
+        >
+          {isTrash ? <Trash /> : <Minus />}
+        </Button>
+        {item.available && (
+          <Button
+            className="relative min-w-0 flex-1 rounded-full text-sm lg:text-base"
+            disabled={quantity === 0}
+            onClick={() => setIsOpen(true)}
+            size="sm"
+            variant="outline"
+          >
+            <Pencil className="absolute right-2" />
+            {quantity}
+          </Button>
+        )}
+      </div>
+      {quantity > 0 && item.available && (
+        <QuantityDialog
+          isOpen={isOpen}
+          onRemove={removeQuantity}
+          onUpdate={updateQuantity}
+          quantity={quantity}
+          setIsOpen={setIsOpen}
+        />
+      )}
+    </>
+  )
+}
+
+function UnavailableBadge({ isPending }: { isPending: boolean }) {
+  return (
+    <Badge className="grow py-1.75" variant="outline">
+      {isPending ? (
+        <Loader2 className="size-5 animate-spin" />
+      ) : (
+        <Text className="leading-none" tone="muted" variant="info">
+          {"Non disponibile"}
+        </Text>
+      )}
+    </Badge>
+  )
+}
+
+type AddToCartButtonProps = { role: TenantMemberRole } & CartQuantityControlsProps
+
+function AddToCartButton({ cart, isPending, item, quantity, role }: AddToCartButtonProps) {
+  const router = useTenantRouter()
+  const isLoading = isPending && quantity === 0
+
+  async function handleClick() {
+    if (role !== TenantMemberRole.CUSTOMER) {
+      toast("Non puoi creare un carrello da amministratore.")
+      return
+    }
+    if (!cart) {
+      const confirmed = await dialog.confirm({
+        description: "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
+        title: "Accesso richiesto",
+        titleCancel: "Annulla",
+        titleConfirm: "Accedi",
+      })
+      if (confirmed) {
+        router.push(TENANT_ROUTES.ACCESS)
+      }
+      return
+    }
+    cart.addItem(item.id)
+  }
+
+  return (
+    <Button className="rounded-full" onClick={handleClick} size="icon-sm">
+      {isLoading ? <Loader2 className="size-5 animate-spin" /> : <Plus />}
+    </Button>
+  )
+}
+
+type ItemCardProps = {
+  className?: string
+  href?: string
+  item: Omit<Item, "createdAt" | "imagePublicId" | "tenantId" | "updatedAt">
+  role: TenantMemberRole
+  uploadedImage?: File
+}
+
+function ItemCardFooter({ className, item, role }: ItemCardProps) {
+  const cart = useCartProviderOptional()
+  const quantity = cart?.items.find((i) => i.itemId === item.id)?.quantity ?? 0
+  const isPending = !!cart?.pendingItemIds.has(item.id)
+
+  const slotProps = { cart, isPending, item, quantity }
+
+  return (
+    <CardFooter className={cn("justify-between gap-1.5 p-1.5 lg:p-2", className)}>
+      <CartQuantityControls {...slotProps} />
+      {item.available ? (
+        <AddToCartButton {...slotProps} role={role} />
+      ) : (
+        <UnavailableBadge isPending={isPending} />
+      )}
+    </CardFooter>
+  )
+}
+
+function ItemCard(props: ItemCardProps) {
+  const { href = "", item, uploadedImage } = props
+  const isLinkable = !!href
+  return (
+    <Card className="relative w-full gap-0 overflow-hidden p-0">
+      <TenantLink className={cn("contents", { "pointer-events-none": !isLinkable })} href={href}>
+        <Image
+          alt={item.name}
+          classNameContainer="aspect-square w-full overflow-hidden"
+          classNamePlaceholder="border-b"
+          fill
+          imageFile={uploadedImage}
+          imageUrl={item.imageUrl}
+          sizes="(max-width: 768px) 50vw, 25vw"
+        />
+        <ItemDiscountBadge discount={item.discount} />
+        <CardHeader className="grid-rows-none p-1.5 lg:p-2">
+          <CardTitle
+            className={cn("line-clamp-2 text-sm lg:text-base", { "hover:underline": isLinkable })}
+          >
+            {item.name}
+          </CardTitle>
+        </CardHeader>
+        <div className="w-full grow" />
+        <CardContent className="flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
+          {item.packagingSize > 1 && (
+            <Badge className="flex items-center justify-between self-end" variant="highlighted">
+              {!item.effectivePrice && "contiene "}
+              {`${item.packagingSize} pezzi`}
+              <Text as="span">
+                {!!item.effectivePrice &&
+                  `x ${formatAmount(item.effectivePrice / item.packagingSize, 2)}€/pz`}
+              </Text>
+            </Badge>
+          )}
+          <ItemPriceTag
+            discount={item.discount}
+            effectivePrice={item.effectivePrice}
+            price={item.price}
+          />
+        </CardContent>
+      </TenantLink>
+      <ItemCardFooter {...props} />
+    </Card>
+  )
+}
+
+export { ItemCard, ItemCardFooter }

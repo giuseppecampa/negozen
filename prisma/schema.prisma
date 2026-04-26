@@ -1,0 +1,233 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  PLATFORM_OWNER
+  TENANT_MEMBER
+}
+
+enum TenantMemberRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum TenantMemberStatus {
+  REQUESTING
+  APPROVED
+}
+
+enum OrderStatus {
+  OPEN
+  ACCEPTED
+  REJECTED
+  CLOSED
+}
+
+model Tenant {
+  id                 String         @id @default(cuid())
+  slug               String         @unique
+  name               String
+  logoUrl            String
+  email              String
+  address            String?
+  phoneNumber1       String?
+  phoneNumber2       String?
+  openingHours       String?
+  isActive           Boolean?       @default(false)
+  isApprovalRequired Boolean?       @default(false)
+  items              Item[]
+  invites            TenantInvite[]
+  members            TenantMember[]
+  carts              Cart[]
+  orders             Order[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+}
+
+model TenantMember {
+  id        String             @id @default(cuid())
+  userId    String
+  tenantId  String
+  role      TenantMemberRole   @default(CUSTOMER)
+  status    TenantMemberStatus @default(REQUESTING)
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant    Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@unique([userId, tenantId])
+  @@index([tenantId])
+}
+
+model TenantInvite {
+  id        String           @id @default(cuid())
+  token     String           @unique @default(uuid())
+  tenantId  String
+  role      TenantMemberRole
+  tenant    Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime         @default(now())
+
+  @@index([tenantId])
+}
+
+model User {
+  id                  String         @id @default(cuid())
+  phoneNumber         String         @unique
+  phoneNumberVerified Boolean?
+  email               String?
+  emailVerified       Boolean?
+  name                String?
+  surname             String?
+  businessName        String?
+  image               String?
+  role                UserRole?      @default(TENANT_MEMBER)
+  sessions            Session[]
+  accounts            Account[]
+  tenants             TenantMember[]
+  carts               Cart[]
+  orders              Order[]
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([token])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Item {
+  id             String      @id @default(cuid())
+  name           String
+  description    String?
+  price          Float?
+  discount       Float?
+  effectivePrice Float?
+  vat            Float?
+  packagingSize  Int         @default(1)
+  category       String      @default("uncategorized")
+  brand          String      @default("unbranded")
+  available      Boolean     @default(true)
+  imageUrl       String?
+  imagePublicId  String?
+  tenantId       String
+  tenant         Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  tenantId  String
+  userId    String
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+}
+
+model CartItem {
+  id       String   @id @default(cuid())
+  cartId   String
+  itemId   String
+  quantity Int
+  cart     Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  item     Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  addedAt  DateTime @default(now())
+
+  @@unique([cartId, itemId])
+  @@index([itemId])
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  tenantId  String
+  userId    String
+  status    OrderStatus @default(OPEN)
+  total     Float
+  tenant    Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, userId])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  itemId    String?
+  itemName  String
+  unitPrice Float
+  quantity  Int
+  subtotal  Float
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  item      Item?   @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([itemId])
+}

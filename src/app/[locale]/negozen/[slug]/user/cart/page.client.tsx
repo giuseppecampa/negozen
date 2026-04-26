@@ -1,0 +1,112 @@
+"use client"
+
+import { ArrowRight, MessageCircle } from "lucide-react"
+import { useTransition } from "react"
+import { toast } from "sonner"
+
+import { Button } from "@/components/ui/button"
+import { Heading } from "@/components/ui/heading"
+import { Loader } from "@/components/ui/loader"
+import { PageShell } from "@/components/ui/page-shell"
+import { Text } from "@/components/ui/text"
+import { TENANT_ROUTES } from "@/constants/routes.constants"
+import { CartItemCard } from "@/features/cart/components/cart-item-card"
+import { createOrderFromCart } from "@/features/orders/actions"
+import { Item } from "@/generated/prisma/browser"
+import { useTenantRouter } from "@/i18n/tenant-navigation"
+import { useCartProvider } from "@/providers/cart.provider"
+import { dialog } from "@/services/dialog.service"
+import { checkActionResult } from "@/utils/action.client.utils"
+import { formatAmount } from "@/utils/format.utils"
+
+type Props = {
+  isTenantMember: boolean
+  items: Item[]
+}
+
+export default function ({ isTenantMember, items }: Props) {
+  const { items: cartItems, pendingItemIds } = useCartProvider()
+  const router = useTenantRouter()
+  const [isPending, startTransition] = useTransition()
+
+  const isSubmitDisabled = isPending || pendingItemIds.size > 0
+
+  const quantityById = new Map(cartItems.map((i) => [i.itemId, i.quantity]))
+  const visibleItems = items.filter((item) => (quantityById.get(item.id) ?? 0) > 0)
+  const total = visibleItems.reduce(
+    (acc, item) =>
+      item.available ? acc + (item.effectivePrice ?? 0) * (quantityById.get(item.id) ?? 0) : acc,
+    0
+  )
+
+  async function completeOrder() {
+    if (!isTenantMember) {
+      const confirmed = await dialog.confirm({
+        description:
+          "Completa il tuo profilo ed attendi l’approvazione per poter completare il tuo ordine.",
+        title: "Approvazione richiesta",
+        titleCancel: "Annulla",
+        titleConfirm: "Completa il tuo profilo",
+      })
+      if (confirmed) {
+        router.push(TENANT_ROUTES.USER_SETTINGS)
+      }
+      return
+    }
+    const confirmed = await dialog.confirm({
+      description: "Vuoi inviare l'ordine con gli articoli nel carrello?",
+      title: "Completa l’ordine",
+      titleCancel: "Non ancora",
+      titleConfirm: "Invia ordine",
+    })
+    if (confirmed) {
+      startTransition(() => {
+        toast.promise(
+          createOrderFromCart().catch(() => {}),
+          {
+            error: (error) => error.message,
+            loading: "Invio dell'ordine...",
+            success: (result) => {
+              checkActionResult(result)
+              return "Ordine inviato"
+            },
+          }
+        )
+      })
+    }
+  }
+
+  if (visibleItems.length === 0) {
+    return (
+      <PageShell centered className="gap-4 p-4" offset="header-footer">
+        <MessageCircle className="text-muted-foreground size-10" />
+        <Text tone="muted" variant="lead">
+          {"Il carrello è vuoto"}
+        </Text>
+      </PageShell>
+    )
+  }
+
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col gap-6 p-3">
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+        <Heading as="h1">{`Totale del carrello: ${formatAmount(total, 2)}`}€</Heading>
+        <Button
+          className="w-full justify-between sm:w-fit"
+          disabled={isSubmitDisabled}
+          onClick={completeOrder}
+        >
+          {"Completa l’ordine"}
+          {isSubmitDisabled ? <Loader backgroundColor="bg-loader-inverse" /> : <ArrowRight />}
+        </Button>
+      </div>
+      <ul className="flex flex-col gap-3">
+        {visibleItems.map((item) => (
+          <li className="contents" key={item.id}>
+            <CartItemCard item={item} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

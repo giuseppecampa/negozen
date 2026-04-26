@@ -1,0 +1,38 @@
+import z from "zod"
+
+import { PageShell } from "@/components/ui/page-shell"
+import { Text } from "@/components/ui/text"
+import { ItemUpdateView } from "@/features/items/components/item-update-view"
+import { queryItem, queryItemBrands, queryItemCategories } from "@/features/items/queries"
+import { PageProps } from "@/lib/types"
+
+const ParamsSchema = z.object({ id: z.string().default("") })
+
+export default async function ({ params }: PageProps) {
+  const { id } = ParamsSchema.parse(await params)
+
+  const [item, categories, brands] = await Promise.all([
+    queryItem(id),
+    queryItemCategories(),
+    queryItemBrands(),
+  ])
+
+  if (item) {
+    return (
+      <ItemUpdateView
+        brands={brands}
+        categories={categories}
+        item={item}
+        key={`${item.id}-${item.updatedAt}`}
+      />
+    )
+  }
+
+  return (
+    <PageShell centered offset="header-footer">
+      <Text align="center" tone="muted" variant="lead">
+        {"Articolo non trovato"}
+      </Text>
+    </PageShell>
+  )
+}
