@@ -10,7 +10,7 @@ function ItemShareButton() {
   const t = useTranslations("features.items.ItemShareButton")
   const tActions = useTranslations("actions.items")
   function copyLink() {
-    navigator.clipboard.writeText(window.location.href)
+    navigator.clipboard.writeText(`${window.location.href}?welcome=1`)
     toast.success(tActions("linkCopied"))
   }
   return (
