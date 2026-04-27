@@ -40,15 +40,7 @@ function OrderCard({ order }: { order: OrderCardOrder }) {
     <Card>
       <CardHeader className="flex-row items-center justify-between gap-2">
         <div className="flex flex-col gap-1">
-          <CardTitle className="text-base">
-            {format.dateTime(order.createdAt, {
-              day: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-              month: "long",
-              year: "numeric",
-            })}
-          </CardTitle>
+          <CardTitle className="text-base">{format.dateTime(order.createdAt, "long")}</CardTitle>
           <Text tone="muted" variant="helper">
             {t("itemsCount", { count: order.items.length })}
           </Text>

@@ -28,7 +28,7 @@ function StatusCell({ status }: { status: TenantMemberStatus }) {
 
 function DateCell({ date }: { date: Date }) {
   const format = useFormatter()
-  return <>{format.dateTime(date, { day: "2-digit", month: "2-digit", year: "numeric" })}</>
+  return <>{format.dateTime(date, "short")}</>
 }
 
 function ActionsCell({ id, status }: { id: string; status: TenantMemberStatus }) {
