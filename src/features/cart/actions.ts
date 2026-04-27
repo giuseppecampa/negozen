@@ -1,7 +1,7 @@
 "use server"
 
 import "server-only"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { revalidatePath } from "next/cache"
 
 import prisma from "@/clients/prisma.client"
@@ -38,7 +38,8 @@ export async function setCartItemQuantity(values: SetCartItemQuantityOutput) {
         where: { id: itemId, tenantId: tenant.id },
       })
       if (!item) {
-        return createActionError("Articolo non trovato")
+        const t = await getTranslations("actions.cart")
+        return createActionError(t("itemNotFound"))
       }
       await prisma.$transaction(async (tx) => {
         const cart = await tx.cart.upsert({
@@ -69,7 +70,8 @@ export async function resetCartFromOrder(orderId: string) {
       where: { id: orderId, tenantId: tenant.id, userId: user.id },
     })
     if (!order) {
-      return createActionError("Ordine non trovato")
+      const t = await getTranslations("actions.cart")
+      return createActionError(t("orderNotFound"))
     }
 
     const orderItemIds = order.items.map((i) => i.itemId).filter((id): id is string => id !== null)
@@ -85,7 +87,8 @@ export async function resetCartFromOrder(orderId: string) {
     )
 
     if (itemsToAdd.length === 0) {
-      return createActionError("Nessun articolo dell'ordine è ancora disponibile")
+      const t = await getTranslations("actions.cart")
+      return createActionError(t("noItemsAvailable"))
     }
 
     await prisma.$transaction(async (tx) => {

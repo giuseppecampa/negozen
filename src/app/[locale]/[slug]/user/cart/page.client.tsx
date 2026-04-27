@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowRight, MessageCircle } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { toast } from "sonner"
 
@@ -25,6 +26,8 @@ type Props = {
 }
 
 export default function ({ isTenantMember, items }: Props) {
+  const t = useTranslations("pages.UserCart")
+  const tActions = useTranslations("actions.orders")
   const { items: cartItems, pendingItemIds } = useCartProvider()
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
@@ -42,11 +45,10 @@ export default function ({ isTenantMember, items }: Props) {
   async function completeOrder() {
     if (!isTenantMember) {
       const confirmed = await dialog.confirm({
-        description:
-          "Completa il tuo profilo ed attendi l’approvazione per poter completare il tuo ordine.",
-        title: "Approvazione richiesta",
-        titleCancel: "Annulla",
-        titleConfirm: "Completa il tuo profilo",
+        description: t("approvalRequiredDescription"),
+        title: t("approvalRequiredTitle"),
+        titleCancel: t("approvalRequiredCancel"),
+        titleConfirm: t("approvalRequiredConfirm"),
       })
       if (confirmed) {
         router.push(TENANT_ROUTES.USER_SETTINGS)
@@ -54,10 +56,10 @@ export default function ({ isTenantMember, items }: Props) {
       return
     }
     const confirmed = await dialog.confirm({
-      description: "Vuoi inviare l'ordine con gli articoli nel carrello?",
-      title: "Completa l’ordine",
-      titleCancel: "Non ancora",
-      titleConfirm: "Invia ordine",
+      description: t("completeOrderDescription"),
+      title: t("completeOrderTitle"),
+      titleCancel: t("completeOrderCancel"),
+      titleConfirm: t("completeOrderConfirm"),
     })
     if (confirmed) {
       startTransition(() => {
@@ -65,10 +67,10 @@ export default function ({ isTenantMember, items }: Props) {
           createOrderFromCart().catch(() => {}),
           {
             error: (error) => error.message,
-            loading: "Invio dell'ordine...",
+            loading: tActions("createLoading"),
             success: (result) => {
               checkActionResult(result)
-              return "Ordine inviato"
+              return tActions("created")
             },
           }
         )
@@ -81,7 +83,7 @@ export default function ({ isTenantMember, items }: Props) {
       <PageShell centered className="gap-4 p-4" offset="header-footer">
         <MessageCircle className="text-muted-foreground size-10" />
         <Text tone="muted" variant="lead">
-          {"Il carrello è vuoto"}
+          {t("empty")}
         </Text>
       </PageShell>
     )
@@ -90,13 +92,13 @@ export default function ({ isTenantMember, items }: Props) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 p-3">
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-        <Heading as="h1">{`Totale del carrello: ${formatAmount(total, 2)}`}€</Heading>
+        <Heading as="h1">{t("total", { amount: formatAmount(total, 2) })}</Heading>
         <Button
           className="w-full justify-between sm:w-fit"
           disabled={isSubmitDisabled}
           onClick={completeOrder}
         >
-          {"Completa l’ordine"}
+          {t("completeOrderButton")}
           {isSubmitDisabled ? <Loader backgroundColor="bg-loader-inverse" /> : <ArrowRight />}
         </Button>
       </div>

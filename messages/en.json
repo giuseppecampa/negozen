@@ -25,6 +25,15 @@
       "tagInvalidateLoading": "Invalidating...",
       "tagInvalidated": "Tag {tag} invalidated"
     },
+    "cart": {
+      "itemNotFound": "Item not found",
+      "noItemsAvailable": "No items from the order are still available",
+      "orderNotFound": "Order not found"
+    },
+    "orders": {
+      "createLoading": "Sending order...",
+      "created": "Order sent"
+    },
     "tenants": {
       "activated": "Tenant activated",
       "createLoading": "Creating...",
@@ -141,6 +150,19 @@
     },
     "AnonymousItem": {
       "notFound": "No items found"
+    },
+    "UserCart": {
+      "approvalRequiredCancel": "Cancel",
+      "approvalRequiredConfirm": "Complete your profile",
+      "approvalRequiredDescription": "Complete your profile and wait for approval to complete your order.",
+      "approvalRequiredTitle": "Approval required",
+      "completeOrderButton": "Complete order",
+      "completeOrderCancel": "Not yet",
+      "completeOrderConfirm": "Send order",
+      "completeOrderDescription": "Do you want to send the order with the items in the cart?",
+      "completeOrderTitle": "Complete order",
+      "empty": "The cart is empty",
+      "total": "Cart total: {amount}€"
     }
   },
   "features": {
