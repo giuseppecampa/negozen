@@ -19,6 +19,7 @@ import { useCartProvider } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
+import { safeNumber } from "@/utils/safety.utils"
 
 type Props = {
   isTenantMember: boolean
@@ -38,7 +39,12 @@ export default function ({ isTenantMember, items }: Props) {
   const visibleItems = items.filter((item) => (quantityById.get(item.id) ?? 0) > 0)
   const total = visibleItems.reduce(
     (acc, item) =>
-      item.available ? acc + (item.effectivePrice ?? 0) * (quantityById.get(item.id) ?? 0) : acc,
+      item.available
+        ? acc +
+          (item.effectivePrice ?? 0) *
+            (quantityById.get(item.id) ?? 0) *
+            (1 + safeNumber(item.vat) / 100)
+        : acc,
     0
   )
 

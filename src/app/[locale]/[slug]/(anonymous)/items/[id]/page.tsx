@@ -54,6 +54,7 @@ export default async function ({ params }: PageProps) {
               effectivePrice={item.effectivePrice}
               price={item.price}
               size="lg"
+              vat={item.vat}
             />
             <ItemCardFooter item={item} role={TenantMemberRole.CUSTOMER} />
           </div>

@@ -297,6 +297,7 @@ function ItemCard(props: ItemCardProps) {
             discount={item.discount}
             effectivePrice={item.effectivePrice}
             price={item.price}
+            vat={item.vat}
           />
         </CardContent>
       </TenantLink>
