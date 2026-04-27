@@ -34,7 +34,7 @@ function DateCell({ date }: { date: Date }) {
 function ActionsCell({ id, status }: { id: string; status: TenantMemberStatus }) {
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
-  const t = useTranslations("pages.AdminCustomers")
+  const t = useTranslations("features.customers.CustomersDataTable")
   const tActions = useTranslations("actions.customers")
 
   function approve() {
@@ -95,7 +95,7 @@ function ActionsCell({ id, status }: { id: string; status: TenantMemberStatus })
 }
 
 function useCustomersColumns(): ColumnDef<TenantMember>[] {
-  const t = useTranslations("pages.AdminCustomers")
+  const t = useTranslations("features.customers.CustomersDataTable")
   return [
     {
       accessorKey: "status",

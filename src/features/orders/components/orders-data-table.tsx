@@ -67,7 +67,7 @@ function DateCell({ date }: { date: Date }) {
 }
 
 function DetailCell({ order }: { order: OrderRow }) {
-  const t = useTranslations("pages.AdminOrders")
+  const t = useTranslations("features.orders.OrdersDataTable")
   const [isOpen, setIsOpen] = useState(false)
   return (
     <Drawer direction="right" onOpenChange={setIsOpen} open={isOpen}>
@@ -98,7 +98,7 @@ function DetailCell({ order }: { order: OrderRow }) {
 function ActionsCell({ order }: { order: OrderRow }) {
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
-  const t = useTranslations("pages.AdminOrders")
+  const t = useTranslations("features.orders.OrdersDataTable")
   const tActions = useTranslations("actions.orders")
 
   async function transition(nextStatus: OrderStatus, loading: string, success: string) {
@@ -175,7 +175,7 @@ function ActionsCell({ order }: { order: OrderRow }) {
 }
 
 function useOrdersColumns(): ColumnDef<OrderRow>[] {
-  const t = useTranslations("pages.AdminOrders")
+  const t = useTranslations("features.orders.OrdersDataTable")
   return [
     {
       accessorKey: "status",

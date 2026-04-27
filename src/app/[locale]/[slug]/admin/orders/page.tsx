@@ -4,10 +4,9 @@ import { getTranslations } from "next-intl/server"
 import getQueryClient from "@/clients/query.client"
 import { dataTableSearchParamsCache } from "@/components/ui/data-table.parsers"
 import { Heading } from "@/components/ui/heading"
+import { OrdersDataTable } from "@/features/orders/components/orders-data-table"
 import { queryOrders, queryOrdersFiltersOptions } from "@/features/orders/queries"
 import { PageProps } from "@/lib/types"
-
-import { OrdersDataTable } from "./columns"
 
 export default async function ({ searchParams }: PageProps) {
   const { filters, pageIndex, pageSize, sorting } =

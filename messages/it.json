@@ -171,37 +171,9 @@
       "notFound": "Nessun articolo trovato"
     },
     "AdminCustomers": {
-      "approve": "Approva",
-      "columnActions": "Azioni",
-      "columnBusinessName": "Azienda",
-      "columnName": "Nome",
-      "columnPhoneNumber": "Telefono",
-      "columnRegistrationDate": "Data di registrazione",
-      "columnStatus": "Stato",
-      "columnSurname": "Cognome",
-      "reject": "Blocca",
-      "rejectConfirmCancel": "No, annulla",
-      "rejectConfirmConfirm": "Sì, blocca il cliente",
-      "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
-      "rejectConfirmTitle": "Blocco del cliente",
       "title": "I tuoi clienti"
     },
     "AdminOrders": {
-      "accept": "Accetta",
-      "columnActions": "Azioni",
-      "columnCustomer": "Cliente",
-      "columnDate": "Data",
-      "columnItems": "Articoli",
-      "columnStatus": "Stato",
-      "columnTotal": "Totale",
-      "complete": "Completa",
-      "detailDrawerTitle": "Dettaglio ordine",
-      "details": "Dettagli",
-      "reject": "Rifiuta",
-      "rejectConfirmCancel": "No, annulla",
-      "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
-      "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
-      "rejectConfirmTitle": "Rifiuto dell’ordine",
       "title": "Ordini"
     },
     "CustomerOrders": {
@@ -314,10 +286,44 @@
         }
       }
     },
+    "customers": {
+      "CustomersDataTable": {
+        "approve": "Approva",
+        "columnActions": "Azioni",
+        "columnBusinessName": "Azienda",
+        "columnName": "Nome",
+        "columnPhoneNumber": "Telefono",
+        "columnRegistrationDate": "Data di registrazione",
+        "columnStatus": "Stato",
+        "columnSurname": "Cognome",
+        "reject": "Blocca",
+        "rejectConfirmCancel": "No, annulla",
+        "rejectConfirmConfirm": "Sì, blocca il cliente",
+        "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
+        "rejectConfirmTitle": "Blocco del cliente"
+      }
+    },
     "orders": {
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
         "total": "Totale"
+      },
+      "OrdersDataTable": {
+        "accept": "Accetta",
+        "columnActions": "Azioni",
+        "columnCustomer": "Cliente",
+        "columnDate": "Data",
+        "columnItems": "Articoli",
+        "columnStatus": "Stato",
+        "columnTotal": "Totale",
+        "complete": "Completa",
+        "detailDrawerTitle": "Dettaglio ordine",
+        "details": "Dettagli",
+        "reject": "Rifiuta",
+        "rejectConfirmCancel": "No, annulla",
+        "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
+        "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
+        "rejectConfirmTitle": "Rifiuto dell’ordine"
       },
       "RecreateCartButton": {
         "confirmCancel": "Annulla",

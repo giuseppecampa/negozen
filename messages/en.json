@@ -171,37 +171,9 @@
       "notFound": "No items found"
     },
     "AdminCustomers": {
-      "approve": "Approve",
-      "columnActions": "Actions",
-      "columnBusinessName": "Company",
-      "columnName": "Name",
-      "columnPhoneNumber": "Phone",
-      "columnRegistrationDate": "Registration date",
-      "columnStatus": "Status",
-      "columnSurname": "Surname",
-      "reject": "Block",
-      "rejectConfirmCancel": "No, cancel",
-      "rejectConfirmConfirm": "Yes, block the customer",
-      "rejectConfirmDescription": "Do you confirm blocking the customer?",
-      "rejectConfirmTitle": "Block customer",
       "title": "Your customers"
     },
     "AdminOrders": {
-      "accept": "Accept",
-      "columnActions": "Actions",
-      "columnCustomer": "Customer",
-      "columnDate": "Date",
-      "columnItems": "Items",
-      "columnStatus": "Status",
-      "columnTotal": "Total",
-      "complete": "Complete",
-      "detailDrawerTitle": "Order detail",
-      "details": "Details",
-      "reject": "Reject",
-      "rejectConfirmCancel": "No, cancel",
-      "rejectConfirmConfirm": "Yes, reject the order",
-      "rejectConfirmDescription": "Do you confirm rejecting the order from {customer}?",
-      "rejectConfirmTitle": "Order rejection",
       "title": "Orders"
     },
     "CustomerOrders": {
@@ -314,10 +286,44 @@
         }
       }
     },
+    "customers": {
+      "CustomersDataTable": {
+        "approve": "Approve",
+        "columnActions": "Actions",
+        "columnBusinessName": "Company",
+        "columnName": "Name",
+        "columnPhoneNumber": "Phone",
+        "columnRegistrationDate": "Registration date",
+        "columnStatus": "Status",
+        "columnSurname": "Surname",
+        "reject": "Block",
+        "rejectConfirmCancel": "No, cancel",
+        "rejectConfirmConfirm": "Yes, block the customer",
+        "rejectConfirmDescription": "Do you confirm blocking the customer?",
+        "rejectConfirmTitle": "Block customer"
+      }
+    },
     "orders": {
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 item} other {# items}}",
         "total": "Total"
+      },
+      "OrdersDataTable": {
+        "accept": "Accept",
+        "columnActions": "Actions",
+        "columnCustomer": "Customer",
+        "columnDate": "Date",
+        "columnItems": "Items",
+        "columnStatus": "Status",
+        "columnTotal": "Total",
+        "complete": "Complete",
+        "detailDrawerTitle": "Order detail",
+        "details": "Details",
+        "reject": "Reject",
+        "rejectConfirmCancel": "No, cancel",
+        "rejectConfirmConfirm": "Yes, reject the order",
+        "rejectConfirmDescription": "Do you confirm rejecting the order from {customer}?",
+        "rejectConfirmTitle": "Order rejection"
       },
       "RecreateCartButton": {
         "confirmCancel": "Cancel",
