@@ -57,7 +57,7 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
 
   return (
     <FieldSet className="contents">
-      <form className="flex w-full flex-col gap-6" onSubmit={form.handleSubmit(handleSubmit)}>
+      <form className="flex w-full flex-col gap-6 px-2" onSubmit={form.handleSubmit(handleSubmit)}>
         <div className="flex flex-col gap-2">
           <Heading as="h1">{t("phoneTitle")}</Heading>
           <Text tone="muted" variant="helper">
