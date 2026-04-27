@@ -19,16 +19,18 @@ const badgeVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
         destructive:
-          "bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         highlighted:
-          "bg-highlighted text-white [a&]:hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60",
+          "bg-highlighted text-highlighted-foreground [a&]:hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
         outline:
           "bg-background dark:bg-input/30 border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
         success:
-          "bg-success text-white [a&]:hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40 dark:bg-success/60",
+          "bg-success text-success-foreground [a&]:hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40 dark:bg-success/60",
+        warning:
+          "bg-warning text-warning-foreground [a&]:hover:bg-warning/90 focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40",
       },
     },
   }

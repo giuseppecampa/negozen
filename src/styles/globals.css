@@ -59,6 +59,11 @@
   --color-badge: var(--badge);
   --color-badge-foreground: var(--badge-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-highlighted: var(--highlighted);
+  --color-highlighted-foreground: var(--highlighted-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -75,7 +80,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-highlighted: var(--highlighted);
   --color-loader: var(--loader);
   --color-loader-inverse: var(--loader-inverse);
   --color-skeleton: var(--skeleton);
@@ -144,6 +148,12 @@
   --destructive-foreground: oklch(1 0 0);
   --badge: oklch(57.7% 0.245 27.325);
   --badge-foreground: oklch(1 0 0);
+  --success: oklch(0.6 0.17 150);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.8849 0.1805 94.78);
+  --warning-foreground: oklch(0 0 0);
+  --highlighted: oklch(0.6 0.2 250);
+  --highlighted-foreground: oklch(1 0 0);
   --border: oklch(0.92 0 0);
   --input: oklch(0.94 0 0);
   --ring: oklch(0.6 0.2 250);
@@ -160,8 +170,6 @@
   --sidebar-accent-foreground: oklch(0 0 0);
   --sidebar-border: oklch(0.94 0 0);
   --sidebar-ring: oklch(0 0 0);
-  --highlighted: oklch(0.6 0.2 250);
-  --success: oklch(0.6 0.17 150);
   --loader: oklch(0.708 0 0);
   --loader-inverse: oklch(0.985 0 0);
   --skeleton: oklch(0.556 0 0);
@@ -207,6 +215,12 @@
   --destructive-foreground: oklch(1 0 0);
   --badge: oklch(57.7% 0.245 27.325);
   --badge-foreground: oklch(1 0 0);
+  --success: oklch(0.7 0.18 150);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.8652 0.1768 90.38);
+  --warning-foreground: oklch(0 0 0);
+  --highlighted: oklch(0.7 0.17 250);
+  --highlighted-foreground: oklch(1 0 0);
   --border: oklch(0.26 0 0);
   --input: oklch(0.32 0 0);
   --ring: oklch(0.7 0.17 250);
@@ -223,8 +237,6 @@
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.32 0 0);
   --sidebar-ring: oklch(0.72 0 0);
-  --highlighted: oklch(0.7 0.17 250);
-  --success: oklch(0.7 0.18 150);
   --loader: oklch(0.985 0 0);
   --loader-inverse: oklch(0.708 0 0);
   --skeleton: oklch(0.708 0 0);

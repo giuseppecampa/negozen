@@ -29,11 +29,11 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-white",
+          "bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-destructive-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         ghostHighlighted: "hover:text-highlighted",
         highlighted:
-          "bg-highlighted hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60 text-white",
+          "bg-highlighted hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60 text-highlighted-foreground",
         input:
           "input-shadow px-3 text-base md:text-sm bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border justify-between disabled:input-disabled group-aria-busy/fieldset:bg-background group-aria-busy/fieldset:loading-skeleton group-aria-busy/fieldset:*:opacity-0 backdrop-blur-xl",
         link: "text-foreground underline-offset-4 hover:underline",
@@ -43,7 +43,9 @@ const buttonVariants = cva(
           "bg-background hover:bg-accent hover:text-accent-foreground dark:bg-[#181818]/80 dark:border-input dark:hover:bg-input/50 border",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         success:
-          "bg-success hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40 dark:bg-success/60 text-white",
+          "bg-success hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40 dark:bg-success/60 text-success-foreground",
+        warning:
+          "bg-warning hover:bg-warning/90 focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40 text-warning-foreground",
       },
     },
   }

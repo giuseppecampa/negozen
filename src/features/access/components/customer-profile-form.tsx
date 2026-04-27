@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FormInputText } from "@/components/input/input-text"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -47,11 +48,29 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
   })
 
   const isApproved = tenantMember?.status === TenantMemberStatus.APPROVED
+  const isRequesting = tenantMember?.status === TenantMemberStatus.REQUESTING
   const isSubmitDisabled =
     hasKeys(form.formState.errors) ||
     (isApproved && !form.formState.isDirty) ||
-    tenantMember?.status === TenantMemberStatus.REQUESTING ||
+    isRequesting ||
     isPending
+
+  const statusBadges = {
+    default: {
+      label: "Devi ancora inviare la richiesta di approvazione",
+      variant: "warning",
+    },
+    [TenantMemberStatus.APPROVED]: {
+      label: "Il tuo account è stato approvato",
+      variant: "success",
+    },
+    [TenantMemberStatus.REQUESTING]: {
+      label: "Il tuo account è in attesa di approvazione",
+      variant: "highlighted",
+    },
+  } as const
+
+  const statusBadge = statusBadges[tenantMember?.status || "default"]
 
   async function handleSubmit(values: CustomerProfileOutput) {
     if (isApproved) {
@@ -95,6 +114,9 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
           <CardHeader>
             <CardTitle>{"Come ti chiami?"}</CardTitle>
             <CardDescription>{"Qui puoi completare o aggiornare il tuo profilo"}</CardDescription>
+            <Badge className="mt-3" variant={statusBadge.variant}>
+              {statusBadge.label}
+            </Badge>
           </CardHeader>
           <CardContent>
             <FieldGroup className="grid gap-5">
