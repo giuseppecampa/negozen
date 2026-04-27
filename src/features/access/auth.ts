@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth"
 import { prismaAdapter } from "better-auth/adapters/prisma"
 import { phoneNumber } from "better-auth/plugins"
 
-import { PrismaClient } from "@/generated/prisma/client"
+import { PrismaClient, UserRole } from "@/generated/prisma/client"
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -18,6 +18,15 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => ({
+          data: { ...user, role: UserRole.TENANT_MEMBER },
+        }),
+      },
+    },
+  },
   plugins: [
     phoneNumber({
       otpLength: 4,
@@ -37,9 +46,9 @@ export const auth = betterAuth({
   ],
   user: {
     additionalFields: {
-      businessName: { required: false, type: "string" },
-      role: { required: true, type: "string" },
-      surname: { required: false, type: "string" },
+      businessName: { input: true, required: false, type: "string" },
+      role: { input: false, required: false, type: "string" },
+      surname: { input: true, required: false, type: "string" },
     },
   },
 })

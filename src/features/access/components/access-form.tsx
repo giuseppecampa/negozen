@@ -19,7 +19,6 @@ import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { redirectAfterAccess } from "@/features/access/actions"
 import { acceptTenantInvite } from "@/features/tenants/actions"
-import { UserRole } from "@/generated/prisma/enums"
 import { focusInput, selectInput } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -114,7 +113,6 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
       code: otp,
       disableSession: false,
       phoneNumber: phone,
-      role: UserRole.TENANT_MEMBER,
       updatePhoneNumber: false,
     })
     if (result.error) {
