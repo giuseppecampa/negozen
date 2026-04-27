@@ -32,6 +32,12 @@
       "recreateLoading": "Ricreazione del carrello...",
       "recreated": "Carrello ricreato"
     },
+    "customers": {
+      "approveLoading": "Approvazione in corso...",
+      "approved": "Cliente approvato",
+      "rejectLoading": "Blocco in corso...",
+      "rejected": "Cliente bloccato"
+    },
     "orders": {
       "acceptLoading": "Accettazione in corso...",
       "accepted": "Ordine accettato",
@@ -163,6 +169,22 @@
     },
     "AnonymousItem": {
       "notFound": "Nessun articolo trovato"
+    },
+    "AdminCustomers": {
+      "approve": "Approva",
+      "columnActions": "Azioni",
+      "columnBusinessName": "Azienda",
+      "columnName": "Nome",
+      "columnPhoneNumber": "Telefono",
+      "columnRegistrationDate": "Data di registrazione",
+      "columnStatus": "Stato",
+      "columnSurname": "Cognome",
+      "reject": "Blocca",
+      "rejectConfirmCancel": "No, annulla",
+      "rejectConfirmConfirm": "Sì, blocca il cliente",
+      "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
+      "rejectConfirmTitle": "Blocco del cliente",
+      "title": "I tuoi clienti"
     },
     "AdminOrders": {
       "accept": "Accetta",

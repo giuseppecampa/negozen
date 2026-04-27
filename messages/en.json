@@ -32,6 +32,12 @@
       "recreateLoading": "Recreating cart...",
       "recreated": "Cart recreated"
     },
+    "customers": {
+      "approveLoading": "Approving...",
+      "approved": "Customer approved",
+      "rejectLoading": "Blocking...",
+      "rejected": "Customer blocked"
+    },
     "orders": {
       "acceptLoading": "Accepting...",
       "accepted": "Order accepted",
@@ -163,6 +169,22 @@
     },
     "AnonymousItem": {
       "notFound": "No items found"
+    },
+    "AdminCustomers": {
+      "approve": "Approve",
+      "columnActions": "Actions",
+      "columnBusinessName": "Company",
+      "columnName": "Name",
+      "columnPhoneNumber": "Phone",
+      "columnRegistrationDate": "Registration date",
+      "columnStatus": "Status",
+      "columnSurname": "Surname",
+      "reject": "Block",
+      "rejectConfirmCancel": "No, cancel",
+      "rejectConfirmConfirm": "Yes, block the customer",
+      "rejectConfirmDescription": "Do you confirm blocking the customer?",
+      "rejectConfirmTitle": "Block customer",
+      "title": "Your customers"
     },
     "AdminOrders": {
       "accept": "Accept",

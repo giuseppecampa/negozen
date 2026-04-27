@@ -1,19 +1,20 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query"
+import { getTranslations } from "next-intl/server"
 
 import getQueryClient from "@/clients/query.client"
-import { DataTable } from "@/components/ui/data-table"
 import { dataTableSearchParamsCache } from "@/components/ui/data-table.parsers"
 import { Heading } from "@/components/ui/heading"
 import { queryCustomers, queryCustomersFiltersOptions } from "@/features/customers/queries"
 import { PageProps } from "@/lib/types"
 
-import { columns } from "./columns"
+import { CustomersDataTable } from "./columns"
 
 export default async function ({ searchParams }: PageProps) {
   const { filters, pageIndex, pageSize, sorting } =
     await dataTableSearchParamsCache.parse(searchParams)
 
-  const [customersFiltersOptions, customers] = await Promise.all([
+  const [t, customersFiltersOptions, customers] = await Promise.all([
+    getTranslations("pages.AdminCustomers"),
     queryCustomersFiltersOptions(),
     queryCustomers({ filters, pageIndex, pageSize, sorting }),
   ])
@@ -35,8 +36,8 @@ export default async function ({ searchParams }: PageProps) {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <div className="mx-auto flex w-7xl max-w-full flex-col gap-4 p-4">
-        <Heading as="h1">{"I tuoi clienti"}</Heading>
-        <DataTable columnPinning={{ left: ["select"] }} columns={columns} dataKey={dataKey} />
+        <Heading as="h1">{t("title")}</Heading>
+        <CustomersDataTable dataKey={dataKey} />
       </div>
     </HydrationBoundary>
   )
