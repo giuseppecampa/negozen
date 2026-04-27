@@ -1,4 +1,5 @@
 import { CirclePlus } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -9,7 +10,10 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/utils/tailwind.utils"
 
 async function Tenants() {
-  const tenants = await queryPlatformOwnerTenants()
+  const [t, tenants] = await Promise.all([
+    getTranslations("pages.OwnerTenants"),
+    queryPlatformOwnerTenants(),
+  ])
   return (
     <>
       <Link
@@ -20,7 +24,7 @@ async function Tenants() {
         href={ROUTES.OWNER_TENANTS_CREATE}
       >
         <CirclePlus className="size-8" strokeWidth={1} />
-        {"Crea tenant"}
+        {t("createTenant")}
       </Link>
       {tenants.map((tenant) => (
         <TenantCard key={tenant.id} tenant={tenant} />

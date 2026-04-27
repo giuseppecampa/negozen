@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -13,6 +14,8 @@ import { checkActionResult } from "@/utils/action.client.utils"
 import { TenantForm } from "./tenant-form"
 
 function TenantUpdateView({ tenant }: { tenant: Tenant }) {
+  const tActions = useTranslations("actions.tenants")
+
   const form = useForm({
     defaultValues: tenantAdapter.toForm(tenant),
     resolver: zodResolver(updateTenantSchema),
@@ -25,10 +28,10 @@ function TenantUpdateView({ tenant }: { tenant: Tenant }) {
       updateTenant(values).catch(() => {}),
       {
         error: (error) => error.message,
-        loading: "Aggiornamento in corso...",
+        loading: tActions("updateLoading"),
         success: (result) => {
           checkActionResult(result)
-          return "Tenant aggiornato"
+          return tActions("updated")
         },
       }
     )

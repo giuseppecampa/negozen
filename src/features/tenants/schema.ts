@@ -11,18 +11,18 @@ export type UpdateTenantOutput = z.output<typeof updateTenantSchema>
 
 export const createTenantSchema = z.object({
   address: z.string().trim().optional(),
-  email: z.email("Email non valida"),
+  email: z.email("features.tenants.schema.email.invalid"),
   isApprovalRequired: z.boolean().default(false),
-  logoUrl: z.url("URL non valido"),
-  name: z.string().trim().min(1, "Inserisci il nome del tenant"),
+  logoUrl: z.url("features.tenants.schema.logoUrl.invalid"),
+  name: z.string().trim().min(1, "features.tenants.schema.name.required"),
   openingHours: z.string().trim().optional(),
   phoneNumber1: z.string().trim().optional(),
   phoneNumber2: z.string().trim().optional(),
   slug: z
     .string()
     .trim()
-    .min(1, "Inserisci lo slug del tenant")
-    .regex(REGEX_SLUG, "Lo slug può contenere solo lettere minuscole, numeri e trattini"),
+    .min(1, "features.tenants.schema.slug.required")
+    .regex(REGEX_SLUG, "features.tenants.schema.slug.invalid"),
 })
 
 export const updateTenantSchema = createTenantSchema.extend(

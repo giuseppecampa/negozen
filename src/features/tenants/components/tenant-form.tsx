@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { UseFormReturn } from "react-hook-form"
 
 import { FormInputSwitch } from "@/components/input/input-switch"
@@ -33,16 +34,18 @@ type TenantFormProps = {
 }
 
 function TenantForm({ form, mode, onSubmit }: TenantFormProps) {
+  const t = useTranslations("features.tenants.TenantForm")
+
   const text = {
     create: {
-      description: "Qui puoi creare un nuovo tenant.",
-      submit: "Crea tenant",
-      title: "Crea tenant",
+      description: t("createDescription"),
+      submit: t("createSubmit"),
+      title: t("createTitle"),
     },
     update: {
-      description: "Qui puoi modificare i dati del tenant.",
-      submit: "Aggiorna tenant",
-      title: "Modifica tenant",
+      description: t("updateDescription"),
+      submit: t("updateSubmit"),
+      title: t("updateTitle"),
     },
   }
 
@@ -62,68 +65,68 @@ function TenantForm({ form, mode, onSubmit }: TenantFormProps) {
                 autoFocus
                 className="col-span-full md:col-span-4"
                 control={form.control}
-                label="Slug"
+                label={t("slug")}
                 name="slug"
                 required
               />
               <FormInputText
                 className="col-span-full md:col-span-4"
                 control={form.control}
-                label="Nome"
+                label={t("name")}
                 name="name"
                 required
               />
               <FormInputText
                 className="col-span-full md:col-span-4"
                 control={form.control}
-                label="Email"
+                label={t("email")}
                 name="email"
                 type="email"
               />
               <FormInputText
                 className="col-span-full md:col-span-6"
                 control={form.control}
-                label="Indirizzo"
+                label={t("address")}
                 name="address"
               />
               <FormInputText
                 className="col-span-full md:col-span-3"
                 control={form.control}
-                label="Telefono 1"
+                label={t("phoneNumber1")}
                 name="phoneNumber1"
-                placeholder="+39 000 000 0000"
+                placeholder={t("phonePlaceholder")}
               />
               <FormInputText
                 className="col-span-full md:col-span-3"
                 control={form.control}
-                label="Telefono 2"
+                label={t("phoneNumber2")}
                 name="phoneNumber2"
-                placeholder="+39 000 000 0000"
+                placeholder={t("phonePlaceholder")}
               />
               <FormInputText
                 className="col-span-full md:col-span-4"
                 control={form.control}
-                label="Orari di apertura"
+                label={t("openingHours")}
                 name="openingHours"
-                placeholder="Lun-Ven 09:00-18:00"
+                placeholder={t("openingHoursPlaceholder")}
               />
               <FormInputText
                 className="col-span-full md:col-span-8"
                 control={form.control}
-                label="URL logo"
+                label={t("logoUrl")}
                 name="logoUrl"
               />
               <FormInputSwitch
                 className="col-span-full md:col-span-full"
                 control={form.control}
                 errors={null}
-                label="Richiedi approvazione per visualizzare i prezzi"
+                label={t("isApprovalRequired")}
                 name="isApprovalRequired"
               />
             </FieldGroup>
           </CardContent>
           <CardFooter className="flex justify-end gap-3">
-            <BackLink variant="outline">{"Annulla"}</BackLink>
+            <BackLink variant="outline">{t("cancel")}</BackLink>
             <Button disabled={isSubmitted && !isValid} type="submit">
               {text[mode].submit}
             </Button>

@@ -1,6 +1,7 @@
 "use client"
 
 import { RefreshCw } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Dispatch, SetStateAction, useState } from "react"
 import { toast } from "sonner"
 
@@ -66,14 +67,16 @@ const TAG_SPECS: TagSpec[] = [
   },
 ]
 
-const INPUT_LABELS: Record<NonNullable<TagSpec["needs"]>, string> = {
-  itemId: "Item id",
-  userId: "User id",
-}
-
 function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
+  const t = useTranslations("pages.OwnerTenantCache")
+  const tActions = useTranslations("actions.cache")
   const [itemId, setItemId] = useState("")
   const [userId, setUserId] = useState("")
+
+  const inputLabels: Record<NonNullable<TagSpec["needs"]>, string> = {
+    itemId: t("itemIdLabel"),
+    userId: t("userIdLabel"),
+  }
 
   const fields: Record<
     NonNullable<TagSpec["needs"]>,
@@ -95,7 +98,7 @@ function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
     }
     toast.promise(run(), {
       error: (error: Error) => error.message,
-      loading: "Invalidazione in corso...",
+      loading: tActions("tagInvalidateLoading"),
       success: (result) => {
         checkActionResult(result)
         return result.success
@@ -112,9 +115,9 @@ function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
         <CardContent className="flex flex-col gap-3 px-3">
           <InputText
             errors={null}
-            label={INPUT_LABELS[spec.needs]}
+            label={inputLabels[spec.needs]}
             onChangeValue={activeField.onChange}
-            placeholder="es. cki7..."
+            placeholder={t("idPlaceholder")}
             value={activeField.value}
           />
         </CardContent>
@@ -127,7 +130,7 @@ function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
           size="sm"
         >
           <RefreshCw />
-          {"Invalida"}
+          {t("invalidate")}
         </Button>
       </CardFooter>
     </Card>
@@ -135,9 +138,10 @@ function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
 }
 
 export default function ({ tenant }: { tenant: Tenant }) {
+  const t = useTranslations("pages.OwnerTenantCache")
   return (
     <div className="flex flex-col gap-4 p-3">
-      <Heading as="h1">{`Invalidazione cache - ${tenant.name}`}</Heading>
+      <Heading as="h1">{t("title", { tenantName: tenant.name })}</Heading>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {TAG_SPECS.map((spec) => (
           <TagCard key={spec.tag} spec={spec} tenant={tenant} />

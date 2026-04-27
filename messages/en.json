@@ -22,14 +22,24 @@
       "signedIn": "Signed in"
     },
     "cache": {
+      "tagInvalidateLoading": "Invalidating...",
       "tagInvalidated": "Tag {tag} invalidated"
     },
     "tenants": {
+      "activated": "Tenant activated",
+      "createLoading": "Creating...",
+      "created": "Tenant created",
+      "deactivated": "Tenant deactivated",
       "invalidInvite": "This invite link is invalid or has expired.",
+      "inviteCreateError": "Error while creating the invite",
+      "inviteCreateLoading": "Creating invite...",
+      "inviteCreated": "Invite link copied to clipboard",
       "loginRequired": "You must log in to accept this invite.",
       "membershipRequestLoading": "Sending request...",
       "membershipRequested": "Request sent",
-      "slugAlreadyExists": "The slug is already in use"
+      "slugAlreadyExists": "The slug is already in use",
+      "updateLoading": "Updating...",
+      "updated": "Tenant updated"
     },
     "items": {
       "duplicateName": "An item with this name already exists.",
@@ -103,6 +113,20 @@
       "errorTitle": "Error",
       "invalidMessage": "This invite link is invalid or has expired.",
       "invalidTitle": "Invalid invite"
+    },
+    "OwnerTenant": {
+      "notFound": "Tenant not found"
+    },
+    "OwnerTenantCache": {
+      "idPlaceholder": "e.g. cki7...",
+      "invalidate": "Invalidate",
+      "itemIdLabel": "Item id",
+      "notFound": "Tenant not found",
+      "title": "Cache invalidation - {tenantName}",
+      "userIdLabel": "User id"
+    },
+    "OwnerTenants": {
+      "createTenant": "Create tenant"
     }
   },
   "features": {
@@ -139,6 +163,61 @@
         "phone": {
           "invalid": "Invalid phone number",
           "required": "Enter the phone number"
+        }
+      }
+    },
+    "tenants": {
+      "TenantActiveToggle": {
+        "confirmActivateDescription": "The tenant will be activated and made accessible.",
+        "confirmActivateTitle": "Activate tenant?",
+        "confirmDeactivateDescription": "The tenant will be deactivated and no longer accessible.",
+        "confirmDeactivateTitle": "Deactivate tenant?"
+      },
+      "TenantCard": {
+        "admin": "Admin",
+        "cache": "Cache",
+        "inviteAdmin": "Invite admin",
+        "settings": "Settings"
+      },
+      "TenantForm": {
+        "address": "Address",
+        "cancel": "Cancel",
+        "createDescription": "Here you can create a new tenant.",
+        "createSubmit": "Create tenant",
+        "createTitle": "Create tenant",
+        "email": "Email",
+        "isApprovalRequired": "Require approval to view prices",
+        "logoUrl": "Logo URL",
+        "name": "Name",
+        "openingHours": "Opening hours",
+        "openingHoursPlaceholder": "Mon-Fri 09:00-18:00",
+        "phoneNumber1": "Phone 1",
+        "phoneNumber2": "Phone 2",
+        "phonePlaceholder": "+39 000 000 0000",
+        "slug": "Slug",
+        "updateDescription": "Here you can update the tenant data.",
+        "updateSubmit": "Update tenant",
+        "updateTitle": "Edit tenant"
+      },
+      "TenantProfile": {
+        "address": "Address",
+        "email": "E-mail",
+        "openingHours": "Hours",
+        "phone": "Phone"
+      },
+      "schema": {
+        "email": {
+          "invalid": "Invalid email"
+        },
+        "logoUrl": {
+          "invalid": "Invalid URL"
+        },
+        "name": {
+          "required": "Enter the tenant name"
+        },
+        "slug": {
+          "invalid": "The slug can only contain lowercase letters, numbers and dashes",
+          "required": "Enter the tenant slug"
         }
       }
     }

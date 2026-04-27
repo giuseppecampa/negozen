@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server"
 import z from "zod"
 
 import { PageShell } from "@/components/ui/page-shell"
@@ -17,10 +18,11 @@ export default async function ({ params }: PageProps) {
     return <PageClient tenant={tenant} />
   }
 
+  const t = await getTranslations("pages.OwnerTenantCache")
   return (
     <PageShell centered offset="header">
       <Text align="center" tone="muted" variant="lead">
-        {"Tenant non trovato"}
+        {t("notFound")}
       </Text>
     </PageShell>
   )

@@ -22,14 +22,24 @@
       "signedIn": "Accesso effettuato"
     },
     "cache": {
+      "tagInvalidateLoading": "Invalidazione in corso...",
       "tagInvalidated": "Tag {tag} invalidato"
     },
     "tenants": {
+      "activated": "Tenant attivato",
+      "createLoading": "Creazione in corso...",
+      "created": "Tenant creato",
+      "deactivated": "Tenant disattivato",
       "invalidInvite": "Il link di invito non è valido o è scaduto.",
+      "inviteCreateError": "Errore nella creazione dell’invito",
+      "inviteCreateLoading": "Creazione dell’invito in corso...",
+      "inviteCreated": "Link di invito copiato negli appunti",
       "loginRequired": "Devi effettuare l’accesso per accettare l’invito.",
       "membershipRequestLoading": "Invio della richiesta in corso...",
       "membershipRequested": "Richiesta inviata",
-      "slugAlreadyExists": "Lo slug è già in uso"
+      "slugAlreadyExists": "Lo slug è già in uso",
+      "updateLoading": "Aggiornamento in corso...",
+      "updated": "Tenant aggiornato"
     },
     "items": {
       "duplicateName": "Esiste già un articolo con questo nome.",
@@ -103,6 +113,20 @@
       "errorTitle": "Errore",
       "invalidMessage": "Questo link di invito non è valido o è scaduto.",
       "invalidTitle": "Invito non valido"
+    },
+    "OwnerTenant": {
+      "notFound": "Tenant non trovato"
+    },
+    "OwnerTenantCache": {
+      "idPlaceholder": "es. cki7...",
+      "invalidate": "Invalida",
+      "itemIdLabel": "Item id",
+      "notFound": "Tenant non trovato",
+      "title": "Invalidazione cache - {tenantName}",
+      "userIdLabel": "User id"
+    },
+    "OwnerTenants": {
+      "createTenant": "Crea tenant"
     }
   },
   "features": {
@@ -139,6 +163,61 @@
         "phone": {
           "invalid": "Numero di telefono non valido",
           "required": "Inserisci il numero di telefono"
+        }
+      }
+    },
+    "tenants": {
+      "TenantActiveToggle": {
+        "confirmActivateDescription": "Il tenant verrà attivato e sarà accessibile.",
+        "confirmActivateTitle": "Attivare il tenant?",
+        "confirmDeactivateDescription": "Il tenant verrà disattivato e non sarà più accessibile.",
+        "confirmDeactivateTitle": "Disattivare il tenant?"
+      },
+      "TenantCard": {
+        "admin": "Admin",
+        "cache": "Cache",
+        "inviteAdmin": "Invita admin",
+        "settings": "Impostazioni"
+      },
+      "TenantForm": {
+        "address": "Indirizzo",
+        "cancel": "Annulla",
+        "createDescription": "Qui puoi creare un nuovo tenant.",
+        "createSubmit": "Crea tenant",
+        "createTitle": "Crea tenant",
+        "email": "Email",
+        "isApprovalRequired": "Richiedi approvazione per visualizzare i prezzi",
+        "logoUrl": "URL logo",
+        "name": "Nome",
+        "openingHours": "Orari di apertura",
+        "openingHoursPlaceholder": "Lun-Ven 09:00-18:00",
+        "phoneNumber1": "Telefono 1",
+        "phoneNumber2": "Telefono 2",
+        "phonePlaceholder": "+39 000 000 0000",
+        "slug": "Slug",
+        "updateDescription": "Qui puoi modificare i dati del tenant.",
+        "updateSubmit": "Aggiorna tenant",
+        "updateTitle": "Modifica tenant"
+      },
+      "TenantProfile": {
+        "address": "Indirizzo",
+        "email": "E-mail",
+        "openingHours": "Orari",
+        "phone": "Telefono"
+      },
+      "schema": {
+        "email": {
+          "invalid": "Email non valida"
+        },
+        "logoUrl": {
+          "invalid": "URL non valido"
+        },
+        "name": {
+          "required": "Inserisci il nome del tenant"
+        },
+        "slug": {
+          "invalid": "Lo slug può contenere solo lettere minuscole, numeri e trattini",
+          "required": "Inserisci lo slug del tenant"
         }
       }
     }

@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -12,6 +13,8 @@ import { checkActionResult } from "@/utils/action.client.utils"
 import { TenantForm } from "./tenant-form"
 
 function TenantCreateView() {
+  const tActions = useTranslations("actions.tenants")
+
   const form = useForm({
     defaultValues: {
       address: "",
@@ -33,10 +36,10 @@ function TenantCreateView() {
       createTenant(values).catch(() => {}),
       {
         error: (error) => error.message,
-        loading: "Creazione in corso...",
+        loading: tActions("createLoading"),
         success: (result) => {
           checkActionResult(result)
-          return "Tenant creato"
+          return tActions("created")
         },
       }
     )

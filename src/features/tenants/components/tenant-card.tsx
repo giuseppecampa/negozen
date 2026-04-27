@@ -1,6 +1,7 @@
 "use client"
 
 import { Copy, ExternalLink, RefreshCw, Settings } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -21,18 +22,20 @@ type TenantCardProps = {
 
 function TenantCard(props: TenantCardProps) {
   const { className, tenant } = props
+  const t = useTranslations("features.tenants.TenantCard")
+  const tActions = useTranslations("actions.tenants")
 
   async function handleInvite() {
     toast.promise(createTenantInvite(tenant.id), {
-      error: "Errore nella creazione dell’invito",
-      loading: "Creazione dell’invito in corso...",
+      error: tActions("inviteCreateError"),
+      loading: tActions("inviteCreateLoading"),
       success: async (invite) => {
         if (invite.inviteUrl) {
           const fullUrl = `${window.location.origin}${invite.inviteUrl}`
           await navigator.clipboard.writeText(fullUrl)
-          return "Link di invito copiato negli appunti"
+          return tActions("inviteCreated")
         }
-        return "Errore nella creazione dell'invito"
+        return tActions("inviteCreateError")
       },
     })
   }
@@ -49,20 +52,20 @@ function TenantCard(props: TenantCardProps) {
       <CardContent className="flex flex-wrap items-center justify-end gap-3 px-3">
         <Button className="mr-auto gap-2" onClick={handleInvite} size="sm">
           <Copy />
-          {"Invita admin"}
+          {t("inviteAdmin")}
         </Button>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
           href={ROUTES.OWNER_TENANT_CACHE(tenant.id)}
         >
-          {"Cache"}
+          {t("cache")}
           <RefreshCw />
         </Link>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
           href={ROUTES.OWNER_TENANT(tenant.id)}
         >
-          {"Impostazioni"}
+          {t("settings")}
           <Settings />
         </Link>
         <Link
@@ -71,7 +74,7 @@ function TenantCard(props: TenantCardProps) {
           rel="noopener noreferrer"
           target="_blank"
         >
-          {"Admin"}
+          {t("admin")}
           <ExternalLink />
         </Link>
       </CardContent>

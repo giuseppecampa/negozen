@@ -1,6 +1,7 @@
 "use client"
 
 import { Circle, Power } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { toast } from "sonner"
 
@@ -16,14 +17,14 @@ type TenantActiveToggleProps = {
 }
 
 export function TenantActiveToggle({ isActive, tenantId }: TenantActiveToggleProps) {
+  const t = useTranslations("features.tenants.TenantActiveToggle")
+  const tActions = useTranslations("actions.tenants")
   const [isPending, startTransition] = useTransition()
 
   async function handleClick() {
     const confirmed = await dialog.confirm({
-      description: isActive
-        ? "Il tenant verrà disattivato e non sarà più accessibile."
-        : "Il tenant verrà attivato e sarà accessibile.",
-      title: isActive ? "Disattivare il tenant?" : "Attivare il tenant?",
+      description: isActive ? t("confirmDeactivateDescription") : t("confirmActivateDescription"),
+      title: isActive ? t("confirmDeactivateTitle") : t("confirmActivateTitle"),
     })
     if (confirmed) {
       startTransition(async () => {
@@ -31,7 +32,7 @@ export function TenantActiveToggle({ isActive, tenantId }: TenantActiveTogglePro
         if (result?.error) {
           toast.error(result.error)
         } else {
-          toast.success(isActive ? "Tenant disattivato" : "Tenant attivato")
+          toast.success(isActive ? tActions("deactivated") : tActions("activated"))
         }
       })
     }

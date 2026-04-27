@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Text } from "@/components/ui/text"
@@ -11,21 +12,22 @@ type TenantProfileItem = {
   value: string
 }
 
-function TenantProfile({ tenant }: { tenant: Tenant }) {
+async function TenantProfile({ tenant }: { tenant: Tenant }) {
+  const t = await getTranslations("features.tenants.TenantProfile")
   const profileItems: TenantProfileItem[] = []
 
   if (tenant.address) {
-    profileItems.push({ icon: <MapPin />, label: "Indirizzo", value: tenant.address })
+    profileItems.push({ icon: <MapPin />, label: t("address"), value: tenant.address })
   }
 
   if (tenant.openingHours) {
-    profileItems.push({ icon: <Clock />, label: "Orari", value: tenant.openingHours })
+    profileItems.push({ icon: <Clock />, label: t("openingHours"), value: tenant.openingHours })
   }
 
   profileItems.push({
     href: `mailto:${tenant.email}`,
     icon: <Mail />,
-    label: "E-mail",
+    label: t("email"),
     value: tenant.email,
   })
 
@@ -33,7 +35,7 @@ function TenantProfile({ tenant }: { tenant: Tenant }) {
     profileItems.push({
       href: `tel:${tenant.phoneNumber1}`,
       icon: <Phone />,
-      label: "Telefono",
+      label: t("phone"),
       value: tenant.phoneNumber1,
     })
   }
@@ -42,7 +44,7 @@ function TenantProfile({ tenant }: { tenant: Tenant }) {
     profileItems.push({
       href: `tel:${tenant.phoneNumber2}`,
       icon: <Phone />,
-      label: "Telefono",
+      label: t("phone"),
       value: tenant.phoneNumber2,
     })
   }
