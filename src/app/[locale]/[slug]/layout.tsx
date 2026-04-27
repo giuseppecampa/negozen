@@ -6,6 +6,21 @@ import { LayoutProps } from "@/lib/types"
 import { CartProvider } from "@/providers/cart.provider"
 import { TenantProvider } from "@/providers/tenant.provider"
 
+export async function generateMetadata() {
+  const tenant = await requireTenant()
+  return {
+    icons: {
+      apple: tenant.logoUrl,
+      icon: tenant.logoUrl,
+      shortcut: tenant.logoUrl,
+    },
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+    openGraph: { images: [tenant.logoUrl] },
+    title: tenant.name,
+    twitter: { images: [tenant.logoUrl] },
+  }
+}
+
 export default async function ({ children }: LayoutProps) {
   const [tenant, user, personType] = await Promise.all([
     requireTenant(),
