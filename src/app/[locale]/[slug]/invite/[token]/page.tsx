@@ -16,10 +16,7 @@ const ParamsSchema = z.object({ token: z.string().default("") })
 export default async function ({ params }: PageProps) {
   const { token } = ParamsSchema.parse(await params)
 
-  const [t, invite] = await Promise.all([
-    getTranslations("pages.Invite"),
-    queryTenantInvite(token),
-  ])
+  const [t, invite] = await Promise.all([getTranslations("pages.Invite"), queryTenantInvite(token)])
 
   if (!invite) {
     return (

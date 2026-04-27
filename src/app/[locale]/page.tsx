@@ -17,7 +17,7 @@ async function Tenants() {
       {tenants.map((tenant) => (
         <Link
           className={cn(buttonVariants({ size: "sm" }), "gap-2 rounded-full")}
-          href={ROUTES.ANONYMOUS_HOME(tenant.slug)}
+          href={`${ROUTES.ANONYMOUS_HOME(tenant.slug)}?welcome=1`}
           key={tenant.id}
           rel="noopener noreferrer"
           target="_blank"
