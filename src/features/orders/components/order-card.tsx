@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -32,28 +32,28 @@ const STATUS_VARIANTS: Record<OrderStatus, "default" | "destructive" | "highligh
     REJECTED: "destructive",
   }
 
-function formatDate(date: Date) {
-  return date.toLocaleDateString("it-IT", {
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    month: "long",
-    year: "numeric",
-  })
-}
-
 function OrderCard({ order }: { order: OrderCardOrder }) {
-  const t = useTranslations("enums.OrderStatus")
+  const tStatus = useTranslations("enums.OrderStatus")
+  const t = useTranslations("features.orders.OrderCard")
+  const format = useFormatter()
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between gap-2">
         <div className="flex flex-col gap-1">
-          <CardTitle className="text-base">{formatDate(order.createdAt)}</CardTitle>
+          <CardTitle className="text-base">
+            {format.dateTime(order.createdAt, {
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit",
+              month: "long",
+              year: "numeric",
+            })}
+          </CardTitle>
           <Text tone="muted" variant="helper">
-            {`${order.items.length} ${order.items.length === 1 ? "articolo" : "articoli"}`}
+            {t("itemsCount", { count: order.items.length })}
           </Text>
         </div>
-        <Badge variant={STATUS_VARIANTS[order.status]}>{t(order.status)}</Badge>
+        <Badge variant={STATUS_VARIANTS[order.status]}>{tStatus(order.status)}</Badge>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <ul className="flex flex-col gap-1.5">
@@ -72,7 +72,7 @@ function OrderCard({ order }: { order: OrderCardOrder }) {
           ))}
         </ul>
         <div className="flex items-center justify-between border-t pt-3">
-          <Text as="span">{"Totale"}</Text>
+          <Text as="span">{t("total")}</Text>
           <Text as="span">{`${formatAmount(order.total, 2)}€`}</Text>
         </div>
         <div className="flex justify-end">

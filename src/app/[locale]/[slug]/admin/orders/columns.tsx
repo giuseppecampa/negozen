@@ -2,13 +2,13 @@
 
 import { ColumnDef } from "@tanstack/react-table"
 import { Check, Eye, X } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import { useState, useTransition } from "react"
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { DataTableSortingColumn } from "@/components/ui/data-table"
+import { DataTable, DataTableSortingColumn } from "@/components/ui/data-table"
 import {
   Drawer,
   DrawerClose,
@@ -61,13 +61,19 @@ function StatusCell({ status }: { status: OrderStatus }) {
   return <Badge variant={STATUS_VARIANTS[status]}>{t(status)}</Badge>
 }
 
+function DateCell({ date }: { date: Date }) {
+  const format = useFormatter()
+  return <>{format.dateTime(date, { day: "2-digit", month: "2-digit", year: "numeric" })}</>
+}
+
 function DetailCell({ order }: { order: OrderRow }) {
+  const t = useTranslations("pages.AdminOrders")
   const [isOpen, setIsOpen] = useState(false)
   return (
     <Drawer direction="right" onOpenChange={setIsOpen} open={isOpen}>
       <Button onClick={() => setIsOpen(true)} size="table" variant="outline">
         <Eye />
-        {"Dettagli"}
+        {t("details")}
       </Button>
       <DrawerContent className="data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-md">
         <DrawerHeader>
@@ -76,7 +82,7 @@ function DetailCell({ order }: { order: OrderRow }) {
               <X />
             </DrawerClose>
             <div className="flex flex-col gap-0.5">
-              <DrawerTitle>{"Dettaglio ordine"}</DrawerTitle>
+              <DrawerTitle>{t("detailDrawerTitle")}</DrawerTitle>
               <DrawerDescription>{getCustomerFullName(order.customer)}</DrawerDescription>
             </div>
           </div>
@@ -92,14 +98,18 @@ function DetailCell({ order }: { order: OrderRow }) {
 function ActionsCell({ order }: { order: OrderRow }) {
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
+  const t = useTranslations("pages.AdminOrders")
+  const tActions = useTranslations("actions.orders")
 
   async function transition(nextStatus: OrderStatus, loading: string, success: string) {
     if (nextStatus === OrderStatus.REJECTED) {
       const confirmed = await dialog.confirm({
-        description: `Confermi di voler rifiutare l'ordine di ${getCustomerFullName(order.customer)}?`,
-        title: "Rifiuto dell’ordine",
-        titleCancel: "No, annulla",
-        titleConfirm: "Sì, rifiuta l’ordine",
+        description: t("rejectConfirmDescription", {
+          customer: getCustomerFullName(order.customer),
+        }),
+        title: t("rejectConfirmTitle"),
+        titleCancel: t("rejectConfirmCancel"),
+        titleConfirm: t("rejectConfirmConfirm"),
       })
       if (!confirmed) return
     }
@@ -128,84 +138,94 @@ function ActionsCell({ order }: { order: OrderRow }) {
         <>
           <Button
             onClick={() =>
-              transition(OrderStatus.REJECTED, "Rifiuto in corso...", "Ordine rifiutato")
+              transition(OrderStatus.REJECTED, tActions("rejectLoading"), tActions("rejected"))
             }
             size="table"
             variant="outline"
           >
             <X className="text-destructive" />
-            {"Rifiuta"}
+            {t("reject")}
           </Button>
           <Button
             onClick={() =>
-              transition(OrderStatus.ACCEPTED, "Accettazione in corso...", "Ordine accettato")
+              transition(OrderStatus.ACCEPTED, tActions("acceptLoading"), tActions("accepted"))
             }
             size="table"
             variant="outline"
           >
             <Check className="text-success" />
-            {"Accetta"}
+            {t("accept")}
           </Button>
         </>
       )}
       {order.status === OrderStatus.ACCEPTED && (
         <Button
           onClick={() =>
-            transition(OrderStatus.CLOSED, "Completamento in corso...", "Ordine completato")
+            transition(OrderStatus.CLOSED, tActions("closeLoading"), tActions("closed"))
           }
           size="table"
           variant="outline"
         >
           <Check className="text-success" />
-          {"Completa"}
+          {t("complete")}
         </Button>
       )}
     </div>
   )
 }
 
-export const columns: ColumnDef<OrderRow>[] = [
-  {
-    accessorKey: "status",
-    cell: (ctx) => <StatusCell status={ctx.getValue<OrderStatus>()} />,
-    enableColumnFilter: true,
-    header: "Stato",
-    size: 130,
-  },
-  {
-    ...DataTableSortingColumn<OrderRow>("Data"),
-    accessorKey: "createdAt",
-    cell: (ctx) => ctx.getValue<Date>().toLocaleDateString("it-IT"),
-    size: 120,
-  },
-  {
-    ...DataTableSortingColumn<OrderRow>("Cliente"),
-    accessorKey: "customer",
-    cell: (ctx) => (
-      <div className="flex flex-col">
-        <Text as="span" className="truncate">
-          {getCustomerFullName(ctx.row.original.customer)}
-        </Text>
-      </div>
-    ),
-    enableResizing: true,
-    size: 220,
-  },
-  {
-    accessorKey: "itemsCount",
-    header: "Articoli",
-    size: 90,
-  },
-  {
-    ...DataTableSortingColumn<OrderRow>("Totale"),
-    accessorKey: "total",
-    cell: (ctx) => `${formatAmount(ctx.getValue<number>(), 2)}€`,
-    size: 120,
-  },
-  {
-    cell: (ctx) => <ActionsCell order={ctx.row.original} />,
-    header: "Azioni",
-    id: "actions",
-    size: 300,
-  },
-]
+function useOrdersColumns(): ColumnDef<OrderRow>[] {
+  const t = useTranslations("pages.AdminOrders")
+  return [
+    {
+      accessorKey: "status",
+      cell: (ctx) => <StatusCell status={ctx.getValue<OrderStatus>()} />,
+      enableColumnFilter: true,
+      header: t("columnStatus"),
+      size: 130,
+    },
+    {
+      ...DataTableSortingColumn<OrderRow>(t("columnDate")),
+      accessorKey: "createdAt",
+      cell: (ctx) => <DateCell date={ctx.getValue<Date>()} />,
+      size: 120,
+    },
+    {
+      ...DataTableSortingColumn<OrderRow>(t("columnCustomer")),
+      accessorKey: "customer",
+      cell: (ctx) => (
+        <div className="flex flex-col">
+          <Text as="span" className="truncate">
+            {getCustomerFullName(ctx.row.original.customer)}
+          </Text>
+        </div>
+      ),
+      enableResizing: true,
+      size: 220,
+    },
+    {
+      accessorKey: "itemsCount",
+      header: t("columnItems"),
+      size: 90,
+    },
+    {
+      ...DataTableSortingColumn<OrderRow>(t("columnTotal")),
+      accessorKey: "total",
+      cell: (ctx) => `${formatAmount(ctx.getValue<number>(), 2)}€`,
+      size: 120,
+    },
+    {
+      cell: (ctx) => <ActionsCell order={ctx.row.original} />,
+      header: t("columnActions"),
+      id: "actions",
+      size: 300,
+    },
+  ]
+}
+
+function OrdersDataTable({ dataKey }: { dataKey: string }) {
+  const columns = useOrdersColumns()
+  return <DataTable columns={columns} dataKey={dataKey} />
+}
+
+export { OrdersDataTable }

@@ -28,11 +28,24 @@
     "cart": {
       "itemNotFound": "Articolo non trovato",
       "noItemsAvailable": "Nessun articolo dell’ordine è ancora disponibile",
-      "orderNotFound": "Ordine non trovato"
+      "orderNotFound": "Ordine non trovato",
+      "recreateLoading": "Ricreazione del carrello...",
+      "recreated": "Carrello ricreato"
     },
     "orders": {
+      "acceptLoading": "Accettazione in corso...",
+      "accepted": "Ordine accettato",
+      "closeLoading": "Completamento in corso...",
+      "closed": "Ordine completato",
       "createLoading": "Invio dell’ordine...",
-      "created": "Ordine inviato"
+      "created": "Ordine inviato",
+      "invalidStatusTransition": "Transizione di stato non consentita",
+      "noOrderableItems": "Non ci sono articoli disponibili per l’ordine",
+      "notApproved": "Il tuo account non è ancora approvato",
+      "notFound": "Ordine non trovato",
+      "rejectLoading": "Rifiuto in corso...",
+      "rejected": "Ordine rifiutato",
+      "statusUpdated": "Stato dell’ordine aggiornato"
     },
     "tenants": {
       "activated": "Tenant attivato",
@@ -151,6 +164,28 @@
     "AnonymousItem": {
       "notFound": "Nessun articolo trovato"
     },
+    "AdminOrders": {
+      "accept": "Accetta",
+      "columnActions": "Azioni",
+      "columnCustomer": "Cliente",
+      "columnDate": "Data",
+      "columnItems": "Articoli",
+      "columnStatus": "Stato",
+      "columnTotal": "Totale",
+      "complete": "Completa",
+      "detailDrawerTitle": "Dettaglio ordine",
+      "details": "Dettagli",
+      "reject": "Rifiuta",
+      "rejectConfirmCancel": "No, annulla",
+      "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
+      "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
+      "rejectConfirmTitle": "Rifiuto dell’ordine",
+      "title": "Ordini"
+    },
+    "CustomerOrders": {
+      "empty": "Ancora nessun ordine",
+      "title": "I tuoi ordini"
+    },
     "UserCart": {
       "approvalRequiredCancel": "Annulla",
       "approvalRequiredConfirm": "Completa il tuo profilo",
@@ -255,6 +290,19 @@
           "invalid": "Lo slug può contenere solo lettere minuscole, numeri e trattini",
           "required": "Inserisci lo slug del tenant"
         }
+      }
+    },
+    "orders": {
+      "OrderCard": {
+        "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
+        "total": "Totale"
+      },
+      "RecreateCartButton": {
+        "confirmCancel": "Annulla",
+        "confirmConfirm": "Sostituisci",
+        "confirmDescription": "Il carrello attuale verrà sostituito con gli articoli di questo ordine. Vuoi continuare?",
+        "confirmTitle": "Svuotare il carrello?",
+        "trigger": "Ricrea carrello"
       }
     },
     "items": {

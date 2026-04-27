@@ -1,7 +1,7 @@
 "use server"
 
 import "server-only"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { updateTag } from "next/cache"
 
 import prisma from "@/clients/prisma.client"
@@ -16,9 +16,10 @@ import { tenantRedirect } from "@/utils/tenant.utils"
 
 export async function createOrderFromCart() {
   const { tenant, tenantMember, user } = await requireTenantCustomer()
+  const t = await getTranslations("actions.orders")
 
   if (tenantMember?.status !== TenantMemberStatus.APPROVED) {
-    return createActionError("Il tuo account non è ancora approvato")
+    return createActionError(t("notApproved"))
   }
 
   try {
@@ -35,7 +36,7 @@ export async function createOrderFromCart() {
       )
 
       if (orderableItems.length === 0) {
-        return createActionError("Non ci sono articoli disponibili per l’ordine")
+        return createActionError(t("noOrderableItems"))
       }
 
       const total = orderableItems.reduce(
@@ -87,16 +88,17 @@ const ALLOWED_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
 
 export async function updateOrderStatus(orderId: string, nextStatus: OrderStatus) {
   const { tenant } = await requireTenantAdmin()
+  const t = await getTranslations("actions.orders")
   try {
     const order = await prisma.order.findUnique({
       select: { status: true, userId: true },
       where: { id: orderId, tenantId: tenant.id },
     })
     if (!order) {
-      return createActionError("Ordine non trovato")
+      return createActionError(t("notFound"))
     }
     if (!ALLOWED_TRANSITIONS[order.status].includes(nextStatus)) {
-      return createActionError("Transizione di stato non consentita")
+      return createActionError(t("invalidStatusTransition"))
     }
     await prisma.order.update({
       data: { status: nextStatus },
@@ -104,7 +106,7 @@ export async function updateOrderStatus(orderId: string, nextStatus: OrderStatus
     })
     updateTag(TAGS.TENANT_ORDERS(tenant.id))
     updateTag(TAGS.TENANT_USER_ORDERS(tenant.id, order.userId))
-    return { success: "Stato dell’ordine aggiornato" }
+    return { success: t("statusUpdated") }
   } catch (error) {
     return createActionError(error)
   }

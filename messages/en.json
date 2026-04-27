@@ -28,11 +28,24 @@
     "cart": {
       "itemNotFound": "Item not found",
       "noItemsAvailable": "No items from the order are still available",
-      "orderNotFound": "Order not found"
+      "orderNotFound": "Order not found",
+      "recreateLoading": "Recreating cart...",
+      "recreated": "Cart recreated"
     },
     "orders": {
+      "acceptLoading": "Accepting...",
+      "accepted": "Order accepted",
+      "closeLoading": "Completing...",
+      "closed": "Order completed",
       "createLoading": "Sending order...",
-      "created": "Order sent"
+      "created": "Order sent",
+      "invalidStatusTransition": "Status transition not allowed",
+      "noOrderableItems": "There are no items available for the order",
+      "notApproved": "Your account is not yet approved",
+      "notFound": "Order not found",
+      "rejectLoading": "Rejecting...",
+      "rejected": "Order rejected",
+      "statusUpdated": "Order status updated"
     },
     "tenants": {
       "activated": "Tenant activated",
@@ -151,6 +164,28 @@
     "AnonymousItem": {
       "notFound": "No items found"
     },
+    "AdminOrders": {
+      "accept": "Accept",
+      "columnActions": "Actions",
+      "columnCustomer": "Customer",
+      "columnDate": "Date",
+      "columnItems": "Items",
+      "columnStatus": "Status",
+      "columnTotal": "Total",
+      "complete": "Complete",
+      "detailDrawerTitle": "Order detail",
+      "details": "Details",
+      "reject": "Reject",
+      "rejectConfirmCancel": "No, cancel",
+      "rejectConfirmConfirm": "Yes, reject the order",
+      "rejectConfirmDescription": "Do you confirm rejecting the order from {customer}?",
+      "rejectConfirmTitle": "Order rejection",
+      "title": "Orders"
+    },
+    "CustomerOrders": {
+      "empty": "No orders yet",
+      "title": "Your orders"
+    },
     "UserCart": {
       "approvalRequiredCancel": "Cancel",
       "approvalRequiredConfirm": "Complete your profile",
@@ -255,6 +290,19 @@
           "invalid": "The slug can only contain lowercase letters, numbers and dashes",
           "required": "Enter the tenant slug"
         }
+      }
+    },
+    "orders": {
+      "OrderCard": {
+        "itemsCount": "{count, plural, one {1 item} other {# items}}",
+        "total": "Total"
+      },
+      "RecreateCartButton": {
+        "confirmCancel": "Cancel",
+        "confirmConfirm": "Replace",
+        "confirmDescription": "The current cart will be replaced with the items from this order. Do you want to continue?",
+        "confirmTitle": "Empty the cart?",
+        "trigger": "Recreate cart"
       }
     },
     "items": {
