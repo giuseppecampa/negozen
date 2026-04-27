@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server"
 import z from "zod"
 
 import { PageShell } from "@/components/ui/page-shell"
@@ -28,10 +29,11 @@ export default async function ({ params }: PageProps) {
     )
   }
 
+  const t = await getTranslations("pages.AdminItem")
   return (
     <PageShell centered offset="header-footer">
       <Text align="center" tone="muted" variant="lead">
-        {"Articolo non trovato"}
+        {t("notFound")}
       </Text>
     </PageShell>
   )

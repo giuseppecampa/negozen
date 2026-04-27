@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -21,6 +22,9 @@ type ItemCreateViewProps = {
 }
 
 function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
+  const t = useTranslations("features.items.ItemCreateView")
+  const tActions = useTranslations("actions.items")
+
   const form = useForm({
     defaultValues: {
       available: true,
@@ -44,10 +48,10 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
       createItem(values).catch(() => {}),
       {
         error: (error) => error.message,
-        loading: "Creazione in corso...",
+        loading: tActions("createLoading"),
         success: (result) => {
           checkActionResult(result)
-          return "Articolo creato"
+          return tActions("created")
         },
       }
     )
@@ -68,7 +72,7 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
       />
       <div className="bg-card hidden h-fit w-full max-w-70 flex-col rounded-2xl border p-1 lg:flex">
         <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
-          {"ANTEPRIMA"}
+          {t("preview")}
         </Text>
         <ItemCard
           item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}

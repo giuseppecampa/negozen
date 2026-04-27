@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, Minus, Pencil, Plus, Trash, X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -39,9 +40,9 @@ const formSchema = z.object({
   quantity: z.preprocess(
     znum,
     z.coerce
-      .number("Digita la quantità")
-      .int("La quantità deve essere un numero intero")
-      .min(1, "Almeno 1 quantità")
+      .number("features.items.schema.quantity.required")
+      .int("features.items.schema.quantity.integer")
+      .min(1, "features.items.schema.quantity.min")
   ),
 })
 
@@ -54,6 +55,7 @@ type QuantityDialogProps = {
 }
 
 function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: QuantityDialogProps) {
+  const t = useTranslations("features.items.QuantityDialog")
   const form = useForm({
     defaultValues: { quantity: quantity.toString() },
     resolver: zodResolver(formSchema),
@@ -72,7 +74,7 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
       >
         <FieldSet className="contents">
           <DialogHeader className="flex flex-row items-center justify-between">
-            <DialogTitle>{"Aggiorna quantità"}</DialogTitle>
+            <DialogTitle>{t("title")}</DialogTitle>
             <DialogClose asChild>
               <Button size="icon-sm" variant="ghost">
                 <X />
@@ -97,10 +99,10 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
               <Field className="gap-4" orientation="horizontal">
                 <Button onClick={onRemove} type="button" variant="outline">
                   <Trash />
-                  {"Rimuovi"}
+                  {t("remove")}
                 </Button>
                 <Button className="flex-1" disabled={hasKeys(form.formState.errors)} type="submit">
-                  {"Aggiorna"}
+                  {t("submit")}
                 </Button>
               </Field>
             </DialogFooter>
@@ -178,13 +180,14 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
 }
 
 function UnavailableBadge({ isPending }: { isPending: boolean }) {
+  const t = useTranslations("features.items.ItemCard")
   return (
     <Badge className="grow py-1.75" variant="outline">
       {isPending ? (
         <Loader2 className="size-5 animate-spin" />
       ) : (
         <Text className="leading-none" tone="muted" variant="info">
-          {"Non disponibile"}
+          {t("unavailable")}
         </Text>
       )}
     </Badge>
@@ -194,20 +197,21 @@ function UnavailableBadge({ isPending }: { isPending: boolean }) {
 type AddToCartButtonProps = { role: TenantMemberRole } & CartQuantityControlsProps
 
 function AddToCartButton({ cart, isPending, item, quantity, role }: AddToCartButtonProps) {
+  const t = useTranslations("features.items.ItemCard")
   const router = useTenantRouter()
   const isLoading = isPending && quantity === 0
 
   async function handleClick() {
     if (role !== TenantMemberRole.CUSTOMER) {
-      toast("Non puoi creare un carrello da amministratore.")
+      toast(t("addToCartAdminBlocked"))
       return
     }
     if (!cart) {
       const confirmed = await dialog.confirm({
-        description: "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
-        title: "Accesso richiesto",
-        titleCancel: "Annulla",
-        titleConfirm: "Accedi",
+        description: t("loginRequiredDescription"),
+        title: t("loginRequiredTitle"),
+        titleCancel: t("loginRequiredCancel"),
+        titleConfirm: t("loginRequiredConfirm"),
       })
       if (confirmed) {
         router.push(TENANT_ROUTES.ACCESS)
@@ -253,6 +257,7 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
 
 function ItemCard(props: ItemCardProps) {
   const { href = "", item, uploadedImage } = props
+  const t = useTranslations("features.items.ItemCard")
   const isLinkable = !!href
   return (
     <Card className="relative w-full gap-0 overflow-hidden p-0">
@@ -278,12 +283,14 @@ function ItemCard(props: ItemCardProps) {
         <CardContent className="flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
           {item.packagingSize > 1 && (
             <Badge className="flex items-center justify-between self-end" variant="highlighted">
-              {!item.effectivePrice && "contiene "}
-              {`${item.packagingSize} pezzi`}
-              <Text as="span">
-                {!!item.effectivePrice &&
-                  `x ${formatAmount(item.effectivePrice / item.packagingSize, 2)}€/pz`}
-              </Text>
+              {t.rich("packagingHint", {
+                count: item.packagingSize,
+                priced: item.effectivePrice ? "yes" : "no",
+                unit: (chunks) => <Text as="span">{chunks}</Text>,
+                unitPrice: item.effectivePrice
+                  ? formatAmount(item.effectivePrice / item.packagingSize, 2)
+                  : "",
+              })}
             </Badge>
           )}
           <ItemPriceTag

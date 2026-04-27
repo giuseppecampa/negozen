@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowUpDown } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useState } from "react"
 
@@ -16,14 +17,15 @@ import { cn } from "@/utils/tailwind.utils"
 import { itemsParsers } from "../parsers"
 
 const OPTIONS = [
-  { desc: true, id: "createdAt", label: "Ultimi aggiunti" },
-  { desc: false, id: "effectivePrice", label: "Prezzo crescente" },
-  { desc: true, id: "effectivePrice", label: "Prezzo decrescente" },
-  { desc: false, id: "name", label: "Nome crescente" },
-  { desc: true, id: "name", label: "Nome decrescente" },
+  { desc: true, id: "createdAt", labelKey: "createdAtDesc" },
+  { desc: false, id: "effectivePrice", labelKey: "effectivePriceAsc" },
+  { desc: true, id: "effectivePrice", labelKey: "effectivePriceDesc" },
+  { desc: false, id: "name", labelKey: "nameAsc" },
+  { desc: true, id: "name", labelKey: "nameDesc" },
 ]
 
 function ItemsSortingDropdown() {
+  const t = useTranslations("features.items.ItemsSortingDropdown")
   const [{ sorting }, setSearchParams] = useQueryStates(itemsParsers)
   const [isOpen, setIsOpen] = useState(false)
   return (
@@ -52,7 +54,7 @@ function ItemsSortingDropdown() {
               }))
             }
           >
-            {option.label}
+            {t(option.labelKey)}
           </DropdownMenuCheckboxItem>
         ))}
       </DropdownMenuContent>

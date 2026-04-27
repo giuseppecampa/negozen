@@ -1,4 +1,5 @@
 import { SearchX } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import z from "zod"
 
 import { Badge } from "@/components/ui/badge"
@@ -61,11 +62,12 @@ export default async function ({ params }: PageProps) {
     )
   }
 
+  const t = await getTranslations("pages.AnonymousItem")
   return (
     <PageShell centered className="gap-2 p-4" offset="header-footer">
       <SearchX className="text-muted-foreground size-10" />
       <Text tone="muted" variant="lead">
-        {"Nessun articolo trovato"}
+        {t("notFound")}
       </Text>
     </PageShell>
   )

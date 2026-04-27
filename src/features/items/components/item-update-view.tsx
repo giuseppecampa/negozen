@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 import { useEffect, useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -27,6 +28,8 @@ type ItemUpdateViewProps = {
 }
 
 function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
+  const t = useTranslations("features.items.ItemUpdateView")
+  const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
 
@@ -42,11 +45,11 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
       updateItem(values).catch(() => {}),
       {
         error: (error) => error.message,
-        loading: "Aggiornamento in corso...",
+        loading: tActions("updateLoading"),
         success: (result) => {
           checkActionResult(result)
           startTransition(router.refresh)
-          return "Articolo aggiornato"
+          return tActions("updated")
         },
       }
     )
@@ -55,18 +58,18 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   async function handleDeleteItem() {
     if (
       await dialog.confirm({
-        description: "Confermi di voler eliminare questo articolo?",
-        title: "Eliminazione articolo",
+        description: t("deleteConfirmDescription"),
+        title: t("deleteConfirmTitle"),
       })
     ) {
       toast.promise(
         deleteItem({ id: item.id }).catch(() => {}),
         {
           error: (error) => error.message,
-          loading: "Eliminazione in corso...",
+          loading: tActions("deleteLoading"),
           success: (result) => {
             checkActionResult(result)
-            return "Articolo eliminato"
+            return tActions("deleted")
           },
         }
       )
@@ -76,15 +79,15 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   async function handleDeleteItemImage() {
     if (
       await dialog.confirm({
-        description: "Confermi di voler rimuovere l’immagine di questo articolo?",
-        title: "Rimozione immagine articolo",
+        description: t("removeImageConfirmDescription"),
+        title: t("removeImageConfirmTitle"),
       })
     ) {
       toast.promise(
         deleteItemImage({ id: item.id }).catch(() => {}),
         {
           error: (error) => error.message,
-          loading: "Rimozione in corso...",
+          loading: tActions("imageRemoveLoading"),
           success: (result) => {
             checkActionResult(result)
             return result?.success
@@ -110,7 +113,7 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
         />
         <div className="bg-card hidden h-fit w-full max-w-70 flex-col rounded-2xl border p-1 lg:flex">
           <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
-            {"ANTEPRIMA"}
+            {t("preview")}
           </Text>
           <ItemCard
             item={{ ...item, ...itemAdapter.toData(form.watch()) }}
@@ -121,23 +124,19 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
       </div>
       <Card className="bg-destructive/10 border-destructive/50 dark:border-destructive/25">
         <CardHeader>
-          <CardTitle>{"Attenzione"}</CardTitle>
-          <CardDescription>
-            {
-              "L’eliminazione di un articolo e la rimozione dell’immagine sono azioni irreversibili."
-            }
-          </CardDescription>
+          <CardTitle>{t("deleteCardTitle")}</CardTitle>
+          <CardDescription>{t("deleteCardDescription")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 sm:flex-row">
           <Button onClick={handleDeleteItem} variant="destructive">
-            {"Elimina articolo"}
+            {t("deleteItem")}
           </Button>
           <Button
             disabled={!item.imagePublicId}
             onClick={handleDeleteItemImage}
             variant="destructive"
           >
-            {"Rimuovi immagine"}
+            {t("removeImage")}
           </Button>
         </CardContent>
       </Card>

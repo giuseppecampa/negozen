@@ -14,8 +14,8 @@ export type UpdateItemOutput = z.output<typeof updateItemSchema>
 
 export const createItemSchema = z.object({
   available: z.boolean(),
-  brand: z.string().trim().min(1, "Digita la marca dell’articolo"),
-  category: z.string().trim().min(1, "Digita la categoria dell’articolo"),
+  brand: z.string().trim().min(1, "features.items.schema.brand.required"),
+  category: z.string().trim().min(1, "features.items.schema.category.required"),
   description: z.string(),
   discount: z.preprocess(
     znum,
@@ -35,15 +35,19 @@ export const createItemSchema = z.object({
       "zod.invalid.imageType"
     )
     .optional(),
-  name: z.string().trim().min(1, "Digita il nome dell’articolo"),
+  name: z.string().trim().min(1, "features.items.schema.name.required"),
   packagingSize: z.preprocess(
     znum,
-    z.coerce.number().int("zod.invalid.integer").min(1, "Almeno 1 pezzo").optional()
+    z.coerce
+      .number()
+      .int("zod.invalid.integer")
+      .min(1, "features.items.schema.packagingSize.min")
+      .optional()
   ),
   price: z.preprocess(
     znum,
     z.coerce
-      .number("Digita il prezzo dell’articolo")
+      .number("features.items.schema.price.required")
       .min(0, "zod.invalid.price")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()

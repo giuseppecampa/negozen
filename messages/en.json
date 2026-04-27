@@ -42,8 +42,16 @@
       "updated": "Tenant updated"
     },
     "items": {
+      "createLoading": "Creating...",
+      "created": "Item created",
+      "deleteLoading": "Deleting...",
+      "deleted": "Item deleted",
       "duplicateName": "An item with this name already exists.",
-      "imageRemoved": "Image removed"
+      "imageRemoveLoading": "Removing...",
+      "imageRemoved": "Image removed",
+      "linkCopied": "Link copied to clipboard",
+      "updateLoading": "Updating...",
+      "updated": "Item updated"
     }
   },
   "components": {
@@ -127,6 +135,12 @@
     },
     "OwnerTenants": {
       "createTenant": "Create tenant"
+    },
+    "AdminItem": {
+      "notFound": "Item not found"
+    },
+    "AnonymousItem": {
+      "notFound": "No items found"
     }
   },
   "features": {
@@ -218,6 +232,109 @@
         "slug": {
           "invalid": "The slug can only contain lowercase letters, numbers and dashes",
           "required": "Enter the tenant slug"
+        }
+      }
+    },
+    "items": {
+      "ItemCard": {
+        "addToCartAdminBlocked": "You can’t create a cart as administrator.",
+        "loginRequiredCancel": "Cancel",
+        "loginRequiredConfirm": "Sign in",
+        "loginRequiredDescription": "To add items to the cart, sign in with your phone number.",
+        "loginRequiredTitle": "Sign in required",
+        "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>x {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
+        "unavailable": "Not available"
+      },
+      "ItemCreateView": {
+        "preview": "PREVIEW"
+      },
+      "ItemForm": {
+        "available": "Available",
+        "back": "Back",
+        "brand": "Brand",
+        "category": "Category",
+        "createDescription": "Here you can create a new item for your online store.",
+        "createSubmit": "Create item",
+        "createTitle": "Create item",
+        "description": "Description",
+        "discount": "Discount",
+        "imageDropTitle": "Drag and drop an image here",
+        "imageNotSquareWarning": "We recommend uploading a more square image.",
+        "imageProcessingError": "An error occurred while processing the image.",
+        "imageRequired": "Select an image.",
+        "name": "Name",
+        "packagingSize": "Pieces per package",
+        "price": "Price",
+        "updateDescription": "Here you can update the selected item.",
+        "updateSubmit": "Update item",
+        "updateTitle": "Update item",
+        "vat": "VAT"
+      },
+      "ItemPreviewDialog": {
+        "close": "Close",
+        "trigger": "Preview"
+      },
+      "ItemShareButton": {
+        "copyLink": "Copy link"
+      },
+      "ItemUpdateView": {
+        "deleteCardDescription": "Deleting an item and removing its image are irreversible actions.",
+        "deleteCardTitle": "Attention",
+        "deleteConfirmDescription": "Do you confirm the deletion of this item?",
+        "deleteConfirmTitle": "Delete item",
+        "deleteItem": "Delete item",
+        "preview": "PREVIEW",
+        "removeImage": "Remove image",
+        "removeImageConfirmDescription": "Do you confirm the removal of the image of this item?",
+        "removeImageConfirmTitle": "Remove item image"
+      },
+      "Items": {
+        "createItem": "Create item",
+        "empty": "No items found"
+      },
+      "ItemsFiltersDrawer": {
+        "clearAll": "Clear all filters",
+        "showResults": "{count, plural, one {Show 1 result} other {Show # results}}",
+        "title": "Refine your search"
+      },
+      "ItemsPagination": {
+        "summary": "{currentPage} of {totalPages}"
+      },
+      "ItemsSearchCommand": {
+        "placeholder": "Search.."
+      },
+      "ItemsSortingDropdown": {
+        "createdAtDesc": "Latest added",
+        "effectivePriceAsc": "Price ascending",
+        "effectivePriceDesc": "Price descending",
+        "nameAsc": "Name ascending",
+        "nameDesc": "Name descending"
+      },
+      "QuantityDialog": {
+        "remove": "Remove",
+        "submit": "Update",
+        "title": "Update quantity"
+      },
+      "schema": {
+        "brand": {
+          "required": "Enter the brand of the item"
+        },
+        "category": {
+          "required": "Enter the category of the item"
+        },
+        "name": {
+          "required": "Enter the name of the item"
+        },
+        "packagingSize": {
+          "min": "At least 1 piece"
+        },
+        "price": {
+          "required": "Enter the price of the item"
+        },
+        "quantity": {
+          "integer": "Quantity must be an integer",
+          "min": "At least 1",
+          "required": "Enter the quantity"
         }
       }
     }

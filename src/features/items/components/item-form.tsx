@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowLeft } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { UseFormReturn, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 
@@ -43,16 +44,18 @@ type ItemFormProps = {
 }
 
 function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
+  const t = useTranslations("features.items.ItemForm")
+
   const text = {
     create: {
-      description: "Qui puoi creare un nuovo articolo per il tuo negozio online.",
-      submit: "Crea articolo",
-      title: "Crea articolo",
+      description: t("createDescription"),
+      submit: t("createSubmit"),
+      title: t("createTitle"),
     },
     update: {
-      description: "Qui puoi aggiornare l’articolo selezionato.",
-      submit: "Aggiorna articolo",
-      title: "Aggiorna articolo",
+      description: t("updateDescription"),
+      submit: t("updateSubmit"),
+      title: t("updateTitle"),
     },
   }
 
@@ -74,7 +77,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 autoFocus
                 className="col-span-full md:col-span-4"
                 control={form.control}
-                label="Nome"
+                label={t("name")}
                 name="name"
                 required
               />
@@ -82,7 +85,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 className="col-span-full md:col-span-4"
                 control={form.control}
                 isRequired
-                label="Categoria"
+                label={t("category")}
                 name="category"
                 suggestions={categories.map((category) => ({ label: category, value: category }))}
               />
@@ -90,7 +93,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 className="col-span-full md:col-span-4"
                 control={form.control}
                 isRequired
-                label="Brand"
+                label={t("brand")}
                 name="brand"
                 suggestions={brands.map((brand) => ({ label: brand, value: brand }))}
               />
@@ -98,7 +101,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
                 className="md:col-span-3"
                 control={form.control}
-                label="Prezzo"
+                label={t("price")}
                 name="price"
                 type="number"
               />
@@ -106,7 +109,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
                 className="md:col-span-3"
                 control={form.control}
-                label="Sconto"
+                label={t("discount")}
                 name="discount"
                 type="number"
               />
@@ -114,27 +117,27 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
                 className="md:col-span-3"
                 control={form.control}
-                label="IVA"
+                label={t("vat")}
                 name="vat"
                 type="number"
               />
               <FormInputText
                 className="md:col-span-3"
                 control={form.control}
-                label="Pezzi per confezione"
+                label={t("packagingSize")}
                 name="packagingSize"
                 type="number"
               />
               <FormInputTextarea
                 className="col-span-full"
                 control={form.control}
-                label="Descrizione"
+                label={t("description")}
                 name="description"
               />
               <FormInputSwitch
                 className="col-span-full"
                 control={form.control}
-                label="Disponibile"
+                label={t("available")}
                 name="available"
               />
               <InputFile
@@ -144,20 +147,20 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 onFilesSelect={async (files) => {
                   const file = files?.[0]
                   if (!file) {
-                    toast.error("Seleziona un’immagine.")
+                    toast.error(t("imageRequired"))
                     return
                   }
                   try {
                     const { height, width } = await getImageSize(file)
                     if (Math.max(width, height) > 1.3 * Math.min(width, height)) {
-                      toast.info("Si consiglia di caricare un’immagine più squadrata.")
+                      toast.info(t("imageNotSquareWarning"))
                     }
                     form.setValue("image", await convertImageToWebp(file))
                   } catch {
-                    toast.error("Sì è verificato un errore nel processamento dell’immagine.")
+                    toast.error(t("imageProcessingError"))
                   }
                 }}
-                title="Trascina qui un’immagine"
+                title={t("imageDropTitle")}
               />
             </FieldGroup>
           </CardContent>
@@ -170,7 +173,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
               />
               <TenantBackLink variant="outline">
                 <ArrowLeft />
-                {"Indietro"}
+                {t("back")}
               </TenantBackLink>
               <Button
                 disabled={isSubmitted ? !isValid : mode === "update" && !isDirty}

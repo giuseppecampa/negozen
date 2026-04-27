@@ -1,4 +1,5 @@
 import { CirclePlus, SearchX } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
@@ -50,14 +51,15 @@ type ItemsProps = {
   role: TenantMemberRole
 }
 
-function Items({ items, role }: ItemsProps) {
+async function Items({ items, role }: ItemsProps) {
+  const t = await getTranslations("features.items.Items")
   if (items.rows.length === 0) {
     return (
       <PageShell centered className="gap-2 p-4" offset="double-header-footer">
         <ItemsScrollTop />
         <SearchX className="text-muted-foreground size-10" />
         <Text tone="muted" variant="lead">
-          {"Nessun articolo trovato"}
+          {t("empty")}
         </Text>
       </PageShell>
     )
@@ -76,7 +78,7 @@ function Items({ items, role }: ItemsProps) {
               href={TENANT_ROUTES.ADMIN_ITEMS_CREATE}
             >
               <CirclePlus className="size-8" strokeWidth={1} />
-              {"Crea articolo"}
+              {t("createItem")}
             </TenantLink>
           </li>
         )}

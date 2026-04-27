@@ -1,6 +1,7 @@
 "use client"
 
 import { ListFilter, X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 
 import { InputSwitch } from "@/components/input/input-switch"
@@ -49,6 +50,7 @@ function ItemsFiltersDrawerTrigger() {
 }
 
 function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
+  const t = useTranslations("features.items.ItemsFiltersDrawer")
   const { areItemsFiltersOpen, setAreItemsFiltersOpen } = useContextProvider()
   const [searchParams, setSearchParams] = useQueryStates(itemsParsers)
   const numberOfAppliedFilters = getNumberOfAppliedFilters(searchParams)
@@ -89,7 +91,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
       <DrawerContent className="w-screen!">
         <DrawerHeader>
           <div className="flex items-center gap-3">
-            <DrawerTitle>{"Restringi la ricerca"}</DrawerTitle>
+            <DrawerTitle>{t("title")}</DrawerTitle>
             <DrawerClose
               className={cn("ml-auto", buttonVariants({ size: "icon-lg", variant: "ghost" }))}
             >
@@ -131,7 +133,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
               onClick={() => setSearchParams(null)}
               variant="outline"
             >
-              {"Rimuovi tutti i filtri"}
+              {t("clearAll")}
             </Button>
           </DrawerClose>
           <DrawerClose asChild>
@@ -139,7 +141,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
               {isDataFetching ? (
                 <Loader backgroundColor="bg-loader-inverse" />
               ) : (
-                `Mostra ${items?.totalCount ?? 0} risultati`
+                t("showResults", { count: items?.totalCount ?? 0 })
               )}
             </Button>
           </DrawerClose>

@@ -42,8 +42,16 @@
       "updated": "Tenant aggiornato"
     },
     "items": {
+      "createLoading": "Creazione in corso...",
+      "created": "Articolo creato",
+      "deleteLoading": "Eliminazione in corso...",
+      "deleted": "Articolo eliminato",
       "duplicateName": "Esiste già un articolo con questo nome.",
-      "imageRemoved": "Immagine rimossa"
+      "imageRemoveLoading": "Rimozione in corso...",
+      "imageRemoved": "Immagine rimossa",
+      "linkCopied": "Link copiato negli appunti",
+      "updateLoading": "Aggiornamento in corso...",
+      "updated": "Articolo aggiornato"
     }
   },
   "components": {
@@ -127,6 +135,12 @@
     },
     "OwnerTenants": {
       "createTenant": "Crea tenant"
+    },
+    "AdminItem": {
+      "notFound": "Articolo non trovato"
+    },
+    "AnonymousItem": {
+      "notFound": "Nessun articolo trovato"
     }
   },
   "features": {
@@ -218,6 +232,109 @@
         "slug": {
           "invalid": "Lo slug può contenere solo lettere minuscole, numeri e trattini",
           "required": "Inserisci lo slug del tenant"
+        }
+      }
+    },
+    "items": {
+      "ItemCard": {
+        "addToCartAdminBlocked": "Non puoi creare un carrello da amministratore.",
+        "loginRequiredCancel": "Annulla",
+        "loginRequiredConfirm": "Accedi",
+        "loginRequiredDescription": "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
+        "loginRequiredTitle": "Accesso richiesto",
+        "packagingHint": "{priced, select, yes {{count, plural, one {1 pezzo} other {# pezzi}} <unit>x {unitPrice}€/pz</unit>} other {contiene {count, plural, one {1 pezzo} other {# pezzi}}}}",
+        "unavailable": "Non disponibile"
+      },
+      "ItemCreateView": {
+        "preview": "ANTEPRIMA"
+      },
+      "ItemForm": {
+        "available": "Disponibile",
+        "back": "Indietro",
+        "brand": "Brand",
+        "category": "Categoria",
+        "createDescription": "Qui puoi creare un nuovo articolo per il tuo negozio online.",
+        "createSubmit": "Crea articolo",
+        "createTitle": "Crea articolo",
+        "description": "Descrizione",
+        "discount": "Sconto",
+        "imageDropTitle": "Trascina qui un’immagine",
+        "imageNotSquareWarning": "Si consiglia di caricare un’immagine più squadrata.",
+        "imageProcessingError": "Si è verificato un errore nel processamento dell’immagine.",
+        "imageRequired": "Seleziona un’immagine.",
+        "name": "Nome",
+        "packagingSize": "Pezzi per confezione",
+        "price": "Prezzo",
+        "updateDescription": "Qui puoi aggiornare l’articolo selezionato.",
+        "updateSubmit": "Aggiorna articolo",
+        "updateTitle": "Aggiorna articolo",
+        "vat": "IVA"
+      },
+      "ItemPreviewDialog": {
+        "close": "Chiudi",
+        "trigger": "Anteprima"
+      },
+      "ItemShareButton": {
+        "copyLink": "Copia link"
+      },
+      "ItemUpdateView": {
+        "deleteCardDescription": "L’eliminazione di un articolo e la rimozione dell’immagine sono azioni irreversibili.",
+        "deleteCardTitle": "Attenzione",
+        "deleteConfirmDescription": "Confermi di voler eliminare questo articolo?",
+        "deleteConfirmTitle": "Eliminazione articolo",
+        "deleteItem": "Elimina articolo",
+        "preview": "ANTEPRIMA",
+        "removeImage": "Rimuovi immagine",
+        "removeImageConfirmDescription": "Confermi di voler rimuovere l’immagine di questo articolo?",
+        "removeImageConfirmTitle": "Rimozione immagine articolo"
+      },
+      "Items": {
+        "createItem": "Crea articolo",
+        "empty": "Nessun articolo trovato"
+      },
+      "ItemsFiltersDrawer": {
+        "clearAll": "Rimuovi tutti i filtri",
+        "showResults": "{count, plural, one {Mostra 1 risultato} other {Mostra # risultati}}",
+        "title": "Restringi la ricerca"
+      },
+      "ItemsPagination": {
+        "summary": "{currentPage} di {totalPages}"
+      },
+      "ItemsSearchCommand": {
+        "placeholder": "Cerca.."
+      },
+      "ItemsSortingDropdown": {
+        "createdAtDesc": "Ultimi aggiunti",
+        "effectivePriceAsc": "Prezzo crescente",
+        "effectivePriceDesc": "Prezzo decrescente",
+        "nameAsc": "Nome crescente",
+        "nameDesc": "Nome decrescente"
+      },
+      "QuantityDialog": {
+        "remove": "Rimuovi",
+        "submit": "Aggiorna",
+        "title": "Aggiorna quantità"
+      },
+      "schema": {
+        "brand": {
+          "required": "Digita la marca dell’articolo"
+        },
+        "category": {
+          "required": "Digita la categoria dell’articolo"
+        },
+        "name": {
+          "required": "Digita il nome dell’articolo"
+        },
+        "packagingSize": {
+          "min": "Almeno 1 pezzo"
+        },
+        "price": {
+          "required": "Digita il prezzo dell’articolo"
+        },
+        "quantity": {
+          "integer": "La quantità deve essere un numero intero",
+          "min": "Almeno 1 quantità",
+          "required": "Digita la quantità"
         }
       }
     }

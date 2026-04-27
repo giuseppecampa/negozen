@@ -1,6 +1,7 @@
 "use client"
 
 import { Search } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useEffect, useState } from "react"
 
@@ -11,6 +12,7 @@ import { itemsParsers } from "@/features/items/parsers"
 import useQueryData from "@/hooks/use-query-data"
 
 function ItemsSearchCommand({ tenantId }: { tenantId: string }) {
+  const t = useTranslations("features.items.ItemsSearchCommand")
   const [searchParams, setSearchParams] = useQueryStates(itemsParsers)
 
   const { data: suggestions = [], isDataFetching } = useQueryData<InputOption[]>([
@@ -45,7 +47,7 @@ function ItemsSearchCommand({ tenantId }: { tenantId: string }) {
             )
           }
         }}
-        placeholder="Cerca.."
+        placeholder={t("placeholder")}
         suggestions={suggestions}
         value={query}
       />

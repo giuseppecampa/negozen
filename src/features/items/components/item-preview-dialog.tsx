@@ -1,6 +1,7 @@
 "use client"
 
 import { Eye } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -20,11 +21,12 @@ import { ItemCard } from "./item-card"
 type ItemPreviewDialogProps = Pick<React.ComponentProps<typeof ItemCard>, "item" | "uploadedImage">
 
 function ItemPreviewDialog({ item, uploadedImage }: ItemPreviewDialogProps) {
+  const t = useTranslations("features.items.ItemPreviewDialog")
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button className="fixed top-17 right-4 z-50 shadow-xl lg:hidden" size="sm">
-          {"Anteprima"}
+          {t("trigger")}
           <Eye />
         </Button>
       </DialogTrigger>
@@ -42,7 +44,7 @@ function ItemPreviewDialog({ item, uploadedImage }: ItemPreviewDialogProps) {
         <DialogFooter>
           <DialogClose asChild>
             <Button className="mx-auto" variant="ghost">
-              {"Chiudi"}
+              {t("close")}
             </Button>
           </DialogClose>
         </DialogFooter>
