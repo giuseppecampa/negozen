@@ -28,7 +28,7 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
   const l2Segment = segments.slice(-2)[0]
   const withDoubleHeader = l1Segment === "items"
   const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
-  const withNavigator = l1Segment !== "invite"
+  const withNavigator = l2Segment !== "invite"
   return (
     <>
       <AppHeader

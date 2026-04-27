@@ -8,8 +8,18 @@
       "generic": "Si è verificato un errore temporaneo, per favore riprova più tardi.",
       "validation": "Errore di validazione, per favore ricontrolla i campi."
     },
-    "auth": {
-      "profileUpdated": "Profilo aggiornato"
+    "access": {
+      "otpInvalid": "Codice di verifica non valido",
+      "otpResent": "Codice di verifica reinviato",
+      "otpSendError": "Si è verificato un errore nell’invio del codice di verifica",
+      "otpSendLoading": "Invio del codice di verifica in corso...",
+      "otpSent": "Codice di verifica inviato",
+      "otpVerifyError": "Si è verificato un errore nella verifica del codice",
+      "otpVerifyLoading": "Verifica del codice in corso...",
+      "profileUpdateLoading": "Aggiornamento in corso...",
+      "profileUpdated": "Profilo aggiornato",
+      "signOutLoading": "Disconnessione in corso...",
+      "signedIn": "Accesso effettuato"
     },
     "cache": {
       "tagInvalidated": "Tag {tag} invalidato"
@@ -17,6 +27,7 @@
     "tenants": {
       "invalidInvite": "Il link di invito non è valido o è scaduto.",
       "loginRequired": "Devi effettuare l’accesso per accettare l’invito.",
+      "membershipRequestLoading": "Invio della richiesta in corso...",
       "membershipRequested": "Richiesta inviata",
       "slugAlreadyExists": "Lo slug è già in uso"
     },
@@ -86,6 +97,50 @@
     "Error": {
       "message": "Si è verificato un errore temporaneo, ci scusiamo per il disagio",
       "home": "Torna alla home"
+    },
+    "Invite": {
+      "errorMessage": "Si è verificato un errore nell’accettazione dell’invito.",
+      "errorTitle": "Errore",
+      "invalidMessage": "Questo link di invito non è valido o è scaduto.",
+      "invalidTitle": "Invito non valido"
+    }
+  },
+  "features": {
+    "access": {
+      "AccessForm": {
+        "otpBack": "Cambia numero di telefono",
+        "otpHelper": "Inserisci il codice di verifica che ti è stato inviato",
+        "otpResend": "Rinvia codice di verifica",
+        "otpTitle": "Verifica il tuo numero",
+        "phoneHelper": "Ti invieremo un codice di verifica via SMS",
+        "phonePlaceholder": "+39 000 000 0000",
+        "phoneSubmit": "Invia codice di verifica",
+        "phoneTitle": "Accedi al tuo account"
+      },
+      "CustomerProfileForm": {
+        "businessName": "Ragione sociale",
+        "description": "Qui puoi completare o aggiornare il tuo profilo",
+        "name": "Nome",
+        "statusApproved": "Il tuo account è stato approvato",
+        "statusDefault": "Devi ancora inviare la richiesta di approvazione",
+        "statusRequesting": "Il tuo account è in attesa di approvazione",
+        "submitRequest": "Richiedi approvazione",
+        "submitUpdate": "Aggiorna",
+        "surname": "Cognome",
+        "title": "Come ti chiami?"
+      },
+      "schema": {
+        "customerProfile": {
+          "atLeastOneField": "Compila almeno un campo con almeno 3 caratteri"
+        },
+        "otp": {
+          "length": "Il codice deve essere di 4 cifre"
+        },
+        "phone": {
+          "invalid": "Numero di telefono non valido",
+          "required": "Inserisci il numero di telefono"
+        }
+      }
     }
   },
   "zod": {

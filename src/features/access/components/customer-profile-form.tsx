@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 import { useEffect, useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -33,6 +34,9 @@ type CustomerProfileFormProps = {
 }
 
 export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormProps) {
+  const t = useTranslations("features.access.CustomerProfileForm")
+  const tAccessActions = useTranslations("actions.access")
+  const tTenantsActions = useTranslations("actions.tenants")
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
 
@@ -57,15 +61,15 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
 
   const statusBadges = {
     default: {
-      label: "Devi ancora inviare la richiesta di approvazione",
+      label: t("statusDefault"),
       variant: "warning",
     },
     [TenantMemberStatus.APPROVED]: {
-      label: "Il tuo account è stato approvato",
+      label: t("statusApproved"),
       variant: "success",
     },
     [TenantMemberStatus.REQUESTING]: {
-      label: "Il tuo account è in attesa di approvazione",
+      label: t("statusRequesting"),
       variant: "highlighted",
     },
   } as const
@@ -76,7 +80,7 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
     if (isApproved) {
       toast.promise(() => updateCustomerProfile(values), {
         error: (error) => error.message,
-        loading: "Aggiornamento in corso...",
+        loading: tAccessActions("profileUpdateLoading"),
         success: (result) => {
           checkActionResult(result)
           form.reset(values)
@@ -87,7 +91,7 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
     } else {
       toast.promise(() => requestTenantMembership(values), {
         error: (error) => error.message,
-        loading: "Invio della richiesta in corso...",
+        loading: tTenantsActions("membershipRequestLoading"),
         success: (result) => {
           checkActionResult(result)
           form.reset(values)
@@ -112,20 +116,25 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
       <form className="contents" onSubmit={form.handleSubmit(handleSubmit)}>
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>{"Come ti chiami?"}</CardTitle>
-            <CardDescription>{"Qui puoi completare o aggiornare il tuo profilo"}</CardDescription>
+            <CardTitle>{t("title")}</CardTitle>
+            <CardDescription>{t("description")}</CardDescription>
             <Badge className="mt-3" variant={statusBadge.variant}>
               {statusBadge.label}
             </Badge>
           </CardHeader>
           <CardContent>
             <FieldGroup className="grid gap-5">
-              <FormInputText control={form.control} errors={null} label="Nome" name="name" />
-              <FormInputText control={form.control} errors={null} label="Cognome" name="surname" />
+              <FormInputText control={form.control} errors={null} label={t("name")} name="name" />
               <FormInputText
                 control={form.control}
                 errors={null}
-                label="Ragione sociale"
+                label={t("surname")}
+                name="surname"
+              />
+              <FormInputText
+                control={form.control}
+                errors={null}
+                label={t("businessName")}
                 name="businessName"
               />
               <FieldError errors={[form.formState.errors.name]} />
@@ -134,7 +143,7 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
           <CardFooter>
             <Field>
               <Button disabled={isSubmitDisabled} type="submit">
-                {isApproved ? "Aggiorna" : "Richiedi approvazione"}
+                {isApproved ? t("submitUpdate") : t("submitRequest")}
               </Button>
             </Field>
           </CardFooter>

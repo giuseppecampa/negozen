@@ -1,7 +1,7 @@
 "use client"
 
 import { LogOut } from "lucide-react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 
 import { authClient } from "@/clients/auth.client"
@@ -10,6 +10,7 @@ import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
 
 function SignOutButton({ slug }: { slug?: string }) {
   const locale = useLocale()
+  const tActions = useTranslations("actions.access")
 
   function handleSignOut() {
     toast.promise(
@@ -24,7 +25,7 @@ function SignOutButton({ slug }: { slug?: string }) {
           },
         })
         .catch(() => {}),
-      { loading: "Disconnessione in corso..." }
+      { loading: tActions("signOutLoading") }
     )
   }
 

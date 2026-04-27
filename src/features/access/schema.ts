@@ -11,13 +11,13 @@ export const phoneSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Inserisci il numero di telefono")
+    .min(1, "features.access.schema.phone.required")
     .transform((val) => val.replace(/[^\d+]/g, ""))
-    .pipe(z.string().regex(/^\+\d{7,15}$/, "Numero di telefono non valido")),
+    .pipe(z.string().regex(/^\+\d{7,15}$/, "features.access.schema.phone.invalid")),
 })
 
 export const otpSchema = z.object({
-  otp: z.string().length(4, "Il codice deve essere di 4 cifre"),
+  otp: z.string().length(4, "features.access.schema.otp.length"),
 })
 
 export const customerProfileSchema = z
@@ -27,6 +27,6 @@ export const customerProfileSchema = z
     surname: z.string().optional(),
   })
   .refine((data) => [data.businessName, data.name, data.surname].some((v) => v && v.length >= 3), {
-    message: "Compila almeno un campo con almeno 3 caratteri",
+    message: "features.access.schema.customerProfile.atLeastOneField",
     path: ["name"],
   })

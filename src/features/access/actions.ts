@@ -52,6 +52,6 @@ export async function updateCustomerProfile(values: CustomerProfileOutput) {
     return createActionError(error)
   }
 
-  const t = await getTranslations("actions.auth")
+  const t = await getTranslations("actions.access")
   return { success: t("profileUpdated") }
 }

@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import z from "zod"
 
 import { Heading } from "@/components/ui/heading"
@@ -16,16 +16,19 @@ const ParamsSchema = z.object({ token: z.string().default("") })
 export default async function ({ params }: PageProps) {
   const { token } = ParamsSchema.parse(await params)
 
-  const invite = await queryTenantInvite(token)
+  const [t, invite] = await Promise.all([
+    getTranslations("pages.Invite"),
+    queryTenantInvite(token),
+  ])
 
   if (!invite) {
     return (
       <PageShell centered className="p-4" offset="header-footer">
         <Heading align="center" as="h1">
-          {"Invito non valido"}
+          {t("invalidTitle")}
         </Heading>
         <Text align="center" className="mt-2" tone="muted">
-          {"Questo link di invito non è valido o è scaduto."}
+          {t("invalidMessage")}
         </Text>
       </PageShell>
     )
@@ -38,10 +41,10 @@ export default async function ({ params }: PageProps) {
       return (
         <PageShell centered className="p-4" offset="header-footer">
           <Heading align="center" as="h1">
-            {"Errore"}
+            {t("errorTitle")}
           </Heading>
           <Text align="center" className="mt-2" tone="muted">
-            {"Si è verificato un errore nell'accettazione dell'invito."}
+            {t("errorMessage")}
           </Text>
         </PageShell>
       )

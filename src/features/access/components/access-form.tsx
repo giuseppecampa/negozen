@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { motion, type Transition } from "framer-motion"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 import { ArrowLeft, ArrowRight, RefreshCcw } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -35,6 +36,9 @@ type AccessFormPhoneProps = {
 }
 
 function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
+  const t = useTranslations("features.access.AccessForm")
+  const tActions = useTranslations("actions.access")
+
   const form = useForm({
     defaultValues: { phone: defaultPhone },
     resolver: zodResolver(phoneSchema),
@@ -42,11 +46,11 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
 
   async function handleSubmit({ phone }: PhoneOutput) {
     toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
-      error: "Si è verificato un errore nell'invio del codice di verifica",
-      loading: "Invio del codice di verifica in corso...",
+      error: tActions("otpSendError"),
+      loading: tActions("otpSendLoading"),
       success: () => {
         onSuccess(phone)
-        return "Codice di verifica inviato"
+        return tActions("otpSent")
       },
     })
   }
@@ -55,9 +59,9 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
     <FieldSet className="contents">
       <form className="flex w-full flex-col gap-6" onSubmit={form.handleSubmit(handleSubmit)}>
         <div className="flex flex-col gap-2">
-          <Heading as="h1">{"Accedi al tuo account"}</Heading>
+          <Heading as="h1">{t("phoneTitle")}</Heading>
           <Text tone="muted" variant="helper">
-            {"Ti invieremo un codice di verifica via SMS"}
+            {t("phoneHelper")}
           </Text>
         </div>
         <FormInputText
@@ -66,14 +70,14 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
           control={form.control}
           inputMode="tel"
           name="phone"
-          placeholder="+39 000 000 0000"
+          placeholder={t("phonePlaceholder")}
           type="tel"
         />
         <Button
           className="min-w-0 shrink justify-between text-pretty whitespace-normal"
           type="submit"
         >
-          {"Invia codice di verifica"}
+          {t("phoneSubmit")}
           <ArrowRight />
         </Button>
       </form>
@@ -88,6 +92,9 @@ type AccessFormOtpProps = {
 }
 
 function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
+  const t = useTranslations("features.access.AccessForm")
+  const tActions = useTranslations("actions.access")
+
   const form = useForm({
     defaultValues: { otp: "" },
     resolver: zodResolver(otpSchema),
@@ -102,9 +109,9 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
     form.reset()
     focusInput("otp")
     toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
-      error: "Si è verificato un errore nell'invio del codice di verifica",
-      loading: "Invio del codice di verifica in corso...",
-      success: "Codice di verifica reinviato",
+      error: tActions("otpSendError"),
+      loading: tActions("otpSendLoading"),
+      success: tActions("otpResent"),
     })
   }
 
@@ -131,12 +138,10 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
         error: ({ message }) => {
           form.reset()
           focusInput("otp")
-          return message === "invalid_code"
-            ? "Codice di verifica non valido"
-            : "Si è verificato un errore nella verifica del codice"
+          return message === "invalid_code" ? tActions("otpInvalid") : tActions("otpVerifyError")
         },
-        loading: "Verifica del codice in corso...",
-        success: "Accesso effettuato",
+        loading: tActions("otpVerifyLoading"),
+        success: tActions("signedIn"),
       }
     )
   }
@@ -145,9 +150,9 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
     <FieldSet className="contents">
       <form className="flex w-full flex-col gap-12" onSubmit={form.handleSubmit(handleSubmit)}>
         <div className="flex w-full max-w-full min-w-0 flex-col gap-2">
-          <Heading as="h1">{"Verifica il tuo numero"}</Heading>
+          <Heading as="h1">{t("otpTitle")}</Heading>
           <Text tone="muted" variant="helper">
-            {"Inserisci il codice di verifica che ti è stato inviato"}
+            {t("otpHelper")}
           </Text>
         </div>
         <Field className="w-full min-w-0">
@@ -186,7 +191,7 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
           type="button"
           variant="outline"
         >
-          {"Rinvia codice di verifica"}
+          {t("otpResend")}
           <RefreshCcw />
         </Button>
         <Button
@@ -196,7 +201,7 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
           variant="ghostHighlighted"
         >
           <ArrowLeft />
-          {"Cambia numero di telefono"}
+          {t("otpBack")}
         </Button>
       </form>
     </FieldSet>

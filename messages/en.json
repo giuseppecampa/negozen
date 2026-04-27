@@ -8,8 +8,18 @@
       "generic": "A temporary error occurred, please try again later.",
       "validation": "Validation error, please check the fields."
     },
-    "auth": {
-      "profileUpdated": "Profile updated"
+    "access": {
+      "otpInvalid": "Invalid verification code",
+      "otpResent": "Verification code resent",
+      "otpSendError": "An error occurred while sending the verification code",
+      "otpSendLoading": "Sending verification code...",
+      "otpSent": "Verification code sent",
+      "otpVerifyError": "An error occurred while verifying the code",
+      "otpVerifyLoading": "Verifying code...",
+      "profileUpdateLoading": "Updating...",
+      "profileUpdated": "Profile updated",
+      "signOutLoading": "Signing out...",
+      "signedIn": "Signed in"
     },
     "cache": {
       "tagInvalidated": "Tag {tag} invalidated"
@@ -17,6 +27,7 @@
     "tenants": {
       "invalidInvite": "This invite link is invalid or has expired.",
       "loginRequired": "You must log in to accept this invite.",
+      "membershipRequestLoading": "Sending request...",
       "membershipRequested": "Request sent",
       "slugAlreadyExists": "The slug is already in use"
     },
@@ -86,6 +97,50 @@
     "Error": {
       "message": "A temporary error occurred, we apologize for the inconvenience",
       "home": "Return to home"
+    },
+    "Invite": {
+      "errorMessage": "An error occurred while accepting the invite.",
+      "errorTitle": "Error",
+      "invalidMessage": "This invite link is invalid or has expired.",
+      "invalidTitle": "Invalid invite"
+    }
+  },
+  "features": {
+    "access": {
+      "AccessForm": {
+        "otpBack": "Change phone number",
+        "otpHelper": "Enter the verification code we sent you",
+        "otpResend": "Resend verification code",
+        "otpTitle": "Verify your number",
+        "phoneHelper": "We will send you a verification code via SMS",
+        "phonePlaceholder": "+39 000 000 0000",
+        "phoneSubmit": "Send verification code",
+        "phoneTitle": "Sign in to your account"
+      },
+      "CustomerProfileForm": {
+        "businessName": "Business name",
+        "description": "Here you can complete or update your profile",
+        "name": "First name",
+        "statusApproved": "Your account has been approved",
+        "statusDefault": "You haven’t submitted the approval request yet",
+        "statusRequesting": "Your account is waiting for approval",
+        "submitRequest": "Request approval",
+        "submitUpdate": "Update",
+        "surname": "Last name",
+        "title": "What is your name?"
+      },
+      "schema": {
+        "customerProfile": {
+          "atLeastOneField": "Fill at least one field with at least 3 characters"
+        },
+        "otp": {
+          "length": "The code must be 4 digits"
+        },
+        "phone": {
+          "invalid": "Invalid phone number",
+          "required": "Enter the phone number"
+        }
+      }
     }
   },
   "zod": {
