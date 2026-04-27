@@ -12,7 +12,8 @@ export const phoneSchema = z.object({
     .string()
     .trim()
     .min(1, "features.access.schema.phone.required")
-    .transform((val) => val.replace(/[^\d+]/g, ""))
+    .regex(/^[\d+\s\-().]+$/, "features.access.schema.phone.invalid")
+    .transform((val) => val.replace(/[\s\-().]/g, ""))
     .pipe(z.string().regex(/^\+\d{7,15}$/, "features.access.schema.phone.invalid")),
 })
 
