@@ -3,7 +3,6 @@
 import NextImage from "next/image"
 import { ComponentProps, useEffect, useMemo, useRef } from "react"
 
-import { Skeleton } from "@/components/ui/skeleton"
 import useBoolean from "@/hooks/use-boolean"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -31,7 +30,7 @@ type ImageProps = {
   classNamePlaceholder?: string
   imageFile?: File | null
   imageUrl?: string | null
-} & Omit<ComponentProps<typeof NextImage>, "onError" | "onLoad" | "src">
+} & Omit<ComponentProps<typeof NextImage>, "onError" | "src">
 
 function Image({
   className,
@@ -42,7 +41,6 @@ function Image({
   ...props
 }: ImageProps) {
   const [isImageError, setIsImageError] = useBoolean()
-  const [isImageLoading, setIsImageLoading] = useBoolean(true)
   const imgRef = useRef<HTMLImageElement>(null)
 
   const objectUrl = useMemo(() => (imageFile ? URL.createObjectURL(imageFile) : null), [imageFile])
@@ -50,18 +48,17 @@ function Image({
   const showPlaceholder = !src || isImageError
 
   useEffect(() => {
-    if (!objectUrl) return undefined
-    return () => {
-      URL.revokeObjectURL(objectUrl)
+    if (objectUrl) {
+      return () => {
+        URL.revokeObjectURL(objectUrl)
+      }
     }
+    return undefined
   }, [objectUrl])
 
   useEffect(() => {
-    if (!src) return
-    setIsImageError.off()
-    setIsImageLoading.on()
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
-      setIsImageLoading.off()
+    if (src) {
+      setIsImageError.off()
     }
   }, [src])
 
@@ -70,24 +67,13 @@ function Image({
       {showPlaceholder ? (
         <ImagePlaceholder className={cn("text-primary!", classNamePlaceholder)} />
       ) : (
-        <>
-          {isImageLoading && <Skeleton className="absolute inset-0 rounded-none" />}
-          <NextImage
-            className={cn(
-              "object-cover object-center transition-opacity",
-              isImageLoading && "opacity-0",
-              className
-            )}
-            onError={() => {
-              setIsImageError.on()
-              setIsImageLoading.off()
-            }}
-            onLoad={setIsImageLoading.off}
-            ref={imgRef}
-            src={src}
-            {...props}
-          />
-        </>
+        <NextImage
+          className={cn("object-cover object-center transition-opacity", className)}
+          onError={setIsImageError.on}
+          ref={imgRef}
+          src={src}
+          {...props}
+        />
       )}
     </div>
   )
