@@ -26,7 +26,15 @@ export const createItemSchema = z.object({
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
   ),
-  image: z.instanceof(File).optional(),
+  image: z
+    .instanceof(File)
+    .refine((f) => f.size > 0, "zod.invalid.imageEmpty")
+    .refine((f) => f.size <= 10 * 1024 * 1024, "zod.invalid.imageTooLarge")
+    .refine(
+      (f) => ["image/jpeg", "image/png", "image/webp"].includes(f.type),
+      "zod.invalid.imageType"
+    )
+    .optional(),
   name: z.string().trim().min(1, "Digita il nome dell’articolo"),
   packagingSize: z.preprocess(
     znum,
