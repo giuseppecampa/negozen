@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react"
+import Image from "next/image"
 import { Suspense } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -13,7 +14,7 @@ import { cn } from "@/utils/tailwind.utils"
 async function Tenants() {
   const tenants = await queryTenants()
   return (
-    <ul className="flex gap-3">
+    <ul className="flex flex-wrap justify-center gap-3">
       {tenants.map((tenant) => (
         <Link
           className={cn(buttonVariants({ size: "sm" }), "gap-2 rounded-full")}
@@ -22,6 +23,13 @@ async function Tenants() {
           rel="noopener noreferrer"
           target="_blank"
         >
+          <Image
+            alt={tenant.name}
+            className="border-background/20 rounded border"
+            height={24}
+            src={tenant.logoUrl}
+            width={24}
+          />
           {tenant.name}
           <ExternalLink />
         </Link>
@@ -36,7 +44,7 @@ export default function () {
       <div className="absolute top-2 right-2">
         <ModeToggle />
       </div>
-      <div className="flex flex-col items-center gap-8">
+      <div className="flex flex-col items-center gap-8 p-3">
         <Heading as="h1" variant="hero">
           {"Negozen"}
         </Heading>

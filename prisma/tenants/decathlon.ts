@@ -102,11 +102,15 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
 
 export const decathlon = {
   data: {
-    email: "info@decathlon.it",
+    address: "Via Dei Platani 45, Ragusa (97100)",
+    email: "giu.campagnolo@gmail.com",
     isActive: true,
     isApprovalRequired: true,
     logoUrl: "https://res.cloudinary.com/djkutwzd8/image/upload/v1776250046/decatlhon_logo.webp",
     name: "Decathlon",
+    openingHours: "Lun-Ven: 09:00-18:00",
+    phoneNumber1: "+39 444444",
+    phoneNumber2: "+39 444445",
     slug: "decathlon",
   },
   items,

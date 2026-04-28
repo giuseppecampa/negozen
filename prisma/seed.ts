@@ -3,8 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg"
 import { PrismaClient } from "@/generated/prisma/client"
 import "dotenv/config"
 
-import { decathlon } from "./tenants/decathlon"
-import { giovanniGiudiceSrl } from "./tenants/giovanni-giudice-srl"
+import { TENANTS } from "./tenants"
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -14,10 +13,8 @@ const prisma = new PrismaClient({
   adapter,
 })
 
-const tenants = [decathlon, giovanniGiudiceSrl]
-
 export async function main() {
-  for (const tenant of tenants) {
+  for (const tenant of TENANTS) {
     const t = await prisma.tenant.upsert({
       create: tenant.data,
       update: tenant.data,
