@@ -10,11 +10,10 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemCard } from "@/features/items/components/item-card"
 import { ItemsPagination } from "@/features/items/components/items-pagination"
 import { ItemsScrollTop } from "@/features/items/components/items-scroll-top"
+import { PaginatedItems } from "@/features/items/types"
 import { TenantMemberRole } from "@/generated/prisma/client"
 import { TenantLink } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
-
-import { PaginatedItems } from "../types"
 
 function ItemCardSkeleton() {
   return (

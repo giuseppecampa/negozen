@@ -5,9 +5,8 @@ import { getTranslations } from "next-intl/server"
 import { updateTag } from "next/cache"
 
 import { TAGS } from "@/constants/tag.constants"
+import { requirePlatformOwner } from "@/features/access/dal"
 import { createActionError } from "@/utils/action.utils"
-
-import { requirePlatformOwner } from "../access/dal"
 
 export type RevalidateTenantTagInput =
   | { itemId: string; tag: "ITEM"; tenantId: string }

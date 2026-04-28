@@ -6,10 +6,9 @@ import { useTransition } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
+import { setTenantIsActive } from "@/features/tenants/actions"
 import { dialog } from "@/services/dialog.service"
 import { cn } from "@/utils/tailwind.utils"
-
-import { setTenantIsActive } from "../actions"
 
 type TenantActiveToggleProps = {
   isActive: boolean

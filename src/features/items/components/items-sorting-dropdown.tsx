@@ -12,9 +12,8 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { itemsParsers } from "@/features/items/parsers"
 import { cn } from "@/utils/tailwind.utils"
-
-import { itemsParsers } from "../parsers"
 
 const OPTIONS = [
   { desc: true, id: "createdAt", labelKey: "createdAtDesc" },

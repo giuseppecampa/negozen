@@ -6,8 +6,7 @@ import { useQueryStates } from "nuqs"
 
 import { Button } from "@/components/ui/button"
 import { Text } from "@/components/ui/text"
-
-import { itemsParsers } from "../parsers"
+import { itemsParsers } from "@/features/items/parsers"
 
 function ItemsPagination({ totalPages }: { totalPages: number }) {
   const t = useTranslations("features.items.ItemsPagination")

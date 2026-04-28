@@ -8,11 +8,11 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/constants/routes.constants"
+import { createTenantInvite } from "@/features/tenants/actions"
 import { Tenant } from "@/generated/prisma/browser"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/utils/tailwind.utils"
 
-import { createTenantInvite } from "../actions"
 import { TenantActiveToggle } from "./tenant-active-toggle"
 
 type TenantCardProps = {

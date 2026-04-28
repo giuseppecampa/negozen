@@ -2,11 +2,11 @@ import { getLocale } from "next-intl/server"
 import { cache } from "react"
 
 import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
+import { queryTenantMember, requireTenant } from "@/features/tenants/queries"
 import { TenantMemberRole, User, UserRole } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
 import { tenantRedirect } from "@/utils/tenant.utils"
 
-import { queryTenantMember, requireTenant } from "../tenants/queries"
 import { getUser } from "./queries"
 
 export const requireUser = cache(async function () {

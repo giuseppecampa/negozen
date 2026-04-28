@@ -6,9 +6,9 @@ import { useMemo, useState } from "react"
 
 import { InputText } from "@/components/input/input-text"
 import { Text } from "@/components/ui/text"
-import { CustomerCard } from "@/features/customers/components/customer-card"
+import { Customer } from "@/features/customers/queries"
 
-import { Customer } from "../queries"
+import { CustomerCard } from "./customer-card"
 
 function CustomersList({ customers }: { customers: Customer[] }) {
   const t = useTranslations("features.customers.CustomersList")

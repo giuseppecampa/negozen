@@ -18,15 +18,14 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldSet } from "@/components/ui/field"
+import { updateCustomerProfile } from "@/features/access/actions"
+import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
 import { requestTenantMembership } from "@/features/tenants/actions"
 import { TenantMember, TenantMemberStatus, User } from "@/generated/prisma/browser"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { checkActionResult } from "@/utils/action.client.utils"
 import { hasKeys } from "@/utils/basic.utils"
 import { safeString } from "@/utils/safety.utils"
-
-import { updateCustomerProfile } from "../actions"
-import { CustomerProfileOutput, customerProfileSchema } from "../schema"
 
 type CustomerProfileFormProps = {
   tenantMember: TenantMember | null

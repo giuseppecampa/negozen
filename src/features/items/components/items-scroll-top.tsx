@@ -3,7 +3,7 @@
 import { useQueryStates } from "nuqs"
 import { useEffect, useRef } from "react"
 
-import { itemsParsers } from "../parsers"
+import { itemsParsers } from "@/features/items/parsers"
 
 function ItemsScrollTop() {
   const [{ filters, pageIndex, q, sorting }] = useQueryStates(itemsParsers)

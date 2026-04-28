@@ -19,11 +19,10 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { redirectAfterAccess } from "@/features/access/actions"
+import { OtpOutput, otpSchema, PhoneOutput, phoneSchema } from "@/features/access/schema"
 import { acceptTenantInvite } from "@/features/tenants/actions"
 import { focusInput, selectInput } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
-
-import { OtpOutput, otpSchema, PhoneOutput, phoneSchema } from "../schema"
 
 const SLIDE_X = 28
 const TRANSITION: Transition = { duration: 0.38, ease: [0.4, 0, 0.2, 1] }

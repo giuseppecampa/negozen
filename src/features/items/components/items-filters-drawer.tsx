@@ -19,12 +19,11 @@ import { Loader } from "@/components/ui/loader"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Text } from "@/components/ui/text"
 import { TAGS } from "@/constants/tag.constants"
+import { getNumberOfAppliedFilters, itemsParsers } from "@/features/items/parsers"
+import { ItemFilter, PaginatedItems } from "@/features/items/types"
 import useQueryData from "@/hooks/use-query-data"
 import { useContextProvider } from "@/providers/context.provider"
 import { cn } from "@/utils/tailwind.utils"
-
-import { getNumberOfAppliedFilters, itemsParsers } from "../parsers"
-import { ItemFilter, PaginatedItems } from "../types"
 
 function ItemsFiltersDrawerTrigger() {
   const { setAreItemsFiltersOpen } = useContextProvider()

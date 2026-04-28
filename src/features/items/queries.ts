@@ -3,9 +3,9 @@ import { cacheTag } from "next/cache"
 
 import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
+import { canSeePrices, requireTenant } from "@/features/tenants/queries"
 import { Prisma, Tenant } from "@/generated/prisma/client"
 
-import { canSeePrices, requireTenant } from "../tenants/queries"
 import { getFilterValues, getSortingValues, ItemsSearchParams } from "./parsers"
 
 async function cachedItems(searchParams: ItemsSearchParams, tenant: Tenant) {
