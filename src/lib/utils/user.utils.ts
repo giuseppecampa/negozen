@@ -7,5 +7,5 @@ type User = {
 
 export function getUserDisplayName(user: User) {
   const fullName = [user.name, user.surname].filter(Boolean).join(" ").trim()
-  return fullName || user.businessName || user.phoneNumber
+  return [fullName, user.businessName].filter(Boolean).join(" - ").trim()
 }

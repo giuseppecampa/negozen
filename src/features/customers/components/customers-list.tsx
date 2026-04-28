@@ -19,7 +19,7 @@ function CustomersList({ customers }: { customers: Customer[] }) {
     const query = search.trim().toLowerCase()
     if (query) {
       return customers.filter((row) =>
-        [row.displayName, row.businessName, row.phoneNumber]
+        [row.name, row.surname, row.businessName, row.phoneNumber]
           .filter(Boolean)
           .some((value) => value?.toLowerCase().includes(query))
       )

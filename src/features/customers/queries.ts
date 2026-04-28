@@ -5,7 +5,7 @@ import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
 import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
-import { getUserDisplayName } from "@/lib/utils/user.utils"
+import { getUserDisplayName } from "@/utils/user.utils"
 
 const STATUS_PRIORITY: Record<TenantMemberStatus, number> = {
   [TenantMemberStatus.APPROVED]: 1,
@@ -27,7 +27,6 @@ async function cachedCustomers(tenant: Tenant) {
     .map((member) => ({
       businessName: member.user.businessName,
       createdAt: member.createdAt,
-      displayName: getUserDisplayName(member.user),
       id: member.id,
       name: member.user.name,
       phoneNumber: member.user.phoneNumber,
@@ -38,7 +37,9 @@ async function cachedCustomers(tenant: Tenant) {
     .sort((a, b) => {
       const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
       if (byStatus !== 0) return byStatus
-      return a.displayName.localeCompare(b.displayName, undefined, { sensitivity: "base" })
+      return getUserDisplayName(a).localeCompare(getUserDisplayName(b), undefined, {
+        sensitivity: "base",
+      })
     })
 }
 
