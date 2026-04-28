@@ -102,7 +102,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
 
 export const decathlon = {
   data: {
-    address: "Via Dei Platani 45, Ragusa (97100)",
+    address: "Via Dei Platani 45, Ragusa 97100 (RG)",
     email: "giu.campagnolo@gmail.com",
     isActive: true,
     isApprovalRequired: true,

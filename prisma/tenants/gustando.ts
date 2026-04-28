@@ -785,7 +785,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
 
 export const gustando = {
   data: {
-    address: "Via Risorgimento 123, Ragusa (97100)",
+    address: "Via Risorgimento 123, Ragusa 97100 (RG)",
     email: "giu.campagnolo@gmail.com",
     isActive: true,
     isApprovalRequired: true,
