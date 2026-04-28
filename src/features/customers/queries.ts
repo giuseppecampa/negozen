@@ -1,112 +1,50 @@
 import "server-only"
-import { ColumnFiltersState, SortingState } from "@tanstack/react-table"
-import { getTranslations } from "next-intl/server"
 import { cacheTag } from "next/cache"
 
 import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
-import { Prisma, Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
-import { safeArray } from "@/utils/safety.utils"
+import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
+import { getUserDisplayName } from "@/lib/utils/user.utils"
 
-async function cachedCustomersFiltersOptions(tenant: Tenant) {
-  "use cache"
-  cacheTag(TAGS.TENANT_CUSTOMERS(tenant.id))
-  return {
-    status: await prisma.tenantMember
-      .findMany({ distinct: ["status"], select: { status: true } })
-      .then((states) => states.map(({ status }) => status)),
-  }
+const STATUS_PRIORITY: Record<TenantMemberStatus, number> = {
+  [TenantMemberStatus.APPROVED]: 1,
+  [TenantMemberStatus.REQUESTING]: 0,
 }
 
-async function cachedCustomers({
-  filters,
-  pageIndex,
-  pageSize,
-  sorting,
-  tenant,
-}: {
-  filters: ColumnFiltersState
-  pageIndex: number
-  pageSize: number
-  sorting: SortingState
-  tenant: Tenant
-}) {
+async function cachedCustomers(tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_CUSTOMERS(tenant.id))
 
-  const statusFilter = filters.find((f) => f.id === "status")?.value as
-    | TenantMemberStatus[]
-    | undefined
+  const members = await prisma.tenantMember.findMany({
+    include: {
+      user: { select: { businessName: true, name: true, phoneNumber: true, surname: true } },
+    },
+    where: { role: TenantMemberRole.CUSTOMER, tenantId: tenant.id },
+  })
 
-  const orderBy: Prisma.TenantMemberOrderByWithRelationInput[] =
-    sorting.length > 0
-      ? sorting.map(({ desc, id }) => {
-          const dir = desc ? Prisma.SortOrder.desc : Prisma.SortOrder.asc
-          for (const filter of ["createdAt", "businessName", "name", "surname"]) {
-            if (id === filter) {
-              return { user: { [filter]: dir } }
-            }
-          }
-          return {}
-        })
-      : [{ createdAt: Prisma.SortOrder.desc }]
-
-  const where: Prisma.TenantMemberWhereInput = {
-    role: TenantMemberRole.CUSTOMER,
-    tenantId: tenant.id,
-    ...(safeArray(statusFilter).length > 0 && { status: { in: statusFilter } }),
-  }
-
-  const [members, total] = await Promise.all([
-    prisma.tenantMember.findMany({
-      include: {
-        user: { select: { businessName: true, name: true, phoneNumber: true, surname: true } },
-      },
-      orderBy,
-      skip: pageIndex * pageSize,
-      take: pageSize,
-      where,
-    }),
-    prisma.tenantMember.count({ where }),
-  ])
-
-  const rows = members.map((member) => ({
-    businessName: member.user.businessName,
-    createdAt: member.createdAt,
-    id: member.id,
-    name: member.user.name,
-    phoneNumber: member.user.phoneNumber,
-    status: member.status,
-    surname: member.user.surname,
-    userId: member.userId,
-  }))
-
-  return { rows, totalPages: Math.ceil(total / pageSize) }
+  return members
+    .map((member) => ({
+      businessName: member.user.businessName,
+      createdAt: member.createdAt,
+      displayName: getUserDisplayName(member.user),
+      id: member.id,
+      name: member.user.name,
+      phoneNumber: member.user.phoneNumber,
+      status: member.status,
+      surname: member.user.surname,
+      userId: member.userId,
+    }))
+    .sort((a, b) => {
+      const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
+      if (byStatus !== 0) return byStatus
+      return a.displayName.localeCompare(b.displayName, undefined, { sensitivity: "base" })
+    })
 }
 
-export async function queryCustomersFiltersOptions() {
-  const [{ tenant }, t] = await Promise.all([
-    requireTenantAdmin(),
-    getTranslations("enums.TenantMemberStatus"),
-  ])
-  const { status } = await cachedCustomersFiltersOptions(tenant)
-  return {
-    status: status.map((value) => ({ label: t(value as TenantMemberStatus), value })),
-  }
-}
-
-export async function queryCustomers({
-  filters,
-  pageIndex,
-  pageSize,
-  sorting,
-}: {
-  filters: ColumnFiltersState
-  pageIndex: number
-  pageSize: number
-  sorting: SortingState
-}) {
+export async function queryCustomers() {
   const { tenant } = await requireTenantAdmin()
-  return cachedCustomers({ filters, pageIndex, pageSize, sorting, tenant })
+  return cachedCustomers(tenant)
 }
+
+export type Customer = Awaited<ReturnType<typeof cachedCustomers>>[number]

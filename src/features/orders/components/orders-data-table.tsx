@@ -24,6 +24,7 @@ import { OrderCard } from "@/features/orders/components/order-card"
 import { OrderItem } from "@/generated/prisma/browser"
 import { OrderStatus } from "@/generated/prisma/enums"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
+import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
@@ -52,10 +53,6 @@ const STATUS_VARIANTS: Record<OrderStatus, "default" | "destructive" | "highligh
     REJECTED: "destructive",
   }
 
-function getCustomerFullName(customer: OrderRow["customer"]) {
-  return [customer.name, customer.surname, customer.businessName].filter(Boolean).join(" ")
-}
-
 function StatusCell({ status }: { status: OrderStatus }) {
   const t = useTranslations("enums.OrderStatus")
   return <Badge variant={STATUS_VARIANTS[status]}>{t(status)}</Badge>
@@ -83,7 +80,7 @@ function DetailCell({ order }: { order: OrderRow }) {
             </DrawerClose>
             <div className="flex flex-col gap-0.5">
               <DrawerTitle>{t("detailDrawerTitle")}</DrawerTitle>
-              <DrawerDescription>{getCustomerFullName(order.customer)}</DrawerDescription>
+              <DrawerDescription>{getUserDisplayName(order.customer)}</DrawerDescription>
             </div>
           </div>
         </DrawerHeader>
@@ -105,7 +102,7 @@ function ActionsCell({ order }: { order: OrderRow }) {
     if (nextStatus === OrderStatus.REJECTED) {
       const confirmed = await dialog.confirm({
         description: t("rejectConfirmDescription", {
-          customer: getCustomerFullName(order.customer),
+          customer: getUserDisplayName(order.customer),
         }),
         title: t("rejectConfirmTitle"),
         titleCancel: t("rejectConfirmCancel"),
@@ -196,7 +193,7 @@ function useOrdersColumns(): ColumnDef<OrderRow>[] {
       cell: (ctx) => (
         <div className="flex flex-col">
           <Text as="span" className="truncate">
-            {getCustomerFullName(ctx.row.original.customer)}
+            {getUserDisplayName(ctx.row.original.customer)}
           </Text>
         </div>
       ),

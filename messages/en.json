@@ -170,9 +170,6 @@
     "AnonymousItem": {
       "notFound": "No items found"
     },
-    "AdminCustomers": {
-      "title": "Your customers"
-    },
     "AdminOrders": {
       "title": "Orders"
     },
@@ -287,20 +284,15 @@
       }
     },
     "customers": {
-      "CustomersDataTable": {
+      "CustomersList": {
         "approve": "Approve",
-        "columnActions": "Actions",
-        "columnBusinessName": "Company",
-        "columnName": "Name",
-        "columnPhoneNumber": "Phone",
-        "columnRegistrationDate": "Registration date",
-        "columnStatus": "Status",
-        "columnSurname": "Surname",
+        "noResults": "No customers found",
         "reject": "Block",
         "rejectConfirmCancel": "No, cancel",
         "rejectConfirmConfirm": "Yes, block the customer",
         "rejectConfirmDescription": "Do you confirm blocking the customer?",
-        "rejectConfirmTitle": "Block customer"
+        "rejectConfirmTitle": "Block customer",
+        "searchPlaceholder": "Search by name, company or phone"
       }
     },
     "orders": {

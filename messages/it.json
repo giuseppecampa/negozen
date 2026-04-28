@@ -170,9 +170,6 @@
     "AnonymousItem": {
       "notFound": "Nessun articolo trovato"
     },
-    "AdminCustomers": {
-      "title": "I tuoi clienti"
-    },
     "AdminOrders": {
       "title": "Ordini"
     },
@@ -287,20 +284,15 @@
       }
     },
     "customers": {
-      "CustomersDataTable": {
+      "CustomersList": {
         "approve": "Approva",
-        "columnActions": "Azioni",
-        "columnBusinessName": "Azienda",
-        "columnName": "Nome",
-        "columnPhoneNumber": "Telefono",
-        "columnRegistrationDate": "Data di registrazione",
-        "columnStatus": "Stato",
-        "columnSurname": "Cognome",
+        "noResults": "Nessun cliente trovato",
         "reject": "Blocca",
         "rejectConfirmCancel": "No, annulla",
         "rejectConfirmConfirm": "Sì, blocca il cliente",
         "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
-        "rejectConfirmTitle": "Blocco del cliente"
+        "rejectConfirmTitle": "Blocco del cliente",
+        "searchPlaceholder": "Cerca per nome, azienda o telefono"
       }
     },
     "orders": {
