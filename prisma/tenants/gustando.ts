@@ -4,7 +4,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Coca-Cola",
-    category: "drinks",
+    category: "Drinks",
     description: "Bibita gassata classica",
     discount: 0,
     effectivePrice: 1.5,
@@ -17,7 +17,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Coca-Cola",
-    category: "drinks",
+    category: "Drinks",
     description: "Bibita all'arancia",
     discount: 0,
     effectivePrice: 1.5,
@@ -30,7 +30,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Coca-Cola",
-    category: "drinks",
+    category: "Drinks",
     description: "Bibita al limone",
     discount: 0,
     effectivePrice: 1.5,
@@ -43,7 +43,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Pringles",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.0,
@@ -56,7 +56,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "San",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 1.33,
@@ -69,7 +69,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Kinder",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 1.62,
@@ -82,7 +82,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Snickers",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.87,
@@ -95,7 +95,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Twix",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 2.6,
@@ -108,7 +108,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "KitKat",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.85,
@@ -121,7 +121,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Mars",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 0.9,
@@ -134,7 +134,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Bounty",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.19,
@@ -147,7 +147,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Orbit",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.8,
@@ -160,7 +160,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.09,
@@ -173,7 +173,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 2.34,
@@ -186,7 +186,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Red",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 2.55,
@@ -199,7 +199,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Monster",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.0,
@@ -212,7 +212,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 1.33,
@@ -225,7 +225,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 1.62,
@@ -238,7 +238,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Pepsi",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.87,
@@ -251,7 +251,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "7UP",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 2.6,
@@ -264,7 +264,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Tuc",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.85,
@@ -277,7 +277,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Ringo",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 0.9,
@@ -290,7 +290,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Oreo",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.19,
@@ -303,7 +303,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Nutella",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.8,
@@ -316,7 +316,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Pringles",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.09,
@@ -329,7 +329,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "San",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 2.34,
@@ -342,7 +342,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Kinder",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 2.55,
@@ -355,7 +355,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Snickers",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.0,
@@ -368,7 +368,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Twix",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 1.33,
@@ -381,7 +381,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "KitKat",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 1.62,
@@ -394,7 +394,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Mars",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.87,
@@ -407,7 +407,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Bounty",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 2.6,
@@ -420,7 +420,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Orbit",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.85,
@@ -433,7 +433,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 0.9,
@@ -446,7 +446,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.19,
@@ -459,7 +459,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Red",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.8,
@@ -472,7 +472,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Monster",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.09,
@@ -485,7 +485,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 2.34,
@@ -498,7 +498,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 2.55,
@@ -511,7 +511,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Pepsi",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.0,
@@ -524,7 +524,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "7UP",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 1.33,
@@ -537,7 +537,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Tuc",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 1.62,
@@ -550,7 +550,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Ringo",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.87,
@@ -563,7 +563,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Oreo",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 2.6,
@@ -576,7 +576,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Nutella",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.85,
@@ -589,7 +589,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Pringles",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 0.9,
@@ -602,7 +602,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "San",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.19,
@@ -615,7 +615,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Kinder",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.8,
@@ -628,7 +628,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Snickers",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.09,
@@ -641,7 +641,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Twix",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 2.34,
@@ -654,7 +654,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "KitKat",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 2.55,
@@ -667,7 +667,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Mars",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.0,
@@ -680,7 +680,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Bounty",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 1.33,
@@ -693,7 +693,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Orbit",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 1.62,
@@ -706,7 +706,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.87,
@@ -719,7 +719,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Estath\u00e9",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 2.6,
@@ -732,7 +732,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Red",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 5,
     effectivePrice: 2.85,
@@ -745,7 +745,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Monster",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 10,
     effectivePrice: 0.9,
@@ -758,7 +758,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "drinks",
+    category: "Drinks",
     description: "Snack o bevanda per distributori automatici",
     discount: 15,
     effectivePrice: 1.19,
@@ -771,7 +771,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   {
     available: true,
     brand: "Acqua",
-    category: "snacks",
+    category: "Snacks",
     description: "Snack o bevanda per distributori automatici",
     discount: 0,
     effectivePrice: 1.8,
