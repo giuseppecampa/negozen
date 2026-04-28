@@ -8,6 +8,7 @@ import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
 import { SignOutButton } from "@/features/access/components/sign-out-button"
+import { CustomersSearchCommand } from "@/features/customers/components/customers-search-command"
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
@@ -15,13 +16,14 @@ import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppHeaderProps = {
+  subHeader?: "customers" | "items"
   tenant?: Tenant
   user?: User
   withBack: boolean
-  withDoubleHeader: boolean
 }
 
-function AppHeader({ tenant, user, withBack, withDoubleHeader }: AppHeaderProps) {
+function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
+  const withSubHeader = !!subHeader && !!tenant
   return (
     <header className="glass fixed top-0 z-40 w-full gap-1">
       <div className="h-header flex items-center justify-between gap-3 p-2">
@@ -50,11 +52,16 @@ function AppHeader({ tenant, user, withBack, withDoubleHeader }: AppHeaderProps)
         {!!user && <SignOutButton slug={tenant?.slug} />}
         <ModeToggle />
       </div>
-      {withDoubleHeader && tenant && (
+      {withSubHeader && (
         <div className="h-header flex items-center justify-between gap-3 p-2">
-          <ItemsFiltersDrawerTrigger />
-          <ItemsSearchCommand tenantId={tenant.id} />
-          <ItemsSortingDropdown />
+          {subHeader === "items" && (
+            <>
+              <ItemsFiltersDrawerTrigger />
+              <ItemsSearchCommand tenantId={tenant.id} />
+              <ItemsSortingDropdown />
+            </>
+          )}
+          {subHeader === "customers" && <CustomersSearchCommand />}
         </div>
       )}
     </header>

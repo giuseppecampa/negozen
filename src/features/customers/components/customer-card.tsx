@@ -10,23 +10,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader } from "@/components/ui/loader"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
+import { Customer } from "@/features/customers/queries"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 
-type CustomerCardCustomer = {
-  businessName: null | string
-  createdAt: Date
-  id: string
-  name: null | string
-  phoneNumber: string
-  status: TenantMemberStatus
-  surname: null | string
-}
-
-function CustomerCard({ customer }: { customer: CustomerCardCustomer }) {
+function CustomerCard({ customer }: { customer: Customer }) {
   const router = useTenantRouter()
   const [isPending, startTransition] = useTransition()
   const t = useTranslations("features.customers.CustomersList")
@@ -112,4 +103,4 @@ function CustomerCard({ customer }: { customer: CustomerCardCustomer }) {
   )
 }
 
-export { CustomerCard, type CustomerCardCustomer }
+export { CustomerCard }

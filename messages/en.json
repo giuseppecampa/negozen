@@ -291,8 +291,10 @@
         "rejectConfirmCancel": "No, cancel",
         "rejectConfirmConfirm": "Yes, block the customer",
         "rejectConfirmDescription": "Do you confirm blocking the customer?",
-        "rejectConfirmTitle": "Block customer",
-        "searchPlaceholder": "Search by name, company or phone"
+        "rejectConfirmTitle": "Block customer"
+      },
+      "CustomersSearchCommand": {
+        "placeholder": "Search by name, company or phone"
       }
     },
     "orders": {

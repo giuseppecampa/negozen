@@ -291,8 +291,10 @@
         "rejectConfirmCancel": "No, annulla",
         "rejectConfirmConfirm": "Sì, blocca il cliente",
         "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
-        "rejectConfirmTitle": "Blocco del cliente",
-        "searchPlaceholder": "Cerca per nome, azienda o telefono"
+        "rejectConfirmTitle": "Blocco del cliente"
+      },
+      "CustomersSearchCommand": {
+        "placeholder": "Cerca per nome, azienda o telefono"
       }
     },
     "orders": {

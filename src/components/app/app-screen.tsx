@@ -26,22 +26,18 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
   const searchParams = useSearchParams()
   const l1Segment = segments.slice(-1)[0]
   const l2Segment = segments.slice(-2)[0]
-  const withDoubleHeader = l1Segment === "items"
+  const subHeader = l1Segment === "items" || l1Segment === "customers" ? l1Segment : undefined
+  const withSubHeader = !!subHeader && !!tenant
   const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
   const withNavigator = l2Segment !== "invite"
   return (
     <>
-      <AppHeader
-        tenant={tenant}
-        user={user}
-        withBack={withBack}
-        withDoubleHeader={withDoubleHeader}
-      />
+      <AppHeader subHeader={subHeader} tenant={tenant} user={user} withBack={withBack} />
       <main
         className={cn({
           "mb-footer": withNavigator,
-          "mt-[calc(2*var(--header-height))]": withDoubleHeader,
-          "mt-header": !withDoubleHeader,
+          "mt-[calc(2*var(--header-height))]": withSubHeader,
+          "mt-header": !withSubHeader,
         })}
       >
         {children}
