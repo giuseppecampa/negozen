@@ -18,11 +18,11 @@ import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 
 function CustomerCard({ customer }: { customer: Customer }) {
-  const router = useTenantRouter()
-  const [isPending, startTransition] = useTransition()
   const t = useTranslations("features.customers.CustomersList")
   const tStatus = useTranslations("enums.TenantMemberStatus")
   const tActions = useTranslations("actions.customers")
+  const router = useTenantRouter()
+  const [isPending, startTransition] = useTransition()
 
   const title = getUserDisplayName(customer)
 
@@ -83,7 +83,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
       </CardHeader>
       <CardFooter className="justify-between gap-2 px-3">
         {isPending ? (
-          <Loader className="size-4" />
+          <Loader className="my-2 size-4" />
         ) : (
           <>
             <Button onClick={reject} size="sm" variant="outline">
