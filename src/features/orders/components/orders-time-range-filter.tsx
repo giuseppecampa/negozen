@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarRange } from "lucide-react"
+import { History } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useState } from "react"
@@ -13,7 +13,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ORDERS_TIME_RANGES, ordersParsers, OrdersTimeRange } from "@/features/orders/parsers"
-import { cn } from "@/utils/tailwind.utils"
 
 function OrdersTimeRangeFilter() {
   const t = useTranslations("features.orders.OrdersTimeRangeFilter")
@@ -24,9 +23,7 @@ function OrdersTimeRangeFilter() {
     <DropdownMenu onOpenChange={setIsOpen} open={isOpen}>
       <DropdownMenuTrigger asChild>
         <Button className="bg-card relative" size="icon" variant="outline">
-          <CalendarRange
-            className={cn("transition-transform duration-200", { "rotate-180": isOpen })}
-          />
+          <History />
           <span className="sr-only">{t("trigger")}</span>
         </Button>
       </DropdownMenuTrigger>

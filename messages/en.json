@@ -121,6 +121,9 @@
     "InputTextarea": {
       "placeholder": "Digit.."
     },
+    "RefreshButton": {
+      "trigger": "Refresh"
+    },
     "Table": {
       "noResults": "No results found",
       "rowSelection": "{count} rows selected",

@@ -121,6 +121,9 @@
     "InputTextarea": {
       "placeholder": "Digita.."
     },
+    "RefreshButton": {
+      "trigger": "Ricarica"
+    },
     "Table": {
       "noResults": "Nessun risultato trovato",
       "rowSelection": "{count} righe selezionate",

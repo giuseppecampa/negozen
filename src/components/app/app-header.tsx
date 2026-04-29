@@ -4,6 +4,7 @@ import { User } from "better-auth"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 
+import { RefreshButton } from "@/components/app/refresh-button"
 import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
@@ -63,14 +64,25 @@ function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
               <ItemsSortingDropdown />
             </>
           )}
-          {subHeader === "customers" && <CustomersSearchCommand />}
+          {subHeader === "customers" && (
+            <>
+              <CustomersSearchCommand />
+              <RefreshButton />
+            </>
+          )}
           {subHeader === "orders" && (
             <>
               <OrdersTimeRangeFilter />
               <OrdersSearchCommand tenantId={tenant.id} />
+              <RefreshButton />
             </>
           )}
-          {subHeader === "customerOrders" && <OrdersTimeRangeFilter />}
+          {subHeader === "customerOrders" && (
+            <>
+              <OrdersTimeRangeFilter />
+              <RefreshButton />
+            </>
+          )}
         </div>
       )}
     </header>
