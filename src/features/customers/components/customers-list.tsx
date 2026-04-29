@@ -29,7 +29,7 @@ function CustomersList({ customers }: { customers: Customer[] }) {
   }, [customers, q])
 
   return (
-    <div className="flex grow flex-col gap-4 p-4">
+    <div className="flex grow flex-col gap-4 p-2">
       {filteredCustomers.length === 0 ? (
         <div className="flex grow flex-col items-center justify-center gap-4">
           <MessageCircle className="text-muted-foreground size-10" />

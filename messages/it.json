@@ -298,26 +298,35 @@
       }
     },
     "orders": {
-      "OrderCard": {
-        "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
-        "total": "Totale"
-      },
-      "OrdersDataTable": {
+      "OrderAdminCard": {
         "accept": "Accetta",
-        "columnActions": "Azioni",
-        "columnCustomer": "Cliente",
-        "columnDate": "Data",
-        "columnItems": "Articoli",
-        "columnStatus": "Stato",
-        "columnTotal": "Totale",
         "complete": "Completa",
-        "detailDrawerTitle": "Dettaglio ordine",
-        "details": "Dettagli",
+        "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
         "reject": "Rifiuta",
         "rejectConfirmCancel": "No, annulla",
         "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
         "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
-        "rejectConfirmTitle": "Rifiuto dell’ordine"
+        "rejectConfirmTitle": "Rifiuto dell’ordine",
+        "total": "Totale"
+      },
+      "OrderCard": {
+        "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
+        "total": "Totale"
+      },
+      "OrdersList": {
+        "noResults": "Nessun ordine trovato"
+      },
+      "OrdersPagination": {
+        "summary": "{currentPage} di {totalPages}"
+      },
+      "OrdersTimeRangeFilter": {
+        "all": "Tutti",
+        "last6Months": "Ultimi 6 mesi",
+        "lastMonth": "Ultimo mese",
+        "lastWeek": "Ultima settimana",
+        "lastYear": "Ultimo anno",
+        "today": "Oggi",
+        "trigger": "Filtra per periodo"
       },
       "RecreateCartButton": {
         "confirmCancel": "Annulla",

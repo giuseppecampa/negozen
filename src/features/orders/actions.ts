@@ -71,7 +71,7 @@ export async function createOrderFromCart() {
   }
 
   updateTag(TAGS.TENANT_ORDERS(tenant.id))
-  updateTag(TAGS.TENANT_USER_ORDERS(tenant.id, user.id))
+  updateTag(TAGS.TENANT_CUSTOMER_ORDERS(tenant.id, user.id))
   tenantRedirect({
     locale: await getLocale(),
     path: TENANT_ROUTES.CUSTOMER_ORDERS,
@@ -105,7 +105,7 @@ export async function updateOrderStatus(orderId: string, nextStatus: OrderStatus
       where: { id: orderId, tenantId: tenant.id },
     })
     updateTag(TAGS.TENANT_ORDERS(tenant.id))
-    updateTag(TAGS.TENANT_USER_ORDERS(tenant.id, order.userId))
+    updateTag(TAGS.TENANT_CUSTOMER_ORDERS(tenant.id, order.userId))
     return { success: t("statusUpdated") }
   } catch (error) {
     return createActionError(error)

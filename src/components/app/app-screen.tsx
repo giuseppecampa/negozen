@@ -26,7 +26,14 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
   const searchParams = useSearchParams()
   const l1Segment = segments.slice(-1)[0]
   const l2Segment = segments.slice(-2)[0]
-  const subHeader = l1Segment === "items" || l1Segment === "customers" ? l1Segment : undefined
+
+  const subHeader =
+    l1Segment === "items" || l1Segment === "customers"
+      ? l1Segment
+      : l1Segment === "orders" && l2Segment === "admin"
+        ? "orders"
+        : undefined
+
   const withSubHeader = !!subHeader && !!tenant
   const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
   const withNavigator = l2Segment !== "invite"

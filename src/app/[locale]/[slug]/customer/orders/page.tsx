@@ -6,13 +6,13 @@ import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { requireTenantCustomer } from "@/features/access/dal"
 import { OrderCard } from "@/features/orders/components/order-card"
-import { queryUserOrders } from "@/features/orders/queries"
+import { queryCustomerOrders } from "@/features/orders/queries"
 
 export default async function () {
   const { tenant, user } = await requireTenantCustomer()
   const [t, orders] = await Promise.all([
     getTranslations("pages.CustomerOrders"),
-    queryUserOrders(tenant.id, user.id),
+    queryCustomerOrders(tenant.id, user.id),
   ])
 
   if (orders.length === 0) {
