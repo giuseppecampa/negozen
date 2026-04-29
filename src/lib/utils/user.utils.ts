@@ -1,7 +1,7 @@
 type User = {
   businessName: null | string
   name: null | string
-  phoneNumber: string
+  phoneNumber: null | string
   surname: null | string
 }
 

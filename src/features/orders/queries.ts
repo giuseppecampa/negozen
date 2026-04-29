@@ -4,56 +4,72 @@ import { cacheTag } from "next/cache"
 import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
-import { OrderStatus, Prisma, Tenant } from "@/generated/prisma/client"
+import { OrdersSearchParams } from "@/features/orders/parsers"
+import { Prisma, Tenant } from "@/generated/prisma/client"
+import { getOrdersCreatedAtFloor, mapRow, type Order } from "@/lib/utils/orders.utils"
 
-const STATUS_PRIORITY: Record<OrderStatus, number> = {
-  [OrderStatus.ACCEPTED]: 1,
-  [OrderStatus.CLOSED]: 3,
-  [OrderStatus.OPEN]: 0,
-  [OrderStatus.REJECTED]: 2,
-}
+export type { Order } from "@/lib/utils/orders.utils"
 
-async function cachedOrders(tenant: Tenant) {
+async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ORDERS(tenant.id))
 
+  const floor = getOrdersCreatedAtFloor(searchParams.timeRange)
+  const dateFilter = floor ? Prisma.sql`AND o."createdAt" >= ${floor}` : Prisma.empty
+
+  const countResult = await prisma.$queryRaw<{ count: bigint }[]>`
+    SELECT COUNT(*)::bigint AS count
+    FROM "Order" o
+    WHERE o."tenantId" = ${tenant.id}
+    ${dateFilter}
+  `
+  const totalCount = countResult.length > 0 ? Number(countResult[0].count) : 0
+  const totalPages = Math.max(1, Math.ceil(totalCount / searchParams.pageSize))
+  const safePageIndex = Math.min(searchParams.pageIndex, totalPages - 1)
+  const skip = safePageIndex * searchParams.pageSize
+  const take = searchParams.pageSize
+
+  const idRows = await prisma.$queryRaw<{ id: string }[]>`
+    SELECT o.id
+    FROM "Order" o
+    WHERE o."tenantId" = ${tenant.id}
+    ${dateFilter}
+    ORDER BY
+      CASE o.status::text
+        WHEN 'OPEN' THEN 0
+        WHEN 'ACCEPTED' THEN 1
+        WHEN 'REJECTED' THEN 2
+        WHEN 'CLOSED' THEN 3
+        ELSE 4
+      END ASC,
+      o."createdAt" DESC
+    LIMIT ${take} OFFSET ${skip}
+  `
+
+  const ids = idRows.map((r) => r.id)
+  if (ids.length === 0) {
+    return { rows: [] as Order[], totalCount, totalPages }
+  }
+
   const orders = await prisma.order.findMany({
     include: {
-      items: {
-        orderBy: { itemName: Prisma.SortOrder.asc },
-      },
+      items: { orderBy: { itemName: Prisma.SortOrder.asc } },
       user: {
         select: { businessName: true, id: true, name: true, phoneNumber: true, surname: true },
       },
     },
-    where: { tenantId: tenant.id },
+    where: { id: { in: ids }, tenantId: tenant.id },
   })
 
-  return orders
-    .map((order) => ({
-      createdAt: order.createdAt,
-      customer: {
-        businessName: order.user.businessName,
-        id: order.user.id,
-        name: order.user.name,
-        phoneNumber: order.user.phoneNumber,
-        surname: order.user.surname,
-      },
-      id: order.id,
-      items: order.items,
-      status: order.status,
-      total: order.total,
-    }))
-    .sort((a, b) => {
-      const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
-      if (byStatus !== 0) return byStatus
-      return b.createdAt.getTime() - a.createdAt.getTime()
-    })
+  const byId = new Map(orders.map((o) => [o.id, o]))
+  const rows = ids.map((id) => mapRow(byId.get(id)!))
+
+  return { rows, totalCount, totalPages }
 }
 
-export async function queryOrders() {
+export async function queryOrders(searchParams: OrdersSearchParams) {
   const { tenant } = await requireTenantAdmin()
-  return cachedOrders(tenant)
+  return cachedOrders(searchParams, tenant)
 }
 
 // TODO: fare la cached e rivedere i parametri
@@ -66,5 +82,3 @@ export async function queryCustomerOrders(tenantId: string, userId: string) {
     where: { tenantId, userId },
   })
 }
-
-export type Order = Awaited<ReturnType<typeof cachedOrders>>[number]
