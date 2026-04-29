@@ -1,22 +1,22 @@
 import { OrdersTimeRange } from "@/features/orders/parsers"
-import { OrderStatus, Prisma } from "@/generated/prisma/client"
+import { Prisma } from "@/generated/prisma/client"
 
-export type Order = {
-  createdAt: Date
-  customer: {
-    businessName: null | string
-    id: string
-    name: null | string
-    phoneNumber: null | string
-    surname: null | string
+type OrderWithRelations = Prisma.OrderGetPayload<{
+  include: {
+    items: true
+    user: {
+      select: {
+        businessName: true
+        id: true
+        name: true
+        phoneNumber: true
+        surname: true
+      }
+    }
   }
-  id: string
-  items: Prisma.OrderItemGetPayload<object>[]
-  status: OrderStatus
-  total: number
-}
+}>
 
-export type CustomerOrder = Omit<Order, "customer">
+type CustomerOrderWithRelations = Prisma.OrderGetPayload<{ include: { items: true } }>
 
 const TIME_RANGE_TO_DAYS: Record<OrdersTimeRange, number | null> = {
   all: null,
@@ -41,20 +41,7 @@ export function getOrdersCreatedAtFloor(range: OrdersTimeRange): Date | null {
   return start
 }
 
-export function mapOrder(order: {
-  createdAt: Date
-  id: string
-  items: Prisma.OrderItemGetPayload<object>[]
-  status: OrderStatus
-  total: number
-  user: {
-    businessName: null | string
-    id: string
-    name: null | string
-    phoneNumber: null | string
-    surname: null | string
-  }
-}): Order {
+export function mapOrder(order: OrderWithRelations) {
   return {
     createdAt: order.createdAt,
     customer: {
@@ -71,13 +58,7 @@ export function mapOrder(order: {
   }
 }
 
-export function mapCustomerOrder(order: {
-  createdAt: Date
-  id: string
-  items: Prisma.OrderItemGetPayload<object>[]
-  status: OrderStatus
-  total: number
-}): CustomerOrder {
+export function mapCustomerOrder(order: CustomerOrderWithRelations) {
   return {
     createdAt: order.createdAt,
     id: order.id,

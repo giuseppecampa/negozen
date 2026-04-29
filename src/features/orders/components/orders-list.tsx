@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { Text } from "@/components/ui/text"
 import { OrderAdminCard } from "@/features/orders/components/order-admin-card"
 import { OrdersPagination } from "@/features/orders/components/orders-pagination"
-import { Order } from "@/features/orders/queries"
+import { Order } from "@/features/orders/types"
 
 function OrdersList({
   rows,

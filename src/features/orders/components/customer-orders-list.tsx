@@ -3,10 +3,9 @@
 import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import type { CustomerOrder } from "@/lib/utils/orders.utils"
-
 import { Text } from "@/components/ui/text"
 import { OrdersPagination } from "@/features/orders/components/orders-pagination"
+import { CustomerOrder } from "@/features/orders/types"
 
 import { OrderCustomerCard } from "./order-customer-card"
 

@@ -22,32 +22,31 @@ export async function createOrderFromCart() {
     return createActionError(t("notApproved"))
   }
 
+  const cart = await prisma.cart.findUnique({
+    include: { items: { include: { item: true } } },
+    where: { tenantId_userId: { tenantId: tenant.id, userId: user.id } },
+  })
+
+  const orderableItems = safeArray(
+    cart?.items.filter(
+      (i) => isValorized(i.item.effectivePrice) && i.item.available && i.quantity > 0
+    )
+  )
+
+  if (orderableItems.length === 0) {
+    return createActionError(t("noOrderableItems"))
+  }
+
+  const lineGross = (unitPrice: number, quantity: number, vat: number | null) =>
+    safeNumber(unitPrice) * quantity * (1 + safeNumber(vat) / 100)
+
+  const total = orderableItems.reduce(
+    (acc, i) => acc + lineGross(safeNumber(i.item.effectivePrice), i.quantity, i.item.vat ?? null),
+    0
+  )
+
   try {
     await prisma.$transaction(async (tx) => {
-      const cart = await tx.cart.findUnique({
-        include: { items: { include: { item: true } } },
-        where: { tenantId_userId: { tenantId: tenant.id, userId: user.id } },
-      })
-
-      const orderableItems = safeArray(
-        cart?.items.filter(
-          (i) => isValorized(i.item.effectivePrice) && i.item.available && i.quantity > 0
-        )
-      )
-
-      if (orderableItems.length === 0) {
-        return createActionError(t("noOrderableItems"))
-      }
-
-      const lineGross = (unitPrice: number, quantity: number, vat: number | null) =>
-        safeNumber(unitPrice) * quantity * (1 + safeNumber(vat) / 100)
-
-      const total = orderableItems.reduce(
-        (acc, i) =>
-          acc + lineGross(safeNumber(i.item.effectivePrice), i.quantity, i.item.vat ?? null),
-        0
-      )
-
       await tx.order.create({
         data: {
           items: {

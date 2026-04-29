@@ -4,15 +4,14 @@ import { ChevronDown } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
 
-import type { CustomerOrder } from "@/lib/utils/orders.utils"
-
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
 import { Text } from "@/components/ui/text"
+import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-tag"
+import { CustomerOrder } from "@/features/orders/types"
 import { TenantLink } from "@/i18n/tenant-navigation"
-import { TENANT_ROUTES } from "@/lib/constants/routes.constants"
 import { formatAmount } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
