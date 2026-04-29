@@ -18,7 +18,7 @@ import { OrdersSearchCommand } from "@/features/orders/components/orders-search-
 import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
 import { PersonType } from "@/features/tenants/queries"
 import { Tenant } from "@/generated/prisma/browser"
-import { useTenantPathname } from "@/i18n/tenant-navigation"
+import { TenantLink, useTenantPathname } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppHeaderProps = {
@@ -31,7 +31,8 @@ type AppHeaderProps = {
 
 function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderProps) {
   const pathname = useTenantPathname()
-  const matchedLink = NAVIGATOR_LINKS[personType].find((link) => pathname.startsWith(link.route))
+  const personLinks = NAVIGATOR_LINKS[personType]
+  const matchedLink = personLinks.find((link) => pathname.startsWith(link.route))
   const withSubHeader = !!subHeader && !!tenant
   return (
     <header className="glass fixed top-0 z-40 w-full gap-1">
@@ -48,13 +49,15 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
         </BackLink>
         {tenant && (
           <>
-            <Image
-              alt="Logo"
-              className="bg-background flex size-9 items-center justify-center rounded-md border"
-              height={36}
-              src={tenant.logoUrl}
-              width={36}
-            />
+            <TenantLink href={personLinks[0].route}>
+              <Image
+                alt="Logo"
+                className="bg-background flex size-9 items-center justify-center rounded-md border"
+                height={36}
+                src={tenant.logoUrl}
+                width={36}
+              />
+            </TenantLink>
             <Text className="grow">{matchedLink?.label ?? tenant.name}</Text>
           </>
         )}
