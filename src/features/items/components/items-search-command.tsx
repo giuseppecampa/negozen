@@ -28,7 +28,7 @@ function ItemsSearchCommand({ tenantId }: { tenantId: string }) {
     <div className="contents">
       <InputAutocomplete
         addons={[{ align: "inline-start", children: <Search /> }]}
-        className="dark:**:data-[slot=input-group]:border-input dark:**:data-[slot=input-group]:bg-input/30 **:data-[slot=input-group]:border-border **:data-[slot=input-group]:bg-background **:data-[slot=input-group]:shadow-none"
+        className="dark:**:data-[slot=input-group]:border-input dark:**:data-[slot=input-group]:bg-input/30 **:data-[slot=input-group]:border-border **:data-[slot=input-group]:bg-card **:data-[slot=input-group]:shadow-none"
         enterKeyHint="search"
         errors={null}
         isFetching={isDataFetching}

@@ -31,7 +31,7 @@ function ItemsFiltersDrawerTrigger() {
   const numberOfAppliedFilters = getNumberOfAppliedFilters(searchParams)
   return (
     <Button
-      className="relative"
+      className="bg-card relative"
       onClick={() => setAreItemsFiltersOpen(true)}
       size="icon"
       variant="outline"

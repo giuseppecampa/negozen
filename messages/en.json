@@ -133,10 +133,6 @@
       "CLOSED": "Completed",
       "OPEN": "Pending",
       "REJECTED": "Rejected"
-    },
-    "TenantMemberStatus": {
-      "APPROVED": "Approved",
-      "REQUESTING": "Requesting"
     }
   },
   "pages": {
@@ -287,11 +283,13 @@
       "CustomersList": {
         "approve": "Approve",
         "noResults": "No customers found",
+        "pendingApproval": "Pending approval",
         "reject": "Block",
         "rejectConfirmCancel": "No, cancel",
         "rejectConfirmConfirm": "Yes, block the customer",
         "rejectConfirmDescription": "Do you confirm blocking the customer?",
-        "rejectConfirmTitle": "Block customer"
+        "rejectConfirmTitle": "Block customer",
+        "viewOrders": "View orders"
       },
       "CustomersSearchCommand": {
         "placeholder": "Search by name, company or phone"
@@ -301,7 +299,8 @@
       "OrderAdminCard": {
         "accept": "Accept",
         "complete": "Complete",
-        "itemsCount": "{count, plural, one {1 item} other {# items}}",
+        "hideItems": "Hide {count, plural, one {# item} other {# items}}",
+        "showItems": "Show {count, plural, one {# item} other {# items}}",
         "reject": "Reject",
         "rejectConfirmCancel": "No, cancel",
         "rejectConfirmConfirm": "Yes, reject the order",

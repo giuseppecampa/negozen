@@ -9,6 +9,7 @@ function ModeToggle() {
   const { setTheme } = useTheme()
   return (
     <Button
+      className="bg-card"
       onClick={() => setTheme((previous) => (previous === "dark" ? "light" : "dark"))}
       size="icon"
       variant="outline"

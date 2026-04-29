@@ -1,11 +1,13 @@
+"use client"
+
 import { useFormatter, useTranslations } from "next-intl"
 
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Text } from "@/components/ui/text"
 import { OrderStatus } from "@/generated/prisma/enums"
 import { formatAmount } from "@/utils/format.utils"
 
+import { OrderStatusBadge } from "./order-status-badge"
 import { RecreateCartButton } from "./recreate-cart-button"
 
 type OrderCardItem = {
@@ -24,16 +26,7 @@ type OrderCustomerCardOrder = {
   total: number
 }
 
-const STATUS_VARIANTS: Record<OrderStatus, "default" | "destructive" | "highlighted" | "success"> =
-  {
-    ACCEPTED: "success",
-    CLOSED: "default",
-    OPEN: "highlighted",
-    REJECTED: "destructive",
-  }
-
 function OrderCustomerCard({ order }: { order: OrderCustomerCardOrder }) {
-  const tStatus = useTranslations("enums.OrderStatus")
   const t = useTranslations("features.orders.OrderCard")
   const format = useFormatter()
   return (
@@ -45,7 +38,7 @@ function OrderCustomerCard({ order }: { order: OrderCustomerCardOrder }) {
             {t("itemsCount", { count: order.items.length })}
           </Text>
         </div>
-        <Badge variant={STATUS_VARIANTS[order.status]}>{tStatus(order.status)}</Badge>
+        <OrderStatusBadge status={order.status} />
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <ul className="flex flex-col gap-1.5">

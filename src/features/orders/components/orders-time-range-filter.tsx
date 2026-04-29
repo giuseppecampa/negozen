@@ -23,7 +23,7 @@ function OrdersTimeRangeFilter() {
   return (
     <DropdownMenu onOpenChange={setIsOpen} open={isOpen}>
       <DropdownMenuTrigger asChild>
-        <Button className="relative" size="icon" variant="outline">
+        <Button className="bg-card relative" size="icon" variant="outline">
           <CalendarRange
             className={cn("transition-transform duration-200", { "rotate-180": isOpen })}
           />

@@ -30,7 +30,7 @@ function ItemsSortingDropdown() {
   return (
     <DropdownMenu onOpenChange={setIsOpen} open={isOpen}>
       <DropdownMenuTrigger asChild>
-        <Button size="icon" variant="outline">
+        <Button className="bg-card" size="icon" variant="outline">
           <ArrowUpDown
             className={cn("transition-transform duration-200", { "rotate-180": isOpen })}
           />
