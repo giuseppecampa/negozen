@@ -7,8 +7,30 @@ import { requireTenantAdmin } from "@/features/access/dal"
 import { OrdersSearchParams } from "@/features/orders/parsers"
 import { Prisma, Tenant } from "@/generated/prisma/client"
 import { getOrdersCreatedAtFloor, mapRow, type Order } from "@/lib/utils/orders.utils"
+import { getUserDisplayName } from "@/lib/utils/user.utils"
 
 export type { Order } from "@/lib/utils/orders.utils"
+
+async function cachedOrderSuggestions(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ORDER_SUGGESTIONS(tenant.id))
+
+  const rows = await prisma.order.findMany({
+    distinct: ["userId"],
+    select: {
+      user: { select: { businessName: true, name: true, surname: true } },
+    },
+    where: { tenantId: tenant.id },
+  })
+
+  const labels = new Set<string>()
+  for (const row of rows) {
+    const display = getUserDisplayName(row.user)
+    if (display) labels.add(display)
+  }
+
+  return [...labels].sort((a, b) => a.localeCompare(b)).map((label) => ({ label, value: label }))
+}
 
 async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   "use cache"
@@ -16,12 +38,26 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
 
   const floor = getOrdersCreatedAtFloor(searchParams.timeRange)
   const dateFilter = floor ? Prisma.sql`AND o."createdAt" >= ${floor}` : Prisma.empty
+  const q = searchParams.q.trim()
+  const searchFilter = q
+    ? Prisma.sql`AND (
+        CONCAT(
+          COALESCE(u.name, ''),
+          ' ',
+          COALESCE(u.surname, ''),
+          ' ',
+          COALESCE(u."businessName", '')
+        ) ILIKE ${`%${q}%`}
+      )`
+    : Prisma.empty
 
   const countResult = await prisma.$queryRaw<{ count: bigint }[]>`
     SELECT COUNT(*)::bigint AS count
     FROM "Order" o
+    INNER JOIN "User" u ON u.id = o."userId"
     WHERE o."tenantId" = ${tenant.id}
     ${dateFilter}
+    ${searchFilter}
   `
   const totalCount = countResult.length > 0 ? Number(countResult[0].count) : 0
   const totalPages = Math.max(1, Math.ceil(totalCount / searchParams.pageSize))
@@ -32,8 +68,10 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   const idRows = await prisma.$queryRaw<{ id: string }[]>`
     SELECT o.id
     FROM "Order" o
+    INNER JOIN "User" u ON u.id = o."userId"
     WHERE o."tenantId" = ${tenant.id}
     ${dateFilter}
+    ${searchFilter}
     ORDER BY
       CASE o.status::text
         WHEN 'OPEN' THEN 0
@@ -70,6 +108,11 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
 export async function queryOrders(searchParams: OrdersSearchParams) {
   const { tenant } = await requireTenantAdmin()
   return cachedOrders(searchParams, tenant)
+}
+
+export async function queryOrderSuggestions() {
+  const { tenant } = await requireTenantAdmin()
+  return cachedOrderSuggestions(tenant)
 }
 
 // TODO: fare la cached e rivedere i parametri

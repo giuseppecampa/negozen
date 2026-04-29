@@ -2,6 +2,7 @@ import {
   createSearchParamsCache,
   inferParserType,
   parseAsInteger,
+  parseAsString,
   parseAsStringLiteral,
 } from "nuqs/server"
 
@@ -17,6 +18,7 @@ export const ORDERS_TIME_RANGES = [
 export const ordersParsers = {
   pageIndex: parseAsInteger.withDefault(0),
   pageSize: parseAsInteger.withDefault(24),
+  q: parseAsString.withDefault(""),
   timeRange: parseAsStringLiteral(ORDERS_TIME_RANGES).withDefault("all"),
 }
 

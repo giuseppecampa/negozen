@@ -9,6 +9,7 @@ export const TAGS = {
   TENANT_ITEM_SUGGESTIONS: (tenantId: string) => `item-suggestions/${tenantId}`,
   TENANT_ITEMS: (tenantId: string) => `items/${tenantId}`,
   TENANT_MEMBER: (tenantId: string, userId: string) => `tenant-members/${tenantId}/${userId}`,
+  TENANT_ORDER_SUGGESTIONS: (tenantId: string) => `order-suggestions/${tenantId}`,
   TENANT_ORDERS: (tenantId: string) => `orders/${tenantId}`, // TODO: rename
   TENANTS: "tenants",
 } as const

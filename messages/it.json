@@ -318,6 +318,9 @@
       "OrdersPagination": {
         "summary": "{currentPage} di {totalPages}"
       },
+      "OrdersSearchCommand": {
+        "placeholder": "Cerca per cliente.."
+      },
       "OrdersTimeRangeFilter": {
         "all": "Tutti",
         "last6Months": "Ultimi 6 mesi",

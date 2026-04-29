@@ -12,6 +12,7 @@ import { CustomersSearchCommand } from "@/features/customers/components/customer
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
+import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
 import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
 import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
@@ -63,7 +64,12 @@ function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
             </>
           )}
           {subHeader === "customers" && <CustomersSearchCommand />}
-          {subHeader === "orders" && <OrdersTimeRangeFilter />}
+          {subHeader === "orders" && (
+            <>
+              <OrdersTimeRangeFilter />
+              <OrdersSearchCommand tenantId={tenant.id} />
+            </>
+          )}
         </div>
       )}
     </header>
