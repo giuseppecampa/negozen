@@ -40,15 +40,7 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   const dateFilter = floor ? Prisma.sql`AND o."createdAt" >= ${floor}` : Prisma.empty
   const q = searchParams.q.trim()
   const searchFilter = q
-    ? Prisma.sql`AND (
-        CONCAT(
-          COALESCE(u.name, ''),
-          ' ',
-          COALESCE(u.surname, ''),
-          ' ',
-          COALESCE(u."businessName", '')
-        ) ILIKE ${`%${q}%`}
-      )`
+    ? Prisma.sql`AND CONCAT_WS(' ', u.name, u.surname, u."businessName") ILIKE ${`%${q}%`}`
     : Prisma.empty
 
   const countResult = await prisma.$queryRaw<{ count: bigint }[]>`

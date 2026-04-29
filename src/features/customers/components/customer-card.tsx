@@ -13,7 +13,8 @@ import { Text } from "@/components/ui/text"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
 import { Customer } from "@/features/customers/queries"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
-import { useTenantRouter } from "@/i18n/tenant-navigation"
+import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
+import { TENANT_ROUTES } from "@/lib/constants/routes.constants"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
@@ -104,9 +105,13 @@ function CustomerCard({ customer }: { customer: Customer }) {
             <Button onClick={reject} size="icon" variant="outline">
               <Ban className="text-destructive" />
             </Button>
-            <Button className="grow" onClick={approve} variant="outline">
-              <ShoppingBag />
-              {t("viewOrders")}
+            <Button asChild className="grow" variant="outline">
+              <TenantLink
+                href={`${TENANT_ROUTES.ADMIN_ORDERS}?${new URLSearchParams({ q: title }).toString()}`}
+              >
+                <ShoppingBag />
+                {t("viewOrders")}
+              </TenantLink>
             </Button>
           </>
         )}
