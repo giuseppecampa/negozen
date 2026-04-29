@@ -47,19 +47,23 @@ export default function () {
       <div className="flex flex-col items-center gap-12 p-3">
         <Image
           alt="Negozen"
-          className="hidden dark:block"
-          height={240}
+          className="hidden h-auto w-[240px] dark:block"
+          height={182}
+          loading="eager"
+          priority
           sizes="240px"
           src="/negozen.dark.svg"
-          width={240}
+          width={868}
         />
         <Image
           alt="Negozen"
-          className="dark:hidden"
-          height={240}
+          className="h-auto w-[240px] dark:hidden"
+          height={182}
+          loading="eager"
+          priority
           sizes="240px"
           src="/negozen.light.svg"
-          width={240}
+          width={868}
         />
         <Heading as="h2">{"Il tuo negozio online, senza stress."}</Heading>
         <Suspense fallback={<Loader />}>
