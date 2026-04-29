@@ -39,21 +39,31 @@ export async function createOrderFromCart() {
         return createActionError(t("noOrderableItems"))
       }
 
+      const lineGross = (unitPrice: number, quantity: number, vat: number | null) =>
+        safeNumber(unitPrice) * quantity * (1 + safeNumber(vat) / 100)
+
       const total = orderableItems.reduce(
-        (acc, i) => acc + (i.item.effectivePrice ?? 0) * i.quantity,
+        (acc, i) =>
+          acc + lineGross(safeNumber(i.item.effectivePrice), i.quantity, i.item.vat ?? null),
         0
       )
 
       await tx.order.create({
         data: {
           items: {
-            create: orderableItems.map((cartItem) => ({
-              itemId: cartItem.item.id,
-              itemName: cartItem.item.name,
-              quantity: cartItem.quantity,
-              subtotal: safeNumber(cartItem.item.effectivePrice) * cartItem.quantity,
-              unitPrice: safeNumber(cartItem.item.effectivePrice),
-            })),
+            create: orderableItems.map((cartItem) => {
+              const unitPrice = safeNumber(cartItem.item.effectivePrice)
+              const vat = cartItem.item.vat
+              return {
+                imageUrl: cartItem.item.imageUrl,
+                itemId: cartItem.item.id,
+                itemName: cartItem.item.name,
+                quantity: cartItem.quantity,
+                subtotal: lineGross(unitPrice, cartItem.quantity, vat),
+                unitPrice,
+                vat,
+              }
+            }),
           },
           tenantId: tenant.id,
           total,

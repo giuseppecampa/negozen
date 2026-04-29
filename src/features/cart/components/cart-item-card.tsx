@@ -36,7 +36,11 @@ function CartItemCard({ item }: { item: Item }) {
           </CardHeader>
         </TenantLink>
         <CardContent className="flex-1 p-1.5 lg:p-2">
-          <ItemFinalPriceTag item={item} quantity={quantity} />
+          <ItemFinalPriceTag
+            effectivePrice={item.effectivePrice}
+            quantity={quantity}
+            vat={item.vat}
+          />
         </CardContent>
         <ItemCardFooter
           className="w-full max-w-60 self-end"

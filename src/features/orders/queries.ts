@@ -20,7 +20,6 @@ async function cachedOrders(tenant: Tenant) {
   const orders = await prisma.order.findMany({
     include: {
       items: {
-        include: { item: { select: { imageUrl: true } } },
         orderBy: { itemName: Prisma.SortOrder.asc },
       },
       user: {

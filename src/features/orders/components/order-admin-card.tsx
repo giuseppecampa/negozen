@@ -10,10 +10,12 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Image } from "@/components/ui/image"
 import { Loader } from "@/components/ui/loader"
 import { Text } from "@/components/ui/text"
+import { TENANT_ROUTES } from "@/constants/routes.constants"
+import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-tag"
 import { updateOrderStatus } from "@/features/orders/actions"
 import { Order } from "@/features/orders/queries"
 import { OrderStatus } from "@/generated/prisma/enums"
-import { useTenantRouter } from "@/i18n/tenant-navigation"
+import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
 import { checkActionResult } from "@/utils/action.client.utils"
@@ -30,7 +32,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   const [isPending, startTransition] = useTransition()
   const [itemsOpen, setItemsOpen] = useState(false)
 
-  async function transition(nextStatus: OrderStatus, loading: string, success: string) {
+  async function changeStatus(nextStatus: OrderStatus, loading: string, success: string) {
     if (nextStatus === OrderStatus.REJECTED) {
       const confirmed = await dialog.confirm({
         description: t("rejectConfirmDescription", {
@@ -87,7 +89,7 @@ function OrderAdminCard({ order }: { order: Order }) {
             aria-hidden
             className={cn(
               "shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
-              itemsOpen && "rotate-180"
+              { "rotate-180": itemsOpen }
             )}
           />
         </Button>
@@ -98,32 +100,34 @@ function OrderAdminCard({ order }: { order: Order }) {
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <ul className="flex flex-col gap-1.5 pt-3">
-              {order.items.map((item) => (
-                <li className="flex items-start gap-3" key={item.id}>
+            <ul className="flex flex-col gap-2 pt-3">
+              {order.items.map((line) => (
+                <li className="flex items-start gap-3" key={line.id}>
                   <Image
-                    alt={item.itemName}
+                    alt={line.itemName}
                     aria-hidden
                     classNameContainer="relative size-11 shrink-0 overflow-hidden rounded-md border bg-muted"
                     classNamePlaceholder="rounded-md border-0"
                     fill
-                    imageUrl={item.item?.imageUrl}
+                    imageUrl={line.imageUrl}
                     sizes="44px"
                   />
-                  <Text as="span" className="min-w-0 flex-1" variant="body">
-                    {item.itemName}
-                  </Text>
-                  <Text
-                    as="span"
-                    className="shrink-0 whitespace-nowrap"
-                    tone="muted"
-                    variant="body"
-                  >
-                    {`${item.quantity} × ${formatAmount(item.unitPrice, 2)}€`}
-                  </Text>
-                  <Text as="span" className="w-20 shrink-0 text-right" variant="body">
-                    {`${formatAmount(item.subtotal, 2)}€`}
-                  </Text>
+                  <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    {line.itemId ? (
+                      <TenantLink href={TENANT_ROUTES.ADMIN_ITEM(line.itemId)}>
+                        <Text className="underline-offset-2 hover:underline" variant="body">
+                          {line.itemName}
+                        </Text>
+                      </TenantLink>
+                    ) : (
+                      <Text variant="body">{line.itemName}</Text>
+                    )}
+                    <ItemFinalPriceTag
+                      effectivePrice={line.unitPrice}
+                      quantity={line.quantity}
+                      vat={line.vat}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -143,13 +147,13 @@ function OrderAdminCard({ order }: { order: Order }) {
               <div className="flex grow justify-between gap-2">
                 <Button
                   className="grow"
-                  onClick={() =>
-                    transition(
+                  onClick={() => {
+                    changeStatus(
                       OrderStatus.REJECTED,
                       tActions("rejectLoading"),
                       tActions("rejected")
                     )
-                  }
+                  }}
                   size="sm"
                   variant="outline"
                 >
@@ -158,13 +162,13 @@ function OrderAdminCard({ order }: { order: Order }) {
                 </Button>
                 <Button
                   className="grow"
-                  onClick={() =>
-                    transition(
+                  onClick={() => {
+                    changeStatus(
                       OrderStatus.ACCEPTED,
                       tActions("acceptLoading"),
                       tActions("accepted")
                     )
-                  }
+                  }}
                   size="sm"
                   variant="outline"
                 >
@@ -176,9 +180,9 @@ function OrderAdminCard({ order }: { order: Order }) {
             {order.status === OrderStatus.ACCEPTED && (
               <Button
                 className="grow"
-                onClick={() =>
-                  transition(OrderStatus.CLOSED, tActions("closeLoading"), tActions("closed"))
-                }
+                onClick={() => {
+                  changeStatus(OrderStatus.CLOSED, tActions("closeLoading"), tActions("closed"))
+                }}
                 size="sm"
                 variant="outline"
               >

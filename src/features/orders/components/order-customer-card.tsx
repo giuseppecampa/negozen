@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Text } from "@/components/ui/text"
+import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-tag"
 import { OrderStatus } from "@/generated/prisma/enums"
 import { formatAmount } from "@/utils/format.utils"
 
@@ -14,8 +15,8 @@ type OrderCardItem = {
   id: string
   itemName: string
   quantity: number
-  subtotal: number
   unitPrice: number
+  vat: number | null
 }
 
 type OrderCustomerCardOrder = {
@@ -43,16 +44,15 @@ function OrderCustomerCard({ order }: { order: OrderCustomerCardOrder }) {
       <CardContent className="flex flex-col gap-3">
         <ul className="flex flex-col gap-1.5">
           {order.items.map((item) => (
-            <li className="flex items-start justify-between gap-3" key={item.id}>
-              <Text as="span" className="flex-1">
+            <li className="flex flex-col gap-1" key={item.id}>
+              <Text as="span" variant="body">
                 {item.itemName}
               </Text>
-              <Text as="span" className="whitespace-nowrap" tone="muted">
-                {`${item.quantity} × ${formatAmount(item.unitPrice, 2)}€`}
-              </Text>
-              <Text as="span" className="w-20" variant="body">
-                {`${formatAmount(item.subtotal, 2)}€`}
-              </Text>
+              <ItemFinalPriceTag
+                effectivePrice={item.unitPrice}
+                quantity={item.quantity}
+                vat={item.vat}
+              />
             </li>
           ))}
         </ul>

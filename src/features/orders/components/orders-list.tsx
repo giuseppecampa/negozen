@@ -64,7 +64,7 @@ function OrdersList({ orders }: { orders: Order[] }) {
         </div>
       ) : (
         <>
-          <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {pagedOrders.map((order) => (
               <li className="contents" key={order.id}>
                 <OrderAdminCard order={order} />

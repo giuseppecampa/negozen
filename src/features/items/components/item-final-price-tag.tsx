@@ -1,28 +1,26 @@
 "use client"
 
 import { Text } from "@/components/ui/text"
-import { Item } from "@/generated/prisma/browser"
 import { formatAmount } from "@/utils/format.utils"
 import { safeNumber } from "@/utils/safety.utils"
 
 type ItemFinalPriceTagProps = {
-  item: Item
+  effectivePrice: number | null
   quantity: number
+  vat: number | null
 }
 
-function ItemFinalPriceTag({ item, quantity }: ItemFinalPriceTagProps) {
-  const subtotal = item.effectivePrice
-    ? item.effectivePrice * quantity * (1 + safeNumber(item.vat) / 100)
-    : null
+function ItemFinalPriceTag({ effectivePrice, quantity, vat }: ItemFinalPriceTagProps) {
+  const subtotal = effectivePrice ? effectivePrice * quantity * (1 + safeNumber(vat) / 100) : null
 
-  if (item.effectivePrice && subtotal) {
+  if (effectivePrice && subtotal) {
     return (
       <div className="ml-auto flex flex-col items-end gap-1">
-        <Text className="leading-none" tone="muted" variant="helper">
-          {`${quantity} × ${formatAmount(item.effectivePrice, 2)}€`}
-          {item.vat && (
-            <Text as="span" className="leading-none font-medium" tone="muted">
-              {` +${formatAmount(item.vat, 0)}% iva`}
+        <Text className="text-right" tone="muted" variant="helper">
+          {`${quantity} × ${formatAmount(effectivePrice, 2)}€`}
+          {vat && (
+            <Text as="span" className="font-medium" tone="muted">
+              {` +${formatAmount(vat, 0)}% iva`}
             </Text>
           )}
           {" = "}
