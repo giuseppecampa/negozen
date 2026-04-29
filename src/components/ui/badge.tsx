@@ -19,18 +19,18 @@ const badgeVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
         destructive:
-          "bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive/10 text-destructive border-destructive/30 [a&]:hover:bg-destructive/15 focus-visible:ring-destructive/20 dark:bg-destructive/15 dark:focus-visible:ring-destructive/40",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         highlighted:
-          "bg-highlighted text-highlighted-foreground [a&]:hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60",
+          "bg-highlighted/10 text-highlighted border-highlighted/30 [a&]:hover:bg-highlighted/15 focus-visible:ring-highlighted/20 dark:bg-highlighted/15 dark:focus-visible:ring-highlighted/40",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
         outline:
           "bg-background dark:bg-input/30 border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
         success:
-          "bg-success text-success-foreground [a&]:hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40 dark:bg-success/60",
+          "bg-success/10 text-success border-success/30 [a&]:hover:bg-success/15 focus-visible:ring-success/20 dark:bg-success/15 dark:focus-visible:ring-success/40",
         warning:
-          "bg-warning text-warning-foreground [a&]:hover:bg-warning/90 focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40",
+          "bg-warning/10 text-[oklch(0.55_0.17_94.78)] border-[oklch(0.55_0.17_94.78)]/30 [a&]:hover:bg-warning/15 focus-visible:ring-warning/20 dark:bg-warning/15 dark:text-warning dark:border-warning/30 dark:focus-visible:ring-warning/40",
       },
     },
   }
