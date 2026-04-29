@@ -29,7 +29,7 @@ function CustomersList({ customers }: { customers: Customer[] }) {
   }, [customers, q])
 
   return (
-    <div className="flex w-7xl max-w-full grow flex-col gap-4 p-4">
+    <div className="flex grow flex-col gap-4 p-4">
       {filteredCustomers.length === 0 ? (
         <div className="flex grow flex-col items-center justify-center gap-4">
           <MessageCircle className="text-muted-foreground size-10" />
@@ -38,7 +38,7 @@ function CustomersList({ customers }: { customers: Customer[] }) {
           </Text>
         </div>
       ) : (
-        <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredCustomers.map((customer) => (
             <li className="contents" key={customer.id}>
               <CustomerCard customer={customer} />

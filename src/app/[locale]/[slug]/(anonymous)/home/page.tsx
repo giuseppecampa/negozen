@@ -27,7 +27,7 @@ export default async function () {
   const valorizedCategories = categories.filter(Boolean)
   const valorizedBrands = brands.filter(Boolean)
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-10 p-3 pt-10">
+    <div className="mx-auto flex w-4xl max-w-full flex-col items-center gap-10 p-3 pt-10">
       <Heading as="h1" variant="display">
         {`Benvenuti in ${tenant.name}`}
       </Heading>

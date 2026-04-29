@@ -5,7 +5,7 @@ import { queryCustomers } from "@/features/customers/queries"
 export default async function () {
   const customers = await queryCustomers()
   return (
-    <PageShell className="items-center" offset="header-footer">
+    <PageShell offset="double-header-footer">
       <CustomersList customers={customers} />
     </PageShell>
   )
