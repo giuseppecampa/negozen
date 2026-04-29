@@ -44,10 +44,23 @@ export default function () {
       <div className="absolute top-2 right-2">
         <ModeToggle />
       </div>
-      <div className="flex flex-col items-center gap-8 p-3">
-        <Heading as="h1" variant="hero">
-          {"Negozen"}
-        </Heading>
+      <div className="flex flex-col items-center gap-12 p-3">
+        <Image
+          alt="Negozen"
+          className="hidden dark:block"
+          height={240}
+          sizes="240px"
+          src="/negozen.dark.svg"
+          width={240}
+        />
+        <Image
+          alt="Negozen"
+          className="dark:hidden"
+          height={240}
+          sizes="240px"
+          src="/negozen.light.svg"
+          width={240}
+        />
         <Heading as="h2">{"Il tuo negozio online, senza stress."}</Heading>
         <Suspense fallback={<Loader />}>
           <Tenants />
