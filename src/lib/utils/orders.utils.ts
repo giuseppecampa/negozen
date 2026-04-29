@@ -16,6 +16,8 @@ export type Order = {
   total: number
 }
 
+export type CustomerOrder = Omit<Order, "customer">
+
 const TIME_RANGE_TO_DAYS: Record<OrdersTimeRange, number | null> = {
   all: null,
   last6Months: 180,
@@ -39,7 +41,7 @@ export function getOrdersCreatedAtFloor(range: OrdersTimeRange): Date | null {
   return start
 }
 
-export function mapRow(order: {
+export function mapOrder(order: {
   createdAt: Date
   id: string
   items: Prisma.OrderItemGetPayload<object>[]
@@ -62,6 +64,22 @@ export function mapRow(order: {
       phoneNumber: order.user.phoneNumber,
       surname: order.user.surname,
     },
+    id: order.id,
+    items: order.items,
+    status: order.status,
+    total: order.total,
+  }
+}
+
+export function mapCustomerOrder(order: {
+  createdAt: Date
+  id: string
+  items: Prisma.OrderItemGetPayload<object>[]
+  status: OrderStatus
+  total: number
+}): CustomerOrder {
+  return {
+    createdAt: order.createdAt,
     id: order.id,
     items: order.items,
     status: order.status,

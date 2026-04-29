@@ -18,7 +18,7 @@ import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppHeaderProps = {
-  subHeader?: "customers" | "items" | "orders"
+  subHeader?: "customerOrders" | "customers" | "items" | "orders"
   tenant?: Tenant
   user?: User
   withBack: boolean
@@ -70,6 +70,7 @@ function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
               <OrdersSearchCommand tenantId={tenant.id} />
             </>
           )}
+          {subHeader === "customerOrders" && <OrdersTimeRangeFilter />}
         </div>
       )}
     </header>

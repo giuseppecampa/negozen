@@ -1,69 +1,101 @@
 "use client"
 
+import { ChevronDown } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
+import { useState } from "react"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import type { CustomerOrder } from "@/lib/utils/orders.utils"
+
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Image } from "@/components/ui/image"
 import { Text } from "@/components/ui/text"
 import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-tag"
-import { OrderStatus } from "@/generated/prisma/enums"
+import { TenantLink } from "@/i18n/tenant-navigation"
+import { TENANT_ROUTES } from "@/lib/constants/routes.constants"
 import { formatAmount } from "@/utils/format.utils"
+import { cn } from "@/utils/tailwind.utils"
 
 import { OrderStatusBadge } from "./order-status-badge"
 import { RecreateCartButton } from "./recreate-cart-button"
 
-type OrderCardItem = {
-  id: string
-  itemName: string
-  quantity: number
-  unitPrice: number
-  vat: number | null
-}
-
-type OrderCustomerCardOrder = {
-  createdAt: Date
-  id: string
-  items: OrderCardItem[]
-  status: OrderStatus
-  total: number
-}
-
-function OrderCustomerCard({ order }: { order: OrderCustomerCardOrder }) {
-  const t = useTranslations("features.orders.OrderCard")
+function OrderCustomerCard({ order }: { order: CustomerOrder }) {
+  const t = useTranslations("features.orders.OrderAdminCard")
   const format = useFormatter()
+  const [itemsOpen, setItemsOpen] = useState(false)
+
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between gap-2">
-        <div className="flex flex-col gap-1">
+    <Card className="gap-2 py-3">
+      <CardHeader className="flex flex-col gap-3 px-3">
+        <div className="flex w-full items-start justify-between gap-2">
           <CardTitle className="text-base">{format.dateTime(order.createdAt, "long")}</CardTitle>
-          <Text tone="muted" variant="helper">
-            {t("itemsCount", { count: order.items.length })}
-          </Text>
+          <OrderStatusBadge status={order.status} />
         </div>
-        <OrderStatusBadge status={order.status} />
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <ul className="flex flex-col gap-1.5">
-          {order.items.map((item) => (
-            <li className="flex flex-col gap-1" key={item.id}>
-              <Text as="span" variant="body">
-                {item.itemName}
-              </Text>
-              <ItemFinalPriceTag
-                effectivePrice={item.unitPrice}
-                quantity={item.quantity}
-                vat={item.vat}
-              />
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center justify-between border-t pt-3">
-          <Text as="span">{t("total")}</Text>
-          <Text as="span">{`${formatAmount(order.total, 2)}€`}</Text>
+      <CardContent className="flex flex-col gap-2 px-3">
+        <Button
+          aria-expanded={itemsOpen}
+          className="self-end px-0!"
+          onClick={() => setItemsOpen((open) => !open)}
+          size="sm"
+          variant="ghostHighlighted"
+        >
+          {t(itemsOpen ? "hideItems" : "showItems", { count: order.items.length })}
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
+              { "rotate-180": itemsOpen }
+            )}
+          />
+        </Button>
+        <div
+          className={cn(
+            "grid border-t transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+            itemsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <ul className="flex flex-col gap-2 pt-3">
+              {order.items.map((line) => (
+                <li className="flex items-start gap-3" key={line.id}>
+                  <Image
+                    alt={line.itemName}
+                    aria-hidden
+                    classNameContainer="relative size-11 shrink-0 overflow-hidden rounded-md border bg-muted"
+                    classNamePlaceholder="rounded-md border-0"
+                    fill
+                    imageUrl={line.imageUrl}
+                    sizes="44px"
+                  />
+                  <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    {line.itemId ? (
+                      <TenantLink href={TENANT_ROUTES.ANONYMOUS_ITEM(line.itemId)}>
+                        <Text className="underline-offset-2 hover:underline" variant="body">
+                          {line.itemName}
+                        </Text>
+                      </TenantLink>
+                    ) : (
+                      <Text variant="body">{line.itemName}</Text>
+                    )}
+                    <ItemFinalPriceTag
+                      effectivePrice={line.unitPrice}
+                      quantity={line.quantity}
+                      vat={line.vat}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="flex justify-end">
-          <RecreateCartButton orderId={order.id} />
-        </div>
+        <Text className="self-end py-2">
+          {t("orderTotal", { amount: formatAmount(order.total, 2) })}
+        </Text>
       </CardContent>
+      <CardFooter className="mt-auto justify-end px-3">
+        <RecreateCartButton orderId={order.id} />
+      </CardFooter>
     </Card>
   )
 }

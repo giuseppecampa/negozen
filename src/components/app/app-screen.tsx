@@ -32,7 +32,9 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
       ? l1Segment
       : l1Segment === "orders" && l2Segment === "admin"
         ? "orders"
-        : undefined
+        : l1Segment === "orders" && l2Segment === "customer"
+          ? "customerOrders"
+          : undefined
 
   const withSubHeader = !!subHeader && !!tenant
   const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
