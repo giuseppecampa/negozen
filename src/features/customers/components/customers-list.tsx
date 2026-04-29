@@ -18,14 +18,12 @@ function CustomersList({ customers }: { customers: Customer[] }) {
 
   const filteredCustomers = useMemo(() => {
     const query = q.trim().toLowerCase()
-    if (query) {
-      return customers.filter((row) =>
-        [row.name, row.surname, row.businessName, row.phoneNumber]
-          .filter(Boolean)
-          .some((value) => value?.toLowerCase().includes(query))
-      )
-    }
-    return customers
+    if (!query) return customers
+    return customers.filter((row) =>
+      [row.name, row.surname, row.businessName, row.phoneNumber]
+        .filter(Boolean)
+        .some((value) => value?.toLowerCase().includes(query))
+    )
   }, [customers, q])
 
   return (

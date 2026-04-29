@@ -13,7 +13,7 @@ import { Order } from "@/features/orders/queries"
 
 const PAGE_SIZE = 4
 
-const TIME_RANGE_TO_DAYS: Record<OrdersTimeRange, null | number> = {
+const TIME_RANGE_TO_DAYS: Record<OrdersTimeRange, number | null> = {
   all: null,
   last6Months: 180,
   lastMonth: 30,
@@ -22,7 +22,7 @@ const TIME_RANGE_TO_DAYS: Record<OrdersTimeRange, null | number> = {
   today: 1,
 }
 
-function getTimeRangeFloor(range: OrdersTimeRange): Date | null {
+function getTimeRangeFloor(range: OrdersTimeRange) {
   if (range === "all") return null
   if (range === "today") {
     const start = new Date()

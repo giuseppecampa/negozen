@@ -5,7 +5,7 @@ import { Heading } from "@/components/ui/heading"
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { requireTenantCustomer } from "@/features/access/dal"
-import { OrderCard } from "@/features/orders/components/order-card"
+import { OrderCustomerCard } from "@/features/orders/components/order-customer-card"
 import { queryCustomerOrders } from "@/features/orders/queries"
 
 export default async function () {
@@ -32,7 +32,7 @@ export default async function () {
       <ul className="flex flex-col gap-3">
         {orders.map((order) => (
           <li className="contents" key={order.id}>
-            <OrderCard order={order} />
+            <OrderCustomerCard order={order} />
           </li>
         ))}
       </ul>

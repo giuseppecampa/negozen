@@ -16,7 +16,7 @@ type OrderCardItem = {
   unitPrice: number
 }
 
-type OrderCardOrder = {
+type OrderCustomerCardOrder = {
   createdAt: Date
   id: string
   items: OrderCardItem[]
@@ -32,7 +32,7 @@ const STATUS_VARIANTS: Record<OrderStatus, "default" | "destructive" | "highligh
     REJECTED: "destructive",
   }
 
-function OrderCard({ order }: { order: OrderCardOrder }) {
+function OrderCustomerCard({ order }: { order: OrderCustomerCardOrder }) {
   const tStatus = useTranslations("enums.OrderStatus")
   const t = useTranslations("features.orders.OrderCard")
   const format = useFormatter()
@@ -75,4 +75,4 @@ function OrderCard({ order }: { order: OrderCardOrder }) {
   )
 }
 
-export { OrderCard }
+export { OrderCustomerCard }
