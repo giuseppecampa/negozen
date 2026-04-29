@@ -306,7 +306,7 @@
         "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
         "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
         "rejectConfirmTitle": "Rifiuto dell’ordine",
-        "total": "Totale"
+        "orderTotal": "Totale ordine: {amount}€"
       },
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",

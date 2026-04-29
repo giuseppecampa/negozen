@@ -133,10 +133,9 @@ function OrderAdminCard({ order }: { order: Order }) {
             </ul>
           </div>
         </div>
-        <div className="flex items-center justify-between pt-3">
-          <Text as="span">{t("total")}</Text>
-          <Text as="span">{`${formatAmount(order.total, 2)}€`}</Text>
-        </div>
+        <Text className="self-end py-2">
+          {t("orderTotal", { amount: formatAmount(order.total, 2) })}
+        </Text>
       </CardContent>
       <CardFooter className="mt-auto justify-end px-3">
         {isPending ? (
