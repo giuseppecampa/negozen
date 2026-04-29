@@ -25,7 +25,7 @@ async function Tenants() {
         >
           <Image
             alt={tenant.name}
-            className="border-background/20 rounded border"
+            className="rounded"
             height={24}
             src={tenant.logoUrl}
             width={24}
