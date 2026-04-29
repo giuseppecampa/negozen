@@ -39,7 +39,10 @@ export async function convertImageToWebp(file: File, maxSide = 1024): Promise<Fi
   const canvas = document.createElement("canvas")
   canvas.width = width
   canvas.height = height
-  const ctx = canvas.getContext("2d")!
+  const ctx = canvas.getContext("2d")
+  if (!ctx) {
+    throw new Error("Canvas 2D context non disponibile")
+  }
   ctx.drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
 

@@ -91,7 +91,10 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   })
 
   const byId = new Map(orders.map((o) => [o.id, o]))
-  const rows = ids.map((id) => mapOrder(byId.get(id)!))
+  const rows = ids.flatMap((id) => {
+    const order = byId.get(id)
+    return order ? [mapOrder(order)] : []
+  })
 
   return { rows, totalCount, totalPages }
 }
@@ -151,7 +154,10 @@ async function cachedCustomerOrders(
   })
 
   const byId = new Map(orders.map((o) => [o.id, o]))
-  const rows = ids.map((id) => mapCustomerOrder(byId.get(id)!))
+  const rows = ids.flatMap((id) => {
+    const order = byId.get(id)
+    return order ? [mapCustomerOrder(order)] : []
+  })
 
   return { rows, totalCount, totalPages }
 }

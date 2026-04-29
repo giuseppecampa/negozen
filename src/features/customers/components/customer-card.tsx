@@ -86,7 +86,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
           </Badge>
         </CardContent>
       )}
-      <CardFooter className="justify-between gap-2 px-3">
+      <CardFooter className="mt-auto justify-between gap-2 px-3">
         {isPending ? (
           <Loader className="my-2 size-4" />
         ) : customer.status === TenantMemberStatus.REQUESTING ? (
