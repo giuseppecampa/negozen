@@ -93,9 +93,9 @@ function InputAutocomplete({
         <ComboboxContent>
           <ComboboxEmpty>{t("noSuggestions")}</ComboboxEmpty>
           <ComboboxList>
-            {(item) => (
+            {(item, i) => (
               <ComboboxItem
-                key={item.value}
+                key={item.value + i}
                 onClick={() => {
                   const next = item.label
                   lastValueRef.current = next
