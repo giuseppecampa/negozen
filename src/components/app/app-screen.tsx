@@ -41,7 +41,13 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
   const withNavigator = l2Segment !== "invite"
   return (
     <>
-      <AppHeader subHeader={subHeader} tenant={tenant} user={user} withBack={withBack} />
+      <AppHeader
+        personType={personType}
+        subHeader={subHeader}
+        tenant={tenant}
+        user={user}
+        withBack={withBack}
+      />
       <main
         className={cn({
           "mb-footer": withNavigator,

@@ -4,6 +4,7 @@ import { User } from "better-auth"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 
+import { NAVIGATOR_LINKS } from "@/components/app/app-navigator.constants"
 import { RefreshButton } from "@/components/app/refresh-button"
 import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
@@ -15,17 +16,22 @@ import { ItemsSearchCommand } from "@/features/items/components/items-search-com
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
 import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
 import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
+import { PersonType } from "@/features/tenants/queries"
 import { Tenant } from "@/generated/prisma/browser"
+import { useTenantPathname } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppHeaderProps = {
+  personType: PersonType
   subHeader?: "customerOrders" | "customers" | "items" | "orders"
   tenant?: Tenant
   user?: User
   withBack: boolean
 }
 
-function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
+function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderProps) {
+  const pathname = useTenantPathname()
+  const matchedLink = NAVIGATOR_LINKS[personType].find((link) => pathname.startsWith(link.route))
   const withSubHeader = !!subHeader && !!tenant
   return (
     <header className="glass fixed top-0 z-40 w-full gap-1">
@@ -49,7 +55,7 @@ function AppHeader({ subHeader, tenant, user, withBack }: AppHeaderProps) {
               src={tenant.logoUrl}
               width={36}
             />
-            <Text className="grow">{tenant.name}</Text>
+            <Text className="grow">{matchedLink?.label ?? tenant.name}</Text>
           </>
         )}
         {!!user && <SignOutButton slug={tenant?.slug} />}
