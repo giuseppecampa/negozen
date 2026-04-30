@@ -155,14 +155,14 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
         </Button>
         {item.available && (
           <Button
-            className="relative min-w-0 flex-1 rounded-full text-sm lg:text-base"
+            className="relative min-w-0 flex-1 rounded-full"
             disabled={quantity === 0}
             onClick={() => setIsOpen(true)}
             size="sm"
             variant="outline"
           >
-            <Pencil className="absolute right-2" />
             {quantity}
+            <Pencil className="size-3" />
           </Button>
         )}
       </div>
