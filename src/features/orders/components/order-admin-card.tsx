@@ -2,7 +2,7 @@
 
 import { Check, CheckCheck, ChevronDown, Phone, X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
-import { useState, useTransition } from "react"
+import { useEffect, useRef, useState, useTransition } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -29,8 +29,17 @@ function OrderAdminCard({ order }: { order: Order }) {
   const tActions = useTranslations("actions.orders")
   const format = useFormatter()
   const router = useTenantRouter()
-  const [isPending, startTransition] = useTransition()
+  const wasPending = useRef(false)
+  const cardRef = useRef<HTMLDivElement>(null)
   const [itemsOpen, setItemsOpen] = useState(false)
+  const [isPending, startTransition] = useTransition()
+
+  useEffect(() => {
+    if (wasPending.current && !isPending) {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+    }
+    wasPending.current = isPending
+  }, [isPending])
 
   async function changeStatus(nextStatus: OrderStatus, loading: string, success: string) {
     if (nextStatus === OrderStatus.REJECTED) {
@@ -59,7 +68,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   }
 
   return (
-    <Card className="gap-2 py-3">
+    <Card className="gap-2 py-3" ref={cardRef}>
       <CardHeader className="flex flex-col gap-3 px-3">
         <div className="flex w-full items-start justify-between gap-2">
           <CardTitle className="text-base">{format.dateTime(order.createdAt, "long")}</CardTitle>
