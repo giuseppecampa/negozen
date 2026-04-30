@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma migrate deploy && next build",
-    "build_only": "next build",
+    "build": "next build",
     "postinstall": "prisma generate",
     "seed": "prisma db seed",
     "start": "next start",
