@@ -14,8 +14,8 @@ import { TenantLink } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
 const DISCOUNTED_FILTER = [
-  { id: "onlyDiscounted", value: ["1"] },
-  { id: "onlyAvailable", value: ["1"] },
+  { id: "onlyAvailable", value: ["Solo disponibili"] },
+  { id: "onlyDiscounted", value: ["Solo scontati"] },
 ]
 
 export default async function () {
