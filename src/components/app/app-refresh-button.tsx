@@ -23,7 +23,7 @@ function AppRefreshButton({ withLabel }: { withLabel?: boolean }) {
 
   return (
     <Button
-      className="bg-card"
+      className={cn("bg-card", { "grow sm:flex-0": withLabel })}
       disabled={isPending}
       onClick={() => startTransition(router.refresh)}
       size={withLabel ? "default" : "icon"}

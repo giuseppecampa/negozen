@@ -1,6 +1,6 @@
 "use client"
 
-import { History } from "lucide-react"
+import { Calendar } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useState } from "react"
@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ORDERS_TIME_RANGES, ordersParsers, OrdersTimeRange } from "@/features/orders/parsers"
+import { cn } from "@/utils/tailwind.utils"
 
 function OrdersTimeRangeFilter({ withLabel }: { withLabel?: boolean }) {
   const t = useTranslations("features.orders.OrdersTimeRangeFilter")
@@ -23,11 +24,11 @@ function OrdersTimeRangeFilter({ withLabel }: { withLabel?: boolean }) {
     <DropdownMenu onOpenChange={setIsOpen} open={isOpen}>
       <DropdownMenuTrigger asChild>
         <Button
-          className="bg-card relative"
+          className={cn("bg-card relative", { "grow sm:flex-0": withLabel })}
           size={withLabel ? "default" : "icon"}
           variant="outline"
         >
-          <History />
+          <Calendar />
           {withLabel ? t(timeRange) : <span className="sr-only">{t(timeRange)}</span>}
         </Button>
       </DropdownMenuTrigger>
