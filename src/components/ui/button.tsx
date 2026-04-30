@@ -14,17 +14,17 @@ const buttonVariants = cva(
       size: {
         bare: "h-6",
         default:
-          "h-9 px-4 has-[>.loader]:px-3 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
-        icon: "size-9 [&_svg:not([class*='size-'])]:size-4",
+          "h-11 sm:h-9 px-4 has-[>.loader]:px-3 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4",
+        icon: "size-11 sm:size-9 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4",
         "icon-2xs": "size-5.5 [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-lg": "size-10 [&_svg:not([class*='size-'])]:size-5",
-        "icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-4",
-        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-4",
-        lg: "h-10 px-6 has-[>.loader]:px-4 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4.5 text-sm sm:text-base",
-        sm: "h-8 gap-1.5 px-3 has-[>.loader]:px-2.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-lg": "size-11 sm:size-10 [&_svg:not([class*='size-'])]:size-5.5 sm:[&_svg:not([class*='size-'])]:size-5",
+        "icon-sm": "size-11 sm:size-8 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4",
+        "icon-xs": "size-11 sm:size-7 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4",
+        lg: "h-12 sm:h-10 px-6 has-[>.loader]:px-4 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5.5 sm:[&_svg:not([class*='size-'])]:size-4.5 text-sm sm:text-base",
+        sm: "h-11 sm:h-8 gap-1.5 px-4 sm:px-3 has-[>.loader]:px-3 sm:has-[>.loader]:px-2.5 has-[>svg]:px-3 sm:has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.5",
         table:
           "h-6 gap-1.5 px-3 has-[>.loader]:px-2.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5 text-xs",
-        xs: "h-7 gap-1 px-2.5 has-[>.loader]:px-2 has-[>svg]:px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
+        xs: "h-11 sm:h-7 gap-1 px-4 sm:px-2.5 has-[>.loader]:px-3 sm:has-[>.loader]:px-2 has-[>svg]:px-3 sm:has-[>svg]:px-2 text-sm sm:text-xs [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",

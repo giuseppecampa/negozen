@@ -14,7 +14,7 @@ const InputGroup = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>
     <div
       className={cn(
         "group/input-group border-input bg-background/80 dark:bg-input/30 relative flex w-full items-center rounded-md border backdrop-blur-xl transition-[color,box-shadow] outline-none",
-        "h-9 min-w-0 has-[>textarea]:h-auto",
+        "h-11 min-w-0 has-[>textarea]:h-auto sm:h-9",
         "input-shadow",
 
         // Variants based on alignment.

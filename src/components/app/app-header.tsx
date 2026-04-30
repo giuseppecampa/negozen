@@ -52,10 +52,10 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
             <TenantLink href={personLinks[0].route}>
               <Image
                 alt="Logo"
-                className="bg-background flex size-9 items-center justify-center rounded-md"
-                height={36}
+                className="bg-background flex size-11 items-center justify-center rounded-md sm:size-9"
+                height={44}
                 src={tenant.logoUrl}
-                width={36}
+                width={44}
               />
             </TenantLink>
             <Text className="grow">{matchedLink?.label ?? tenant.name}</Text>
