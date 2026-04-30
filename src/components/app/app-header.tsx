@@ -40,7 +40,7 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
         <BackLink
           className={cn(
             "overflow-hidden transition-all duration-300 ease-in-out",
-            withBack ? "w-9 opacity-100" : "-ml-3 w-0 opacity-0"
+            withBack ? "opacity-100" : "-ml-3 w-0 opacity-0"
           )}
           size="icon"
           variant="outline"
