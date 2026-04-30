@@ -62,14 +62,16 @@ export default function DialogProvider() {
           <DialogFooter>
             {dialog?.titleCancel && (
               <DialogClose asChild>
-                <Button onClick={() => closeDialog(false)} variant="outline">
+                <Button className="grow" onClick={() => closeDialog(false)} variant="outline">
                   {translate(dialog.titleCancel)}
                 </Button>
               </DialogClose>
             )}
             {dialog?.titleConfirm && (
               <DialogClose asChild>
-                <Button onClick={() => closeDialog(true)}>{translate(dialog.titleConfirm)}</Button>
+                <Button className="grow" onClick={() => closeDialog(true)}>
+                  {translate(dialog.titleConfirm)}
+                </Button>
               </DialogClose>
             )}
           </DialogFooter>
