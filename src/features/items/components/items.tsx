@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemCard } from "@/features/items/components/item-card"
-import { ItemsPagination } from "@/features/items/components/items-pagination"
+import { ItemsPaginationControls } from "@/features/items/components/items-pagination-controls"
 import { ItemsScrollTop } from "@/features/items/components/items-scroll-top"
 import { PaginatedItems } from "@/features/items/types"
 import { TenantMemberRole } from "@/generated/prisma/client"
@@ -95,7 +95,7 @@ async function Items({ items, role }: ItemsProps) {
           </li>
         ))}
       </ul>
-      <ItemsPagination totalPages={items.totalPages} />
+      <ItemsPaginationControls totalPages={items.totalPages} />
     </div>
   )
 }

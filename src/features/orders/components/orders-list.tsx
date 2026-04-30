@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 
 import { Text } from "@/components/ui/text"
 import { OrderAdminCard } from "@/features/orders/components/order-admin-card"
-import { OrdersPagination } from "@/features/orders/components/orders-pagination"
+import { OrdersPaginationControls } from "@/features/orders/components/orders-pagination-controls"
 import { Order } from "@/features/orders/types"
 
 function OrdersList({
@@ -37,7 +37,7 @@ function OrdersList({
               </li>
             ))}
           </ol>
-          <OrdersPagination totalPages={totalPages} />
+          <OrdersPaginationControls totalPages={totalPages} />
         </>
       )}
     </div>

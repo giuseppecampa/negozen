@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Text } from "@/components/ui/text"
-import { OrdersPagination } from "@/features/orders/components/orders-pagination"
+import { OrdersPaginationControls } from "@/features/orders/components/orders-pagination-controls"
 import { CustomerOrder } from "@/features/orders/types"
 
 import { OrderCustomerCard } from "./order-customer-card"
@@ -35,7 +35,7 @@ function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersList
               </li>
             ))}
           </ol>
-          <OrdersPagination totalPages={totalPages} />
+          <OrdersPaginationControls totalPages={totalPages} />
         </>
       )}
     </div>
