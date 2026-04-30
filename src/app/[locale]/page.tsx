@@ -67,7 +67,7 @@ export default async function () {
           src="/negozen.light.svg"
           width={868}
         />
-        <Heading as="h2">{t("tagline")}</Heading>
+        <Heading as="h2" className="font-bold">{t("tagline")}</Heading>
         <Suspense fallback={<Loader />}>
           <Tenants />
         </Suspense>
