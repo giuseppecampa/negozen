@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useMemo } from "react"
 
-import { EmptyState } from "@/components/app/empty-state"
+import { AppEmptyState } from "@/components/app/app-empty-state"
 import { customersParsers } from "@/features/customers/parsers"
 import { Customer } from "@/features/customers/queries"
 
@@ -29,7 +29,7 @@ function CustomersList({ customers }: { customers: Customer[] }) {
   return (
     <div className="flex grow flex-col gap-4 p-2">
       {filteredCustomers.length === 0 ? (
-        <EmptyState icon={MessageCircle} title={t("noResults")} />
+        <AppEmptyState icon={MessageCircle} title={t("noResults")} />
       ) : (
         <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredCustomers.map((customer) => (

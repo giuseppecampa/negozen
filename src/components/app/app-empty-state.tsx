@@ -11,7 +11,7 @@ type EmptyStateProps = {
   title: string
 }
 
-function EmptyState({ action, className, description, icon: Icon, title }: EmptyStateProps) {
+function AppEmptyState({ action, className, description, icon: Icon, title }: EmptyStateProps) {
   return (
     <div
       className={cn("flex grow flex-col items-center justify-center gap-4 text-center", className)}
@@ -30,4 +30,4 @@ function EmptyState({ action, className, description, icon: Icon, title }: Empty
   )
 }
 
-export { EmptyState }
+export { AppEmptyState }

@@ -3,7 +3,7 @@
 import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { EmptyState } from "@/components/app/empty-state"
+import { AppEmptyState } from "@/components/app/app-empty-state"
 import { OrdersPaginationControls } from "@/features/orders/components/orders-pagination-controls"
 import { CustomerOrder } from "@/features/orders/types"
 
@@ -20,7 +20,7 @@ function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersList
   return (
     <div className="flex grow flex-col gap-4 p-2">
       {totalCount === 0 ? (
-        <EmptyState icon={MessageCircle} title={t("noResults")} />
+        <AppEmptyState icon={MessageCircle} title={t("noResults")} />
       ) : (
         <>
           <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">

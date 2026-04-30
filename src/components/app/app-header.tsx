@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 
 import { NAVIGATOR_LINKS } from "@/components/app/app-navigator.constants"
-import { RefreshButton } from "@/components/app/refresh-button"
+import { AppRefreshButton } from "@/components/app/app-refresh-button"
 import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
@@ -76,20 +76,20 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
           {subHeader === "customers" && (
             <>
               <CustomersSearchCommand />
-              <RefreshButton />
+              <AppRefreshButton />
             </>
           )}
           {subHeader === "orders" && (
             <>
               <OrdersTimeRangeFilter />
               <OrdersSearchCommand tenantId={tenant.id} />
-              <RefreshButton />
+              <AppRefreshButton />
             </>
           )}
           {subHeader === "customerOrders" && (
             <>
               <OrdersTimeRangeFilter withLabel />
-              <RefreshButton withLabel />
+              <AppRefreshButton withLabel />
             </>
           )}
         </div>

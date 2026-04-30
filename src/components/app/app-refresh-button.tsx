@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
-function RefreshButton({ withLabel }: { withLabel?: boolean }) {
+function AppRefreshButton({ withLabel }: { withLabel?: boolean }) {
   const t = useTranslations("components.RefreshButton")
   const router = useTenantRouter()
   const wasPending = useRef(false)
@@ -35,4 +35,4 @@ function RefreshButton({ withLabel }: { withLabel?: boolean }) {
   )
 }
 
-export { RefreshButton }
+export { AppRefreshButton }

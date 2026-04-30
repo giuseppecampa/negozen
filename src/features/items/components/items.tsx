@@ -1,7 +1,7 @@
 import { CirclePlus, SearchX } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
-import { EmptyState } from "@/components/app/empty-state"
+import { AppEmptyState } from "@/components/app/app-empty-state"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { PageShell } from "@/components/ui/page-shell"
@@ -56,7 +56,7 @@ async function Items({ items, role }: ItemsProps) {
     return (
       <PageShell centered className="gap-2 p-4" offset="double-header-footer">
         <ItemsScrollTop />
-        <EmptyState icon={SearchX} title={t("empty")} />
+        <AppEmptyState icon={SearchX} title={t("empty")} />
       </PageShell>
     )
   }
