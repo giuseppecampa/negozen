@@ -2,7 +2,7 @@
 
 import { Ban, Check, Phone, ShoppingBag, X } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTransition } from "react"
+import { useEffect, useRef, useTransition } from "react"
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
@@ -23,7 +23,16 @@ function CustomerCard({ customer }: { customer: Customer }) {
   const t = useTranslations("features.customers.CustomersList")
   const tActions = useTranslations("actions.customers")
   const router = useTenantRouter()
+  const wasPending = useRef(false)
+  const cardRef = useRef<HTMLDivElement>(null)
   const [isPending, startTransition] = useTransition()
+
+  useEffect(() => {
+    if (wasPending.current && !isPending) {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+    }
+    wasPending.current = isPending
+  }, [isPending])
 
   const title = getUserDisplayName(customer)
 
@@ -65,7 +74,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
   }
 
   return (
-    <Card className="gap-3 py-3">
+    <Card className="gap-3 py-3" ref={cardRef}>
       <CardHeader className="flex justify-between px-3">
         <div className="flex flex-col gap-2">
           <CardTitle className="text-base font-normal">{title}</CardTitle>
