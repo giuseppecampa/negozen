@@ -26,9 +26,28 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 })
 
+const description = "Il tuo negozio online, senza stress."
+
 export const metadata: Metadata = {
-  description: "Il tuo negozio online, senza stress.",
+  description,
+  icons: {
+    apple: "/apple-icon.png",
+    icon: "/icon.png",
+    shortcut: "/favicon.ico",
+  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  openGraph: {
+    description,
+    siteName: "Negozen",
+    title: "Negozen",
+    type: "website",
+  },
   title: "Negozen",
+  twitter: {
+    card: "summary",
+    description,
+    title: "Negozen",
+  },
 }
 
 export default function RootLayout({ children }: LayoutProps) {
