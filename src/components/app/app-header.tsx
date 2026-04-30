@@ -43,7 +43,7 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
             withBack ? "w-9 opacity-100" : "-ml-3 w-0 opacity-0"
           )}
           size="icon"
-          variant="ghost"
+          variant="outline"
         >
           <ArrowLeft className="size-5" />
         </BackLink>
