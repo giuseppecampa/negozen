@@ -6,8 +6,8 @@ import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
 import { OrdersSearchParams } from "@/features/orders/parsers"
 import { CustomerOrder, Order } from "@/features/orders/types"
-import { Prisma, Tenant } from "@/generated/prisma/client"
 import { getOrdersCreatedAtFloor, mapCustomerOrder, mapOrder } from "@/features/orders/utils"
+import { OrderStatus, Prisma, Tenant } from "@/generated/prisma/client"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 
 async function cachedOrderSuggestions(tenant: Tenant) {
@@ -160,6 +160,12 @@ async function cachedCustomerOrders(
   })
 
   return { rows, totalCount, totalPages }
+}
+
+export async function queryAdminOpenOrdersCount(tenantId: string) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ORDERS(tenantId))
+  return prisma.order.count({ where: { status: OrderStatus.OPEN, tenantId } })
 }
 
 export async function queryOrders(searchParams: OrdersSearchParams) {

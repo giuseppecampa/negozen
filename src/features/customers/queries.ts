@@ -4,8 +4,8 @@ import { cacheTag } from "next/cache"
 import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
-import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { mapCustomer } from "@/features/customers/utils"
+import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { getUserDisplayName } from "@/utils/user.utils"
 
 const STATUS_PRIORITY: Record<TenantMemberStatus, number> = {
@@ -30,6 +30,14 @@ async function cachedCustomers(tenant: Tenant) {
     return getUserDisplayName(a).localeCompare(getUserDisplayName(b), undefined, {
       sensitivity: "base",
     })
+  })
+}
+
+export async function queryAdminRequestingCustomersCount(tenantId: string) {
+  "use cache"
+  cacheTag(TAGS.TENANT_CUSTOMERS(tenantId))
+  return prisma.tenantMember.count({
+    where: { role: TenantMemberRole.CUSTOMER, status: TenantMemberStatus.REQUESTING, tenantId },
   })
 }
 

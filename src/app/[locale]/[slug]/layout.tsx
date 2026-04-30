@@ -1,6 +1,10 @@
+import { AdminNavigatorBadges } from "@/components/app/app-navigator"
 import { AppScreen } from "@/components/app/app-screen"
+import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { getUser } from "@/features/access/queries"
 import { queryCart } from "@/features/cart/queries"
+import { queryAdminRequestingCustomersCount } from "@/features/customers/queries"
+import { queryAdminOpenOrdersCount } from "@/features/orders/queries"
 import { getPersonType, requireTenant } from "@/features/tenants/queries"
 import { LayoutProps } from "@/lib/types"
 import { CartProvider } from "@/providers/cart.provider"
@@ -35,8 +39,26 @@ export default async function ({ children }: LayoutProps) {
   const canUseCart = !!user && personType !== "OWNER" && personType !== "ADMIN"
   const initialServerItems = canUseCart ? await queryCart(tenant.id, user.id) : []
 
+  let adminNavigatorBadges: AdminNavigatorBadges | undefined
+
+  if (personType === "ADMIN" || personType === "OWNER") {
+    const [openOrdersCount, requestingCustomersCount] = await Promise.all([
+      queryAdminOpenOrdersCount(tenant.id),
+      queryAdminRequestingCustomersCount(tenant.id),
+    ])
+    adminNavigatorBadges = {
+      [TENANT_ROUTES.ADMIN_CUSTOMERS]: requestingCustomersCount,
+      [TENANT_ROUTES.ADMIN_ORDERS]: openOrdersCount,
+    }
+  }
+
   const screen = (
-    <AppScreen personType={personType} tenant={tenant} user={user}>
+    <AppScreen
+      adminNavigatorBadges={adminNavigatorBadges}
+      personType={personType}
+      tenant={tenant}
+      user={user}
+    >
       {children}
     </AppScreen>
   )

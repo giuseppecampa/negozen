@@ -7,7 +7,7 @@ import { useSearchParams, useSelectedLayoutSegments } from "next/navigation"
 import React from "react"
 
 import { AppHeader } from "@/components/app/app-header"
-import { AppNavigator } from "@/components/app/app-navigator"
+import { AdminNavigatorBadges, AppNavigator } from "@/components/app/app-navigator"
 import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
@@ -17,12 +17,13 @@ import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppScreenProps = React.PropsWithChildren<{
+  adminNavigatorBadges?: AdminNavigatorBadges
   personType: PersonType
   tenant?: Tenant
   user?: User
 }>
 
-function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
+function AppScreen({ adminNavigatorBadges, children, personType, tenant, user }: AppScreenProps) {
   const segments = useSelectedLayoutSegments()
   const searchParams = useSearchParams()
   const l1Segment = segments.slice(-1)[0]
@@ -58,7 +59,9 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
       >
         {children}
       </main>
-      {withNavigator && <AppNavigator personType={personType} />}
+      {withNavigator && (
+        <AppNavigator adminNavigatorBadges={adminNavigatorBadges} personType={personType} />
+      )}
     </>
   )
 }

@@ -12,31 +12,38 @@ import { cn } from "@/utils/tailwind.utils"
 
 import { NAVIGATOR_LINKS } from "./app-navigator.constants"
 
-function AppNavigatorLinkCartBadge({ children }: React.PropsWithChildren) {
-  const { totalQuantity } = useCartProvider()
+export type AdminNavigatorBadges = Partial<Record<string, number>>
+
+function AppNavigatorLinkBadge({ children, count }: React.PropsWithChildren<{ count: number }>) {
   return (
     <Text as="span" className="relative inline-flex">
       {children}
-      {totalQuantity > 0 && (
+      {count > 0 && (
         <Text
           as="span"
           className="bg-badge text-badge-foreground absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 leading-none"
           variant="info"
         >
-          {totalQuantity > 99 ? "99+" : totalQuantity}
+          {count > 99 ? "99+" : count}
         </Text>
       )}
     </Text>
   )
 }
 
-function AppNavigatorLink({
-  isSelected,
-  link,
-}: {
+function AppNavigatorLinkCartBadge({ children }: React.PropsWithChildren) {
+  const { totalQuantity } = useCartProvider()
+  return <AppNavigatorLinkBadge count={totalQuantity}>{children}</AppNavigatorLinkBadge>
+}
+
+type AppNavigatorLinkProps = {
+  adminNavigatorBadges?: AdminNavigatorBadges
   isSelected: boolean
   link: (typeof NAVIGATOR_LINKS)[PersonType][number]
-}) {
+}
+
+function AppNavigatorLink({ adminNavigatorBadges, isSelected, link }: AppNavigatorLinkProps) {
+  const badgeCount = adminNavigatorBadges?.[link.route]
   return (
     <TenantLink
       className={cn(
@@ -49,8 +56,10 @@ function AppNavigatorLink({
     >
       {link.route === TENANT_ROUTES.USER_CART ? (
         <AppNavigatorLinkCartBadge>{link.icon}</AppNavigatorLinkCartBadge>
-      ) : (
+      ) : badgeCount === undefined ? (
         link.icon
+      ) : (
+        <AppNavigatorLinkBadge count={badgeCount}>{link.icon}</AppNavigatorLinkBadge>
       )}
       <Text as="span" className={cn("hidden md:block", link.classNameLabel)}>
         {link.label}
@@ -59,12 +68,18 @@ function AppNavigatorLink({
   )
 }
 
-function AppNavigator({ personType }: { personType: PersonType }) {
+type AppNavigatorProps = {
+  adminNavigatorBadges?: AdminNavigatorBadges
+  personType: PersonType
+}
+
+function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
   const pathname = useTenantPathname()
   return (
     <nav className="supports-backdrop-filter:bg-foreground/75! glass fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full p-1 shadow-lg!">
       {NAVIGATOR_LINKS[personType].map((link) => (
         <AppNavigatorLink
+          adminNavigatorBadges={adminNavigatorBadges}
           isSelected={pathname.startsWith(link.route)}
           key={link.route}
           link={link}
