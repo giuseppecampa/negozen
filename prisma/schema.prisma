@@ -172,6 +172,8 @@ model Item {
 
   @@unique([tenantId, name])
   @@index([tenantId])
+  @@index([tenantId, available])
+  @@index([tenantId, discount])
 }
 
 model Cart {
