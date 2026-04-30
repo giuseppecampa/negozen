@@ -2,6 +2,7 @@
 
 import { User } from "better-auth"
 import { ArrowLeft } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useSearchParams, useSelectedLayoutSegments } from "next/navigation"
 import React from "react"
 
@@ -63,6 +64,7 @@ function AppScreen({ children, personType, tenant, user }: AppScreenProps) {
 }
 
 function AppOwnerScreen({ children }: React.PropsWithChildren) {
+  const t = useTranslations("pages.AppScreen")
   const segments = useSelectedLayoutSegments()
   const searchParams = useSearchParams()
   const l2Segment = segments.slice(-2)[0]
@@ -81,7 +83,7 @@ function AppOwnerScreen({ children }: React.PropsWithChildren) {
           >
             <ArrowLeft className="size-5" />
           </BackLink>
-          <Text className="grow">{"Negozen Owner"}</Text>
+          <Text className="grow">{t("ownerTitle")}</Text>
           <SignOutButton />
           <ModeToggle />
         </div>

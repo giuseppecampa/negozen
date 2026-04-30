@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Heading } from "@/components/ui/heading"
@@ -13,12 +14,13 @@ import { TenantLink } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
 const DISCOUNTED_FILTER = [
-  { id: "onlyDiscounted", value: ["Solo scontati"] },
-  { id: "onlyAvailable", value: ["Solo disponibili"] },
+  { id: "onlyDiscounted", value: ["1"] },
+  { id: "onlyAvailable", value: ["1"] },
 ]
 
 export default async function () {
-  const [tenant, categories, brands, discountedItems] = await Promise.all([
+  const [t, tenant, categories, brands, discountedItems] = await Promise.all([
+    getTranslations("pages.AnonymousHome"),
     requireTenant(),
     queryItemCategories(),
     queryItemBrands(),
@@ -29,19 +31,19 @@ export default async function () {
   return (
     <div className="mx-auto flex w-4xl max-w-full flex-col items-center gap-10 p-3 pt-10">
       <Heading as="h1" variant="display">
-        {`Benvenuti in ${tenant.name}`}
+        {t("welcome", { name: tenant.name })}
       </Heading>
       <TenantLink
         className={cn(buttonVariants({ size: "lg" }), "rounded-xl")}
         href={TENANT_ROUTES.ANONYMOUS_ITEMS}
       >
-        {"Visualizza tutti gli articoli"}
+        {t("viewAllItems")}
         <ArrowRight />
       </TenantLink>
       {discountedItems.rows.length > 0 && (
         <section className="relative flex w-full flex-col gap-5">
           <Separator />
-          <Heading as="h2">{"Articoli in promozione"}</Heading>
+          <Heading as="h2">{t("discountedTitle")}</Heading>
           <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             {discountedItems.rows.map((item) => (
               <li className="contents" key={item.id}>
@@ -57,7 +59,7 @@ export default async function () {
             className={cn(buttonVariants({ size: "lg" }), "mt-5 self-center rounded-xl")}
             href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify(DISCOUNTED_FILTER))}`}
           >
-            {"Visualizza tutti gli articoli in promozione"}
+            {t("viewAllDiscounted")}
             <ArrowRight />
           </TenantLink>
         </section>
@@ -65,7 +67,7 @@ export default async function () {
       {valorizedCategories.length > 0 && (
         <section className="relative flex w-full flex-col gap-5">
           <Separator />
-          <Heading as="h2">{"Tutte le categorie"}</Heading>
+          <Heading as="h2">{t("allCategories")}</Heading>
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
             {valorizedCategories.map((category) => (
               <TenantLink
@@ -82,7 +84,7 @@ export default async function () {
       {valorizedBrands.length > 0 && (
         <section className="relative flex w-full flex-col gap-5">
           <Separator />
-          <Heading as="h2">{"Tutti i brand"}</Heading>
+          <Heading as="h2">{t("allBrands")}</Heading>
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
             {valorizedBrands.map((brand) => (
               <TenantLink
@@ -98,7 +100,7 @@ export default async function () {
       )}
       <section className="relative flex w-full flex-col gap-5">
         <Separator />
-        <Heading as="h2">{"Informazioni"}</Heading>
+        <Heading as="h2">{t("info")}</Heading>
         <TenantProfile tenant={tenant} />
       </section>
     </div>

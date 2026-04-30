@@ -124,10 +124,19 @@
     "RefreshButton": {
       "trigger": "Refresh"
     },
+    "Command": {
+      "title": "Command palette",
+      "description": "Search for a command to run..."
+    },
+    "Breadcrumb": {
+      "label": "breadcrumb"
+    },
     "Table": {
       "noResults": "No results found",
       "rowSelection": "{count} rows selected",
-      "pagination": "{pageIndex} of {totalPages} pages"
+      "pagination": "{pageIndex} of {totalPages} pages",
+      "selectRow": "Select row",
+      "selectAll": "Select all"
     }
   },
   "enums": {
@@ -139,6 +148,21 @@
     }
   },
   "pages": {
+    "Home": {
+      "tagline": "Your online shop, made simple."
+    },
+    "AnonymousHome": {
+      "welcome": "Welcome to {name}",
+      "viewAllItems": "View all items",
+      "discountedTitle": "Items on sale",
+      "viewAllDiscounted": "View all items on sale",
+      "allCategories": "All categories",
+      "allBrands": "All brands",
+      "info": "Information"
+    },
+    "AppScreen": {
+      "ownerTitle": "Negozen Owner"
+    },
     "Error": {
       "message": "A temporary error occurred, we apologize for the inconvenience",
       "home": "Return to home"

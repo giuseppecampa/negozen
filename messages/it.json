@@ -127,7 +127,16 @@
     "Table": {
       "noResults": "Nessun risultato trovato",
       "rowSelection": "{count} righe selezionate",
-      "pagination": "{pageIndex} di {totalPages} pagine"
+      "pagination": "{pageIndex} di {totalPages} pagine",
+      "selectRow": "Seleziona riga",
+      "selectAll": "Seleziona tutto"
+    },
+    "Command": {
+      "title": "Tavolozza comandi",
+      "description": "Cerca un comando da eseguire..."
+    },
+    "Breadcrumb": {
+      "label": "breadcrumb"
     }
   },
   "enums": {
@@ -139,6 +148,21 @@
     }
   },
   "pages": {
+    "Home": {
+      "tagline": "Il tuo negozio online, senza stress."
+    },
+    "AnonymousHome": {
+      "welcome": "Benvenuti in {name}",
+      "viewAllItems": "Visualizza tutti gli articoli",
+      "discountedTitle": "Articoli in promozione",
+      "viewAllDiscounted": "Visualizza tutti gli articoli in promozione",
+      "allCategories": "Tutte le categorie",
+      "allBrands": "Tutti i brand",
+      "info": "Informazioni"
+    },
+    "AppScreen": {
+      "ownerTitle": "Negozen Owner"
+    },
     "Error": {
       "message": "Si è verificato un errore temporaneo, ci scusiamo per il disagio",
       "home": "Torna alla home"

@@ -393,27 +393,32 @@ function DataTable<TData extends TDataWithId, TValue>({
 }
 
 function DataTableSelectingColumn<TData extends TDataWithId>() {
+  const t = useTranslations("components.Table")
   return {
-    cell: ({ row }: { row: TanstackRow<TData> }) => (
-      <Checkbox
-        aria-label="Select row"
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-      />
-    ),
-    header: ({ table }: { table: TanstackTable<TData> }) => (
-      <Checkbox
-        aria-label="Select all"
-        checked={table.getIsAllPageRowsSelected()}
-        onCheckedChange={(value) => {
-          if (value) {
-            table.toggleAllPageRowsSelected(true)
-          } else {
-            table.resetRowSelection()
-          }
-        }}
-      />
-    ),
+    cell: ({ row }: { row: TanstackRow<TData> }) => {
+      return (
+        <Checkbox
+          aria-label={t("selectRow")}
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+        />
+      )
+    },
+    header: ({ table }: { table: TanstackTable<TData> }) => {
+      return (
+        <Checkbox
+          aria-label={t("selectAll")}
+          checked={table.getIsAllPageRowsSelected()}
+          onCheckedChange={(value) => {
+            if (value) {
+              table.toggleAllPageRowsSelected(true)
+            } else {
+              table.resetRowSelection()
+            }
+          }}
+        />
+      )
+    },
     id: "select",
     maxSize: 36,
     minSize: 36,

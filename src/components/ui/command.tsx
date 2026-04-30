@@ -2,6 +2,7 @@
 
 import { Command as CommandPrimitive } from "cmdk"
 import { SearchIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import {
   Dialog,
@@ -28,9 +29,9 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
 function CommandDialog({
   children,
   className,
-  description = "Search for a command to run...",
+  description,
   showCloseButton = true,
-  title = "Command Palette",
+  title,
   ...props
 }: {
   className?: string
@@ -38,11 +39,12 @@ function CommandDialog({
   showCloseButton?: boolean
   title?: string
 } & React.ComponentProps<typeof Dialog>) {
+  const t = useTranslations("components.Command")
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogTitle>{title ?? t("title")}</DialogTitle>
+        <DialogDescription>{description ?? t("description")}</DialogDescription>
       </DialogHeader>
       <DialogContent
         className={cn("overflow-hidden p-0", className)}

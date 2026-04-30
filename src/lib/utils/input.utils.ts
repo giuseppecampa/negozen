@@ -41,7 +41,7 @@ export async function convertImageToWebp(file: File, maxSide = 1024): Promise<Fi
   canvas.height = height
   const ctx = canvas.getContext("2d")
   if (!ctx) {
-    throw new Error("Canvas 2D context non disponibile")
+    throw new Error("Canvas 2D context not available")
   }
   ctx.drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
@@ -50,7 +50,7 @@ export async function convertImageToWebp(file: File, maxSide = 1024): Promise<Fi
     canvas.toBlob(resolve, "image/webp", 0.9)
   )
   if (!blob) {
-    throw new Error("Conversione immagine fallita")
+    throw new Error("Image conversion failed")
   }
 
   const baseName = file.name.replace(/\.[^.]+$/, "")

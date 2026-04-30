@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import Image from "next/image"
 import { Suspense } from "react"
 
@@ -38,7 +39,8 @@ async function Tenants() {
   )
 }
 
-export default function () {
+export default async function () {
+  const t = await getTranslations("pages.Home")
   return (
     <div className="bg-background flex h-svh flex-col items-center justify-center gap-16">
       <div className="absolute top-2 right-2">
@@ -65,7 +67,7 @@ export default function () {
           src="/negozen.light.svg"
           width={868}
         />
-        <Heading as="h2">{"Il tuo negozio online, senza stress."}</Heading>
+        <Heading as="h2">{t("tagline")}</Heading>
         <Suspense fallback={<Loader />}>
           <Tenants />
         </Suspense>
