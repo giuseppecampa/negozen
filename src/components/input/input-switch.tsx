@@ -25,7 +25,7 @@ function InputSwitch({ className, errors, label, ...props }: InputSwitchProps) {
         <FieldLabel
           aria-disabled={props.disabled}
           aria-required={props.required}
-          className="-mt-[0.5px] cursor-pointer text-sm"
+          className="mt-[-0.5px] cursor-pointer text-sm"
           htmlFor={props.id}
         >
           {label}

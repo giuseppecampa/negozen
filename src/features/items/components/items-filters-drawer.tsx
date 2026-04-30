@@ -116,6 +116,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
                     <InputSwitch
                       checked={group.checked(filter)}
                       errors={null}
+                      id={filter}
                       key={filter}
                       label={filter}
                       onCheckedChange={group.onCheckedChange(filter)}
