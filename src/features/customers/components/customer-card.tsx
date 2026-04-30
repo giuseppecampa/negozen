@@ -11,7 +11,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Loader } from "@/components/ui/loader"
 import { Text } from "@/components/ui/text"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
-import { Customer } from "@/features/customers/queries"
+import { Customer } from "@/features/customers/types"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { TENANT_ROUTES } from "@/lib/constants/routes.constants"

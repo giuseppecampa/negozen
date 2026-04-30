@@ -7,7 +7,7 @@ import { useMemo } from "react"
 
 import { AppEmptyState } from "@/components/app/app-empty-state"
 import { customersParsers } from "@/features/customers/parsers"
-import { Customer } from "@/features/customers/queries"
+import { Customer } from "@/features/customers/types"
 
 import { CustomerCard } from "./customer-card"
 

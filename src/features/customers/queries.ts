@@ -5,6 +5,7 @@ import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
 import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
+import { mapCustomer } from "@/lib/utils/customers.utils"
 import { getUserDisplayName } from "@/utils/user.utils"
 
 const STATUS_PRIORITY: Record<TenantMemberStatus, number> = {
@@ -23,29 +24,16 @@ async function cachedCustomers(tenant: Tenant) {
     where: { role: TenantMemberRole.CUSTOMER, tenantId: tenant.id },
   })
 
-  return members
-    .map((member) => ({
-      businessName: member.user.businessName,
-      createdAt: member.createdAt,
-      id: member.id,
-      name: member.user.name,
-      phoneNumber: member.user.phoneNumber,
-      status: member.status,
-      surname: member.user.surname,
-      userId: member.userId,
-    }))
-    .sort((a, b) => {
-      const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
-      if (byStatus !== 0) return byStatus
-      return getUserDisplayName(a).localeCompare(getUserDisplayName(b), undefined, {
-        sensitivity: "base",
-      })
+  return members.map(mapCustomer).sort((a, b) => {
+    const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
+    if (byStatus !== 0) return byStatus
+    return getUserDisplayName(a).localeCompare(getUserDisplayName(b), undefined, {
+      sensitivity: "base",
     })
+  })
 }
 
 export async function queryCustomers() {
   const { tenant } = await requireTenantAdmin()
   return cachedCustomers(tenant)
 }
-
-export type Customer = Awaited<ReturnType<typeof cachedCustomers>>[number]
