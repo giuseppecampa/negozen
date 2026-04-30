@@ -27,6 +27,11 @@ const geistMono = Geist_Mono({
 
 const description = "Il tuo negozio online, senza stress."
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL
+if (!appUrl) {
+  throw new Error("NEXT_PUBLIC_APP_URL not found")
+}
+
 export const metadata: Metadata = {
   description,
   icons: {
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     shortcut: "/favicon.ico",
   },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  metadataBase: new URL(appUrl),
   openGraph: {
     description,
     siteName: "Negozen",
