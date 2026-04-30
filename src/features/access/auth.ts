@@ -44,7 +44,12 @@ export const auth = betterAuth({
       },
     }),
   ],
-  trustedOrigins: ["https://www.negozen.it", "https://negozen.it", "https://negozen.vercel.app"],
+  trustedOrigins: [
+    ...(process.env.NODE_ENV === "development" ? ["http://localhost:3000"] : []),
+    "https://www.negozen.it",
+    "https://negozen.it",
+    "https://negozen.vercel.app",
+  ],
   user: {
     additionalFields: {
       businessName: { input: true, required: false, type: "string" },
