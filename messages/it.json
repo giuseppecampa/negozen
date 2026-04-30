@@ -160,6 +160,54 @@
       "allBrands": "Tutti i brand",
       "info": "Informazioni"
     },
+    "AnonymousPrivacy": {
+      "title": "Informativa sulla privacy",
+      "subtitle": "Trattamento dei dati personali da parte di negozen.it",
+      "lastUpdated": "Ultimo aggiornamento: 05/2026",
+      "intro": "La presente informativa descrive le modalità di trattamento dei dati personali degli utenti che utilizzano questo servizio, ai sensi dell’art. 13 del Regolamento UE 2016/679 (GDPR) e della normativa italiana applicabile.",
+      "sections": {
+        "controller": {
+          "title": "Titolare del trattamento",
+          "body": "Il Titolare del trattamento è:\nGiuseppe Campagnolo\nVia Nilde Iotti 7, Ragusa 97100 (RG)\nP.IVA: 01836450880\nE-mail di contatto: giu.campagnolo@gmail.com"
+        },
+        "dataCollected": {
+          "title": "Dati personali raccolti",
+          "body": "Trattiamo i seguenti dati, forniti direttamente dall’utente al momento della registrazione e dell’utilizzo del servizio:\n• Nome e cognome\n• Numero di telefono\n• Storico ordini e relativi dettagli\n• Dati tecnici di sessione (cookie di autenticazione)"
+        },
+        "purposes": {
+          "title": "Finalità del trattamento",
+          "body": "I dati sono trattati per:\n• Creazione e gestione dell’account utente\n• Autenticazione e mantenimento della sessione\n• Evasione degli ordini e relative comunicazioni"
+        },
+        "legalBasis": {
+          "title": "Base giuridica",
+          "body": "Il trattamento si fonda sull’esecuzione del contratto di cui l’utente è parte (art. 6, par. 1, lett. b GDPR) e, ove applicabile, sull’adempimento di obblighi di legge (art. 6, par. 1, lett. c GDPR)."
+        },
+        "recipients": {
+          "title": "Destinatari dei dati",
+          "body": "I dati possono essere comunicati a soggetti che agiscono come responsabili del trattamento, tra cui:\n• Provider di hosting: Vercel Inc.\n• Provider di database: Neon Inc.\n• Provider di storage immagini: Cloudinary Inc.\n• Provider di invio e-mail: Resend Inc.\n• Provider di invio SMS: Plivo Inc.\n\nI dati non sono ceduti a terzi per finalità di marketing."
+        },
+        "transfers": {
+          "title": "Trasferimenti extra-UE",
+          "body": "Alcuni fornitori sopra indicati possono trattare i dati al di fuori dell’Unione Europea. In tali casi, il trasferimento avviene sulla base delle Clausole Contrattuali Standard approvate dalla Commissione Europea o di altre garanzie adeguate previste dagli artt. 44 e seguenti del GDPR."
+        },
+        "retention": {
+          "title": "Periodo di conservazione",
+          "body": "I dati dell’account sono conservati finché l’account è attivo e cancellati entro 30 giorni dalla richiesta di cancellazione, salvo i dati relativi a ordini e transazioni che, in quanto necessari all’adempimento di obblighi civilistici e fiscali (art. 2220 c.c., DPR 600/1973), sono conservati per 10 anni dalla data di registrazione."
+        },
+        "rights": {
+          "title": "Diritti dell’utente",
+          "body": "L’utente ha diritto di:\n• Accedere ai propri dati (art. 15 GDPR)\n• Richiederne la rettifica (art. 16) o la cancellazione (art. 17)\n• Ottenere la limitazione del trattamento (art. 18)\n• Ricevere i dati in formato portabile (art. 20)\n• Opporsi al trattamento (art. 21)"
+        },
+        "exerciseRights": {
+          "title": "Come esercitare i diritti",
+          "body": "Per esercitare i diritti sopra elencati è possibile scrivere a: [EMAIL DI CONTATTO PRIVACY]. Risponderemo entro i termini previsti dall’art. 12 GDPR (di norma entro un mese)."
+        },
+        "cookies": {
+          "title": "Cookie e archiviazione locale",
+          "body": "Il servizio utilizza esclusivamente cookie e archiviazione locale di tipo tecnico/funzionale, che non richiedono il consenso preventivo dell’utente ai sensi del Provvedimento del Garante del 10 giugno 2021:\n• Cookie di sessione (better-auth) — necessari per l’autenticazione\n• localStorage \"access-phone\" — memorizza il prefisso telefonico per facilitare l’accesso\n\nNon vengono utilizzati cookie di profilazione, analisi di terze parti o tracciatori pubblicitari."
+        }
+      }
+    },
     "AppScreen": {
       "ownerTitle": "Negozen Owner"
     },
@@ -288,7 +336,9 @@
         "address": "Indirizzo",
         "email": "E-mail",
         "openingHours": "Orari",
-        "phone": "Telefono"
+        "phone": "Telefono",
+        "privacy": "Privacy",
+        "privacyValue": "Informativa sul trattamento dei dati"
       },
       "schema": {
         "email": {

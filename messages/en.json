@@ -160,6 +160,54 @@
       "allBrands": "All brands",
       "info": "Information"
     },
+    "AnonymousPrivacy": {
+      "title": "Privacy Policy",
+      "subtitle": "How negozen.it processes your personal data",
+      "lastUpdated": "Last updated: 05/2026",
+      "intro": "This policy describes how personal data of users of this service is processed, in accordance with art. 13 of EU Regulation 2016/679 (GDPR) and applicable Italian law.",
+      "sections": {
+        "controller": {
+          "title": "Data controller",
+          "body": "The data controller is:\nGiuseppe Campagnolo\nVia Nilde Iotti 7, Ragusa 97100 (RG)\nVAT / Tax code: 01836450880\nContact e-mail: giu.campagnolo@gmail.com"
+        },
+        "dataCollected": {
+          "title": "Personal data collected",
+          "body": "We process the following data, provided directly by the user during sign-up and use of the service:\n• Full name\n• Phone number\n• Order history and related details\n• Technical session data (authentication cookies)"
+        },
+        "purposes": {
+          "title": "Purposes",
+          "body": "Data is processed to:\n• Create and manage the user account\n• Authenticate users and maintain sessions\n• Process orders and related communications"
+        },
+        "legalBasis": {
+          "title": "Legal basis",
+          "body": "Processing is based on the performance of a contract to which the user is a party (art. 6(1)(b) GDPR) and, where applicable, on compliance with legal obligations (art. 6(1)(c) GDPR)."
+        },
+        "recipients": {
+          "title": "Recipients",
+          "body": "Data may be shared with parties acting as data processors, including:\n• Hosting provider: Vercel Inc.\n• Database provider: Neon Inc.\n• Image storage provider: Cloudinary Inc.\n• Email provider: Resend Inc.\n• SMS provider: Plivo Inc.\n\nData is never sold to third parties for marketing purposes."
+        },
+        "transfers": {
+          "title": "Transfers outside the EU",
+          "body": "Some of the providers listed above may process data outside the European Union. In such cases, transfers are based on the Standard Contractual Clauses approved by the European Commission or other appropriate safeguards under arts. 44 et seq. of the GDPR."
+        },
+        "retention": {
+          "title": "Retention period",
+          "body": "Account data is kept while the account is active and deleted within 30 days of a deletion request, except for data related to orders and transactions, which — being necessary to comply with civil and tax obligations (art. 2220 of the Italian Civil Code, Presidential Decree 600/1973) — is kept for 10 years from the date of registration."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "You have the right to:\n• Access your data (art. 15 GDPR)\n• Request rectification (art. 16) or erasure (art. 17)\n• Restrict processing (art. 18)\n• Receive your data in a portable format (art. 20)\n• Object to processing (art. 21)"
+        },
+        "exerciseRights": {
+          "title": "How to exercise your rights",
+          "body": "To exercise the rights listed above, write to: [PRIVACY CONTACT EMAIL]. We will respond within the time limits set by art. 12 GDPR (typically within one month)."
+        },
+        "cookies": {
+          "title": "Cookies and local storage",
+          "body": "The service only uses technical/functional cookies and local storage, which do not require prior consent under the Italian DPA Guidelines of 10 June 2021:\n• Session cookies (better-auth) — required for authentication\n• localStorage \"access-phone\" — stores the phone prefix to streamline sign-in\n\nNo profiling cookies, third-party analytics, or advertising trackers are used."
+        }
+      }
+    },
     "AppScreen": {
       "ownerTitle": "Negozen Owner"
     },
@@ -288,7 +336,9 @@
         "address": "Address",
         "email": "E-mail",
         "openingHours": "Hours",
-        "phone": "Phone"
+        "phone": "Phone",
+        "privacy": "Privacy",
+        "privacyValue": "Personal data processing notice"
       },
       "schema": {
         "email": {
