@@ -8,7 +8,6 @@ import { Suspense } from "react"
 
 import { Toaster } from "@/components/ui/sonner"
 import { LayoutProps } from "@/lib/types"
-import CloudinaryProvider from "@/providers/cloudinary.provider"
 import { ContextProvider } from "@/providers/context.provider"
 import QueryClientProvider from "@/providers/query-client.provider"
 import ThemeProvider from "@/providers/theme.provider"
@@ -62,7 +61,6 @@ export default function RootLayout({ children }: LayoutProps) {
               </Suspense>
             </QueryClientProvider>
           </ContextProvider>
-          <CloudinaryProvider />
           <Toaster />
         </ThemeProvider>
       </body>
