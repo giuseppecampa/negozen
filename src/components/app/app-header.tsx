@@ -88,7 +88,7 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
           )}
           {subHeader === "customerOrders" && (
             <>
-              <OrdersTimeRangeFilter />
+              <OrdersTimeRangeFilter withLabel />
               <RefreshButton withLabel />
             </>
           )}

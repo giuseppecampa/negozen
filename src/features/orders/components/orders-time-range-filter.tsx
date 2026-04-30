@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ORDERS_TIME_RANGES, ordersParsers, OrdersTimeRange } from "@/features/orders/parsers"
 
-function OrdersTimeRangeFilter() {
+function OrdersTimeRangeFilter({ withLabel }: { withLabel?: boolean }) {
   const t = useTranslations("features.orders.OrdersTimeRangeFilter")
   const [{ timeRange }, setSearchParams] = useQueryStates(ordersParsers)
   const [isOpen, setIsOpen] = useState(false)
@@ -22,9 +22,13 @@ function OrdersTimeRangeFilter() {
   return (
     <DropdownMenu onOpenChange={setIsOpen} open={isOpen}>
       <DropdownMenuTrigger asChild>
-        <Button className="bg-card relative" size="icon" variant="outline">
+        <Button
+          className="bg-card relative"
+          size={withLabel ? "default" : "icon"}
+          variant="outline"
+        >
           <History />
-          <span className="sr-only">{t("trigger")}</span>
+          {withLabel ? t(timeRange) : <span className="sr-only">{t(timeRange)}</span>}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

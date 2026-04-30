@@ -404,8 +404,7 @@
         "lastMonth": "Ultimo mese",
         "lastWeek": "Ultima settimana",
         "lastYear": "Ultimo anno",
-        "today": "Oggi",
-        "trigger": "Filtra per periodo"
+        "today": "Oggi"
       },
       "RecreateCartButton": {
         "confirmCancel": "Annulla",
