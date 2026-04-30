@@ -122,7 +122,7 @@
       "placeholder": "Digita.."
     },
     "RefreshButton": {
-      "trigger": "Ricarica"
+      "label": "Ricarica"
     },
     "Table": {
       "noResults": "Nessun risultato trovato",

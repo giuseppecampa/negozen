@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
-function RefreshButton() {
+function RefreshButton({ withLabel }: { withLabel?: boolean }) {
   const t = useTranslations("components.RefreshButton")
   const router = useTenantRouter()
   const wasPending = useRef(false)
@@ -26,11 +26,11 @@ function RefreshButton() {
       className="bg-card"
       disabled={isPending}
       onClick={() => startTransition(router.refresh)}
-      size="icon"
+      size={withLabel ? "default" : "icon"}
       variant="outline"
     >
       <RefreshCw className={cn({ "animate-spin": isPending })} />
-      <span className="sr-only">{t("trigger")}</span>
+      {withLabel ? t("label") : <span className="sr-only">{t("label")}</span>}
     </Button>
   )
 }
