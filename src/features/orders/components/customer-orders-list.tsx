@@ -2,10 +2,13 @@
 
 import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { useQueryStates } from "nuqs"
 
 import { AppEmptyState } from "@/components/app/app-empty-state"
 import { OrdersPaginationControls } from "@/features/orders/components/orders-pagination-controls"
+import { ordersParsers } from "@/features/orders/parsers"
 import { CustomerOrder } from "@/features/orders/types"
+import { useScrollTopOnKeyChange } from "@/lib/hooks/use-scroll-top-on-key-change"
 
 import { OrderCustomerCard } from "./order-customer-card"
 
@@ -17,6 +20,8 @@ type CustomerOrdersListProps = {
 
 function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersListProps) {
   const t = useTranslations("features.orders.OrdersList")
+  const [query] = useQueryStates(ordersParsers)
+  useScrollTopOnKeyChange(JSON.stringify(query))
   return (
     <div className="flex grow flex-col gap-4 p-2">
       {totalCount === 0 ? (

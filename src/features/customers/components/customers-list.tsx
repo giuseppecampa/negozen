@@ -8,23 +8,25 @@ import { useMemo } from "react"
 import { AppEmptyState } from "@/components/app/app-empty-state"
 import { customersParsers } from "@/features/customers/parsers"
 import { Customer } from "@/features/customers/types"
+import { useScrollTopOnKeyChange } from "@/lib/hooks/use-scroll-top-on-key-change"
 
 import { CustomerCard } from "./customer-card"
 
 function CustomersList({ customers }: { customers: Customer[] }) {
   const t = useTranslations("features.customers.CustomersList")
 
-  const [{ q }] = useQueryStates(customersParsers)
+  const [query] = useQueryStates(customersParsers)
+  useScrollTopOnKeyChange(JSON.stringify(query))
 
   const filteredCustomers = useMemo(() => {
-    const query = q.trim().toLowerCase()
-    if (!query) return customers
+    const q = query.q.trim().toLowerCase()
+    if (!q) return customers
     return customers.filter((row) =>
       [row.name, row.surname, row.businessName, row.phoneNumber]
         .filter(Boolean)
-        .some((value) => value?.toLowerCase().includes(query))
+        .some((value) => value?.toLowerCase().includes(q))
     )
-  }, [customers, q])
+  }, [customers, query.q])
 
   return (
     <div className="flex grow flex-col gap-4 p-2">
