@@ -239,7 +239,8 @@
       "notFound": "Item not found"
     },
     "AnonymousItem": {
-      "notFound": "No items found"
+      "notFound": "No items found",
+      "vatPercent": "{percent}% VAT"
     },
     "AdminOrders": {
       "title": "Orders"

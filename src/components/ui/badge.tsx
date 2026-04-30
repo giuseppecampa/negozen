@@ -17,7 +17,8 @@ const badgeVariants = cva(
         sm: "px-2.5 py-0.5 text-sm",
       },
       variant: {
-        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
+        default:
+          "bg-primary/10 text-primary border-primary/30 [a&]:hover:bg-primary/15 focus-visible:ring-primary/20 dark:bg-primary/15 dark:focus-visible:ring-primary/40",
         destructive:
           "bg-destructive/10 text-destructive border-destructive/30 [a&]:hover:bg-destructive/15 focus-visible:ring-destructive/20 dark:bg-destructive/15 dark:focus-visible:ring-destructive/40",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",

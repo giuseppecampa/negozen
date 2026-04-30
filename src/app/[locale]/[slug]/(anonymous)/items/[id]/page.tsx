@@ -21,8 +21,7 @@ const ParamsSchema = z.object({ id: z.string().default("") })
 
 export default async function ({ params }: PageProps) {
   const { id } = ParamsSchema.parse(await params)
-
-  const item = await queryItem(id)
+  const [t, item] = await Promise.all([getTranslations("pages.AnonymousItem"), await queryItem(id)])
 
   if (item) {
     return (
@@ -44,7 +43,9 @@ export default async function ({ params }: PageProps) {
             <div className="flex flex-wrap gap-3">
               <Badge size="sm">{item.category}</Badge>
               <Badge size="sm">{item.brand}</Badge>
-              {item.vat && <Badge size="sm">{formatAmount(item.vat, 0)}%</Badge>}
+              {item.vat && (
+                <Badge size="sm">{t("vatPercent", { percent: formatAmount(item.vat, 0) })}</Badge>
+              )}
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemShareButton />
@@ -63,7 +64,6 @@ export default async function ({ params }: PageProps) {
     )
   }
 
-  const t = await getTranslations("pages.AnonymousItem")
   return (
     <PageShell centered className="gap-2 p-4" offset="header-footer">
       <SearchX className="text-muted-foreground size-10" />
