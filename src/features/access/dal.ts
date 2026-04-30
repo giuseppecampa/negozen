@@ -5,7 +5,7 @@ import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
 import { queryTenantMember, requireTenant } from "@/features/tenants/queries"
 import { TenantMemberRole, User, UserRole } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 import { getUser } from "./queries"
 

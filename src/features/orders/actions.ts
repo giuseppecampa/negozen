@@ -12,7 +12,7 @@ import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
 import { createActionError } from "@/utils/action.utils"
 import { isValorized } from "@/utils/basic.utils"
 import { safeArray, safeNumber } from "@/utils/safety.utils"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 export async function createOrderFromCart() {
   const { tenant, tenantMember, user } = await requireTenantCustomer()

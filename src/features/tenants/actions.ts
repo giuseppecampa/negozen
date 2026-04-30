@@ -13,7 +13,7 @@ import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
 import { createActionError, parseValues } from "@/utils/action.utils"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 import { queryTenantInvite, requireTenant } from "./queries"
 import {

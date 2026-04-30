@@ -11,7 +11,7 @@ import { requireTenantAdmin } from "@/features/access/dal"
 import { cloudinaryDelete, cloudinaryUpload } from "@/services/cloudinary.service"
 import { createActionError, parseValues } from "@/utils/action.utils"
 import { computeEffectivePrice } from "@/utils/basic.utils"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 import { queryItem } from "./queries"
 import {

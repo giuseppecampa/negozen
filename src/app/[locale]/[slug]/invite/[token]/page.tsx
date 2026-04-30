@@ -9,7 +9,7 @@ import { getUser } from "@/features/access/queries"
 import { acceptTenantInvite } from "@/features/tenants/actions"
 import { queryTenantInvite } from "@/features/tenants/queries"
 import { PageProps } from "@/lib/types"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 const ParamsSchema = z.object({ token: z.string().default("") })
 

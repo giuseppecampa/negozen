@@ -7,7 +7,7 @@ import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal
 import { OrdersSearchParams } from "@/features/orders/parsers"
 import { CustomerOrder, Order } from "@/features/orders/types"
 import { Prisma, Tenant } from "@/generated/prisma/client"
-import { getOrdersCreatedAtFloor, mapCustomerOrder, mapOrder } from "@/lib/utils/orders.utils"
+import { getOrdersCreatedAtFloor, mapCustomerOrder, mapOrder } from "@/features/orders/utils"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 
 async function cachedOrderSuggestions(tenant: Tenant) {

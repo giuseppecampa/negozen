@@ -9,7 +9,7 @@ import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
 import { getPersonType, requireTenant } from "@/features/tenants/queries"
 import { redirect } from "@/i18n/navigation"
 import { createActionError, parseValues } from "@/utils/action.utils"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 import { requireTenantCustomer } from "./dal"
 import { CustomerProfileOutput, customerProfileSchema } from "./schema"

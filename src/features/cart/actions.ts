@@ -10,7 +10,7 @@ import { requireUser } from "@/features/access/dal"
 import { requireTenant } from "@/features/tenants/queries"
 import { createActionError, parseValues } from "@/utils/action.utils"
 import { safeArray } from "@/utils/safety.utils"
-import { tenantRedirect } from "@/utils/tenant.utils"
+import { tenantRedirect } from "@/features/tenants/utils"
 
 import { queryCart } from "./queries"
 import { SetCartItemQuantityOutput, setCartItemQuantitySchema } from "./schema"

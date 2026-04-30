@@ -5,7 +5,7 @@ import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
 import { Tenant, TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
-import { mapCustomer } from "@/lib/utils/customers.utils"
+import { mapCustomer } from "@/features/customers/utils"
 import { getUserDisplayName } from "@/utils/user.utils"
 
 const STATUS_PRIORITY: Record<TenantMemberStatus, number> = {
