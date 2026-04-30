@@ -29,9 +29,9 @@ function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersList
       ) : (
         <>
           <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {rows.map((order) => (
+            {rows.map((order, index) => (
               <li className="contents" key={order.id}>
-                <OrderCustomerCard order={order} />
+                <OrderCustomerCard defaultOpen={index === 0} order={order} />
               </li>
             ))}
           </ol>

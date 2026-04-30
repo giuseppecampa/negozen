@@ -18,10 +18,15 @@ import { cn } from "@/utils/tailwind.utils"
 import { OrderStatusBadge } from "./order-status-badge"
 import { RecreateCartButton } from "./recreate-cart-button"
 
-function OrderCustomerCard({ order }: { order: CustomerOrder }) {
+type OrderCustomerCardProps = {
+  defaultOpen?: boolean
+  order: CustomerOrder
+}
+
+function OrderCustomerCard({ defaultOpen, order }: OrderCustomerCardProps) {
   const t = useTranslations("features.orders.OrderAdminCard")
   const format = useFormatter()
-  const [itemsOpen, setItemsOpen] = useState(false)
+  const [itemsOpen, setItemsOpen] = useState(defaultOpen)
 
   return (
     <Card className="gap-2 py-3">
