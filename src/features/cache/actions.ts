@@ -16,6 +16,9 @@ export type RevalidateTenantTagInput =
   | { tag: "ITEM_FILTERS"; tenantId: string }
   | { tag: "ITEM_SUGGESTIONS"; tenantId: string }
   | { tag: "ITEMS"; tenantId: string }
+  | { tag: "ORDER_SUGGESTIONS"; tenantId: string }
+  | { tag: "ORDERS"; tenantId: string }
+  | { tag: "CUSTOMER_ORDERS"; tenantId: string; userId: string }
   | { tag: "TENANT_CUSTOMERS"; tenantId: string }
   | { tag: "TENANT_MEMBER"; tenantId: string; userId: string }
   | { tag: "TENANTS" }
@@ -27,12 +30,15 @@ type TagResolvers = {
 }
 
 const TAG_RESOLVERS: TagResolvers = {
+  CUSTOMER_ORDERS: ({ tenantId, userId }) => TAGS.TENANT_CUSTOMER_ORDERS(tenantId, userId),
   ITEM: ({ itemId, tenantId }) => TAGS.TENANT_ITEM(tenantId, itemId),
   ITEM_BRANDS: ({ tenantId }) => TAGS.TENANT_ITEM_BRANDS(tenantId),
   ITEM_CATEGORIES: ({ tenantId }) => TAGS.TENANT_ITEM_CATEGORIES(tenantId),
   ITEM_FILTERS: ({ tenantId }) => TAGS.TENANT_ITEM_FILTERS(tenantId),
   ITEM_SUGGESTIONS: ({ tenantId }) => TAGS.TENANT_ITEM_SUGGESTIONS(tenantId),
   ITEMS: ({ tenantId }) => TAGS.TENANT_ITEMS(tenantId),
+  ORDER_SUGGESTIONS: ({ tenantId }) => TAGS.TENANT_ORDER_SUGGESTIONS(tenantId),
+  ORDERS: ({ tenantId }) => TAGS.TENANT_ORDERS(tenantId),
   TENANT: ({ slug }) => TAGS.TENANT(slug),
   TENANT_CUSTOMERS: ({ tenantId }) => TAGS.TENANT_CUSTOMERS(tenantId),
   TENANT_MEMBER: ({ tenantId, userId }) => TAGS.TENANT_MEMBER(tenantId, userId),

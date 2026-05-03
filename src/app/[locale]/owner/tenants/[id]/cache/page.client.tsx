@@ -57,6 +57,19 @@ const TAG_SPECS: TagSpec[] = [
     tag: "ITEM_SUGGESTIONS",
   },
   {
+    buildInput: (t) => ({ tag: "ORDERS", tenantId: t.id }),
+    tag: "ORDERS",
+  },
+  {
+    buildInput: (t) => ({ tag: "ORDER_SUGGESTIONS", tenantId: t.id }),
+    tag: "ORDER_SUGGESTIONS",
+  },
+  {
+    buildInput: (t, e) => ({ tag: "CUSTOMER_ORDERS", tenantId: t.id, userId: e.userId }),
+    needs: "userId",
+    tag: "CUSTOMER_ORDERS",
+  },
+  {
     buildInput: (t) => ({ tag: "TENANT_CUSTOMERS", tenantId: t.id }),
     tag: "TENANT_CUSTOMERS",
   },
