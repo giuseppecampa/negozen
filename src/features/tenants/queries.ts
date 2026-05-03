@@ -30,6 +30,12 @@ async function cachedTenantMember(tenantId: string, userId: string) {
   return await prisma.tenantMember.findUnique({ where: { userId_tenantId: { tenantId, userId } } })
 }
 
+async function cachedTenantById(id: string) {
+  "use cache"
+  cacheTag(TAGS.TENANTS)
+  return await prisma.tenant.findUnique({ where: { id } })
+}
+
 export async function queryPlatformOwnerTenants() {
   await requirePlatformOwner()
   return await cachedAllTenants()
@@ -37,7 +43,7 @@ export async function queryPlatformOwnerTenants() {
 
 export async function queryPlatformOwnerTenant(id: string) {
   await requirePlatformOwner()
-  return await prisma.tenant.findUnique({ where: { id } })
+  return await cachedTenantById(id)
 }
 
 export async function queryTenants() {
