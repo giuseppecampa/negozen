@@ -10,10 +10,10 @@ import { TAGS } from "@/constants/tag.constants"
 import { requirePlatformOwner, requireUser } from "@/features/access/dal"
 import { getUser } from "@/features/access/queries"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
+import { tenantRedirect } from "@/features/tenants/utils"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
 import { createActionError, parseValues } from "@/utils/action.utils"
-import { tenantRedirect } from "@/features/tenants/utils"
 
 import { queryTenantInvite, requireTenant } from "./queries"
 import {
@@ -95,7 +95,7 @@ export async function createTenantInvite(tenantId: string) {
     select: { token: true },
   })
 
-  return { inviteUrl: ROUTES.INVITE(slug, token) }
+  return { inviteUrl: `${ROUTES.INVITE(slug, token)}?welcome=1` }
 }
 
 export async function acceptTenantInvite(token: string) {

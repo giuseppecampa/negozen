@@ -8,10 +8,10 @@ import prisma from "@/clients/prisma.client"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
+import { tenantRedirect } from "@/features/tenants/utils"
 import { cloudinaryDelete, cloudinaryUpload } from "@/services/cloudinary.service"
 import { createActionError, parseValues } from "@/utils/action.utils"
 import { computeEffectivePrice } from "@/utils/basic.utils"
-import { tenantRedirect } from "@/features/tenants/utils"
 
 import { queryItem } from "./queries"
 import {

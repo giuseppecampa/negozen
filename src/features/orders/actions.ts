@@ -8,11 +8,11 @@ import prisma from "@/clients/prisma.client"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
+import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
 import { createActionError } from "@/utils/action.utils"
 import { isValorized } from "@/utils/basic.utils"
 import { safeArray, safeNumber } from "@/utils/safety.utils"
-import { tenantRedirect } from "@/features/tenants/utils"
 
 export async function createOrderFromCart() {
   const { tenant, tenantMember, user } = await requireTenantCustomer()

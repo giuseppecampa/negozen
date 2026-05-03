@@ -8,8 +8,8 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { getUser } from "@/features/access/queries"
 import { acceptTenantInvite } from "@/features/tenants/actions"
 import { queryTenantInvite } from "@/features/tenants/queries"
-import { PageProps } from "@/lib/types"
 import { tenantRedirect } from "@/features/tenants/utils"
+import { PageProps } from "@/lib/types"
 
 const ParamsSchema = z.object({ token: z.string().default("") })
 
