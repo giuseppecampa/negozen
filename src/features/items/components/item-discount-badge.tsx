@@ -18,8 +18,8 @@ function ItemDiscountBadge({ className, discount, size = "sm" }: ItemDiscountBad
         )}
       >
         <Text
-          className="text-badge-foreground leading-none"
-          variant={size === "lg" ? "lead" : "helper"}
+          className="text-badge-foreground leading-none font-medium"
+          variant={size === "lg" ? "lead" : "body"}
         >
           {`${discount}%`}
         </Text>
