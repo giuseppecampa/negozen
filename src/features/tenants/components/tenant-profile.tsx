@@ -24,7 +24,14 @@ async function TenantProfile({ tenant }: { tenant: Tenant }) {
   }
 
   if (tenant.openingHours) {
-    profileItems.push({ icon: <Clock />, label: t("openingHours"), value: tenant.openingHours })
+    profileItems.push({
+      icon: <Clock />,
+      label: t("openingHours"),
+      value: tenant.openingHours
+        .replace(/\s+•\s*/g, "\n• ")
+        .replace(/^\n/, "")
+        .trim(),
+    })
   }
 
   profileItems.push({
@@ -91,7 +98,9 @@ async function TenantProfile({ tenant }: { tenant: Tenant }) {
                   </TenantLink>
                 )
               ) : (
-                <Text as="span">{info.value}</Text>
+                <Text as="span" className="whitespace-pre-line">
+                  {info.value}
+                </Text>
               )}
             </div>
           </CardContent>
