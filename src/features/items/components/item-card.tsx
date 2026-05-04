@@ -87,12 +87,17 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
           >
             <FieldGroup>
               <FormInputText
+                autoFocus
                 className="col-span-full"
                 control={form.control}
+                inputMode="numeric"
                 label={null}
                 name="quantity"
+                onFocus={(e) => {
+                  const end = e.target.value.length
+                  e.target.setSelectionRange(end, end)
+                }}
                 required
-                type="number"
               />
             </FieldGroup>
             <DialogFooter>
