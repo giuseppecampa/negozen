@@ -171,6 +171,30 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
         where: { userId_tenantId: { tenantId: tenant.id, userId: user.id } },
       }),
     ])
+
+    try {
+      if (tenant.email && process.env.NEXT_PUBLIC_APP_URL) {
+        const emailLocale = "it"
+        const tEmails = await getTranslations({
+          locale: emailLocale,
+          namespace: "emails.customerRequest",
+        })
+        await sendEmail({
+          subject: tEmails("subject", { tenantName: tenant.name }),
+          template: CustomerRequestEmail({
+            ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_CUSTOMERS}`,
+            customerName: getUserDisplayName(user),
+            customerPhoneNumber: user.phoneNumber,
+            locale: emailLocale,
+            t: tEmails,
+            tenantName: tenant.name,
+          }),
+          to: tenant.email,
+        })
+      }
+    } catch (error) {
+      console.error("[email] customer request failed", error)
+    }
   } catch (error) {
     return createActionError(error)
   }
@@ -178,26 +202,6 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
   updateTag(TAGS.TENANT_CUSTOMERS(tenant.id))
   updateTag(TAGS.TENANT_MEMBER(tenant.id, user.id))
   revalidatePath(`/${tenant.slug}${TENANT_ROUTES.USER_SETTINGS}`)
-
-  if (tenant.email && process.env.NEXT_PUBLIC_APP_URL) {
-    const emailLocale = "it"
-    const te = await getTranslations({
-      locale: emailLocale,
-      namespace: "emails.customerRequest",
-    })
-    await sendEmail({
-      subject: te("subject", { tenantName: tenant.name }),
-      template: CustomerRequestEmail({
-        ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_CUSTOMERS}`,
-        customerName: getUserDisplayName(user),
-        customerPhoneNumber: user.phoneNumber,
-        locale: emailLocale,
-        t: te,
-        tenantName: tenant.name,
-      }),
-      to: tenant.email,
-    })
-  }
 
   const t = await getTranslations("actions.tenants")
   return { success: t("membershipRequested") }

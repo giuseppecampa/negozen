@@ -7,12 +7,17 @@ import { updateTag } from "next/cache"
 import prisma from "@/clients/prisma.client"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
+import { NewOrderEmail } from "@/emails/new-order.email"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
+import { sendEmail } from "@/services/email.service"
 import { createActionError } from "@/utils/action.utils"
 import { isValorized } from "@/utils/basic.utils"
 import { safeArray, safeNumber } from "@/utils/safety.utils"
+import { getUserDisplayName } from "@/utils/user.utils"
+
+const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
 
 export async function createOrderFromCart() {
   const { tenant, tenantMember, user } = await requireTenantCustomer()
@@ -46,8 +51,8 @@ export async function createOrderFromCart() {
   )
 
   try {
-    await prisma.$transaction(async (tx) => {
-      await tx.order.create({
+    const createdOrder = await prisma.$transaction(async (tx) => {
+      const order = await tx.order.create({
         data: {
           items: {
             create: orderableItems.map((cartItem) => {
@@ -68,13 +73,44 @@ export async function createOrderFromCart() {
           total,
           userId: user.id,
         },
+        include: { items: { select: { itemName: true, quantity: true, subtotal: true } } },
       })
 
       if (cart) {
         await tx.cartItem.deleteMany({ where: { cartId: cart.id } })
         await tx.cart.delete({ where: { id: cart.id } })
       }
+
+      return order
     })
+
+    try {
+      if (tenant.email && process.env.NEXT_PUBLIC_APP_URL) {
+        const emailLocale = "it"
+        const tEmails = await getTranslations({
+          locale: emailLocale,
+          namespace: "emails.newOrder",
+        })
+        await sendEmail({
+          subject: tEmails("subject", { tenantName: tenant.name }),
+          template: NewOrderEmail({
+            ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_ORDERS}`,
+            customerName: getUserDisplayName(user),
+            lines: createdOrder.items.map((line) => ({
+              label: `${line.quantity} × ${line.itemName}`,
+              subtotalFormatted: eurFormatter.format(line.subtotal),
+            })),
+            locale: emailLocale,
+            t: tEmails,
+            tenantName: tenant.name,
+            totalFormatted: eurFormatter.format(createdOrder.total),
+          }),
+          to: tenant.email,
+        })
+      }
+    } catch (error) {
+      console.error("[email] new order failed", error)
+    }
   } catch (error) {
     return createActionError(error)
   }

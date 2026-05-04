@@ -44,7 +44,7 @@
       "closeLoading": "Completamento in corso...",
       "closed": "Ordine completato",
       "createLoading": "Invio dell’ordine...",
-      "created": "Ordine inviato",
+      "created": "Grazie per il tuo ordine!",
       "invalidStatusTransition": "Transizione di stato non consentita",
       "noOrderableItems": "Non ci sono articoli disponibili per l’ordine",
       "notApproved": "Il tuo account non è ancora approvato",
@@ -146,6 +146,17 @@
       "intro": "Un cliente ha richiesto di essere abilitato a {tenantName}. Esamina la richiesta e approvala o rifiutala dalla dashboard.",
       "customerLabel": "Cliente",
       "ctaLabel": "Vedi richiesta",
+      "fallbackLink": "Se il pulsante non funziona, copia e incolla questo link nel browser:",
+      "footerNote": "Hai ricevuto questa email perché sei amministratore di {tenantName} su Negozen.",
+      "noReply": "Email automatica: non rispondere a questo messaggio."
+    },
+    "newOrder": {
+      "subject": "Nuovo ordine · {tenantName}",
+      "title": "Nuovo ordine",
+      "intro": "{customerName} ha creato un nuovo ordine su {tenantName}.",
+      "linesHeading": "Riepilogo ordine",
+      "totalLabel": "Totale ordine",
+      "ctaLabel": "Vedi dettagli dell’ordine",
       "fallbackLink": "Se il pulsante non funziona, copia e incolla questo link nel browser:",
       "footerNote": "Hai ricevuto questa email perché sei amministratore di {tenantName} su Negozen.",
       "noReply": "Email automatica: non rispondere a questo messaggio."
