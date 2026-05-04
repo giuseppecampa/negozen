@@ -14,6 +14,7 @@ const badgeVariants = cva(
     variants: {
       size: {
         default: "px-2 py-0.5 text-xs",
+        md: "px-3 py-0.5 text-base",
         sm: "px-2.5 py-0.5 text-sm",
       },
       variant: {

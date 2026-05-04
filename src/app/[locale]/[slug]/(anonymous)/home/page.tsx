@@ -83,7 +83,7 @@ export default async function () {
           <Heading as="h2">{t("allCategories")}</Heading>
           <div className="flex w-full flex-wrap gap-2">
             {valorizedCategories.map((category) => (
-              <Badge key={category} size="sm" variant="highlighted">
+              <Badge key={category} size="md" variant="highlighted">
                 <TenantLink
                   href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify([{ id: "category", value: [category] }]))}`}
                 >
@@ -100,7 +100,7 @@ export default async function () {
           <Heading as="h2">{t("allBrands")}</Heading>
           <div className="flex w-full flex-wrap gap-2">
             {valorizedBrands.map((brand) => (
-              <Badge key={brand} size="sm" variant="highlighted">
+              <Badge key={brand} size="md" variant="highlighted">
                 <TenantLink
                   href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify([{ id: "brand", value: [brand] }]))}`}
                 >
