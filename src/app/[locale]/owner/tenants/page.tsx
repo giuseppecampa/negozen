@@ -19,7 +19,7 @@ async function Tenants() {
       <Link
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "border-foreground! flex h-auto min-h-30 w-full flex-col gap-2 border-dashed"
+          "border-foreground! flex h-auto min-h-30 flex-col gap-2 border-dashed sm:h-auto"
         )}
         href={ROUTES.OWNER_TENANTS_CREATE}
       >

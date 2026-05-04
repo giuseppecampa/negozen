@@ -27,7 +27,7 @@ function ItemsList({ items, role }: ItemsListProps) {
   const [query] = useQueryStates(itemsParsers)
   useScrollTopOnKeyChange(JSON.stringify(query))
 
-  if (items.rows.length === 0) {
+  if (items.rows.length === 0 && role === TenantMemberRole.CUSTOMER) {
     return (
       <PageShell centered className="gap-2 p-4" offset="double-header-footer">
         <AppEmptyState icon={SearchX} title={t("empty")} />
@@ -43,7 +43,7 @@ function ItemsList({ items, role }: ItemsListProps) {
             <TenantLink
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "text-md border-foreground! aspect-2/3 size-full flex-col border-dashed"
+                "text-md border-foreground! h-auto min-h-75 flex-col border-dashed sm:h-auto"
               )}
               href={TENANT_ROUTES.ADMIN_ITEMS_CREATE}
             >
