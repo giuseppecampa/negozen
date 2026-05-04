@@ -78,7 +78,7 @@ function AppOwnerScreen({ children }: React.PropsWithChildren) {
         <div className="h-header flex items-center justify-between gap-3 p-2">
           <BackLink
             className={cn(
-              "overflow-hidden transition-all duration-300 ease-in-out",
+              "bg-card overflow-hidden transition-all duration-300 ease-in-out",
               withBack ? "opacity-100" : "-ml-3 w-0 opacity-0 sm:w-0"
             )}
             size="icon"
