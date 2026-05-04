@@ -30,7 +30,7 @@ export async function redirectAfterAccess(revalidate?: boolean) {
   }
 
   if (personType === "ADMIN") {
-    tenantRedirect({ locale, path: `${TENANT_ROUTES.ADMIN_ITEMS}?welcome=1`, slug })
+    tenantRedirect({ locale, path: `${TENANT_ROUTES.ADMIN_ITEMS}&welcome=1`, slug })
   }
 
   if (personType === "USER") {

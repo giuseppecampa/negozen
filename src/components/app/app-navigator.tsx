@@ -80,7 +80,7 @@ function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
       {NAVIGATOR_LINKS[personType].map((link) => (
         <AppNavigatorLink
           adminNavigatorBadges={adminNavigatorBadges}
-          isSelected={pathname.startsWith(link.route)}
+          isSelected={pathname.startsWith(link.route.split("?")[0])}
           key={link.route}
           link={link}
         />

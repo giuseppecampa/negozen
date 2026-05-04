@@ -70,7 +70,7 @@ function TenantCard(props: TenantCardProps) {
         </Link>
         <Link
           className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-2 rounded-full")}
-          href={`${ROUTES.ADMIN_ITEMS(tenant.slug)}?welcome=1`}
+          href={`${ROUTES.ADMIN_ITEMS(tenant.slug)}&welcome=1`}
           rel="noopener noreferrer"
           target="_blank"
         >
