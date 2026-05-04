@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
       { hostname: "raw.githubusercontent.com" },
       { hostname: "res.cloudinary.com", protocol: "https" },
     ],
-    unoptimized: true, // TODO: remove
+    unoptimized: process.env.NODE_ENV === "development",
   },
   reactCompiler: true,
   typedRoutes: true,
