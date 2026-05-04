@@ -104,7 +104,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
               .filter((group) => group.filters.length > 0)
               .map((group, index) => (
                 <div
-                  className="bg-background border-border mx-4 flex flex-col gap-2 rounded-lg border p-3"
+                  className="bg-background border-border mx-4 flex flex-col gap-2 rounded-lg p-3 dark:border"
                   key={index}
                 >
                   {group.title && (
@@ -127,15 +127,13 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
           </div>
         </ScrollArea>
         <DrawerFooter>
-          <DrawerClose asChild>
-            <Button
-              disabled={numberOfAppliedFilters === 0}
-              onClick={() => setSearchParams(null)}
-              variant="outline"
-            >
-              {t("clearAll")}
-            </Button>
-          </DrawerClose>
+          {numberOfAppliedFilters > 0 && (
+            <DrawerClose asChild>
+              <Button onClick={() => setSearchParams(null)} variant="outline">
+                {t("clearAll")}
+              </Button>
+            </DrawerClose>
+          )}
           <DrawerClose asChild>
             <Button>
               {isDataFetching ? (
