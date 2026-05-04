@@ -5091,8 +5091,7 @@ export const giovanniGiudiceSrl = {
     email: "giu.campagnolo@gmail.com",
     isActive: true,
     isApprovalRequired: true,
-    logoUrl:
-      "https://res.cloudinary.com/djkutwzd8/image/upload/v1776250706/giovanni_giudice_srl_logo.webp",
+    logoUrl: "https://res.cloudinary.com/djkutwzd8/image/upload/v1777885797/logo_vqail6.webp",
     name: "Giovanni Giudice S.r.l.",
     openingHours: "Lun-Sab: 07:00-13:00 / 14:00-18:00",
     phoneNumber1: "+39 3333225389",
