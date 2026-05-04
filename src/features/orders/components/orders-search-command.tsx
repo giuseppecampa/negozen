@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 
 import { InputAutocomplete } from "@/components/input/input-autocomplete"
 import { InputOption } from "@/components/input/types"
+import { inputGroupToolbarClassName } from "@/components/ui/input-group"
 import { TAGS } from "@/constants/tag.constants"
 import { ordersParsers } from "@/features/orders/parsers"
 import useQueryData from "@/hooks/use-query-data"
@@ -28,7 +29,7 @@ function OrdersSearchCommand({ tenantId }: { tenantId: string }) {
     <div className="contents">
       <InputAutocomplete
         addons={[{ align: "inline-start", children: <Search /> }]}
-        className="dark:**:data-[slot=input-group]:border-input dark:**:data-[slot=input-group]:bg-input/30 **:data-[slot=input-group]:border-border **:data-[slot=input-group]:bg-card **:data-[slot=input-group]:shadow-none"
+        className={inputGroupToolbarClassName}
         enterKeyHint="search"
         errors={null}
         isFetching={isDataFetching}

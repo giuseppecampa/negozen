@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/utils/tailwind.utils"
 
+const inputGroupToolbarClassName =
+  "dark:**:data-[slot=input-group]:border-input dark:**:data-[slot=input-group]:bg-input/30 **:data-[slot=input-group]:border-border **:data-[slot=input-group]:bg-card **:data-[slot=input-group]:shadow-none"
+
 const InputGroup = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, ...props }, ref) => (
     <div
@@ -201,4 +204,5 @@ export {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
+  inputGroupToolbarClassName,
 }
