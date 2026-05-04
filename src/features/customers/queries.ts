@@ -27,6 +27,9 @@ async function cachedCustomers(tenant: Tenant) {
   return members.map(mapCustomer).sort((a, b) => {
     const byStatus = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status]
     if (byStatus !== 0) return byStatus
+    if (a.status === TenantMemberStatus.REQUESTING) {
+      return b.updatedAt.getTime() - a.updatedAt.getTime()
+    }
     return getUserDisplayName(a).localeCompare(getUserDisplayName(b), undefined, {
       sensitivity: "base",
     })

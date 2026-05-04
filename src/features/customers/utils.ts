@@ -22,6 +22,7 @@ export function mapCustomer(member: TenantMemberWithUser) {
     phoneNumber: member.user.phoneNumber,
     status: member.status,
     surname: member.user.surname,
+    updatedAt: member.updatedAt,
     userId: member.userId,
   }
 }

@@ -8,5 +8,6 @@ export type Customer = {
   phoneNumber: string
   status: TenantMemberStatus
   surname: null | string
+  updatedAt: Date
   userId: string
 }
