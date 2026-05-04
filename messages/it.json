@@ -139,6 +139,18 @@
       "label": "breadcrumb"
     }
   },
+  "emails": {
+    "customerRequest": {
+      "subject": "Nuova richiesta di abilitazione · {tenantName}",
+      "title": "Nuova richiesta di abilitazione",
+      "intro": "Un cliente ha richiesto di essere abilitato a {tenantName}. Esamina la richiesta e approvala o rifiutala dalla dashboard.",
+      "customerLabel": "Cliente",
+      "ctaLabel": "Vedi richiesta",
+      "fallbackLink": "Se il pulsante non funziona, copia e incolla questo link nel browser:",
+      "footerNote": "Hai ricevuto questa email perché sei amministratore di {tenantName} su Negozen.",
+      "noReply": "Email automatica: non rispondere a questo messaggio."
+    }
+  },
   "enums": {
     "OrderStatus": {
       "ACCEPTED": "Accettato",

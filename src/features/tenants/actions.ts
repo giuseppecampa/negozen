@@ -7,13 +7,16 @@ import { revalidatePath, updateTag } from "next/cache"
 import prisma from "@/clients/prisma.client"
 import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
+import { CustomerRequestEmail } from "@/emails/customer-request.email"
 import { requirePlatformOwner, requireUser } from "@/features/access/dal"
 import { getUser } from "@/features/access/queries"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
+import { sendEmail } from "@/services/email.service"
 import { createActionError, parseValues } from "@/utils/action.utils"
+import { getUserDisplayName } from "@/utils/user.utils"
 
 import { queryTenantInvite, requireTenant } from "./queries"
 import {
@@ -175,6 +178,26 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
   updateTag(TAGS.TENANT_CUSTOMERS(tenant.id))
   updateTag(TAGS.TENANT_MEMBER(tenant.id, user.id))
   revalidatePath(`/${tenant.slug}${TENANT_ROUTES.USER_SETTINGS}`)
+
+  if (tenant.email && process.env.NEXT_PUBLIC_APP_URL) {
+    const emailLocale = "it"
+    const te = await getTranslations({
+      locale: emailLocale,
+      namespace: "emails.customerRequest",
+    })
+    await sendEmail({
+      subject: te("subject", { tenantName: tenant.name }),
+      template: CustomerRequestEmail({
+        ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_CUSTOMERS}`,
+        customerName: getUserDisplayName(user),
+        customerPhoneNumber: user.phoneNumber,
+        locale: emailLocale,
+        t: te,
+        tenantName: tenant.name,
+      }),
+      to: tenant.email,
+    })
+  }
 
   const t = await getTranslations("actions.tenants")
   return { success: t("membershipRequested") }
