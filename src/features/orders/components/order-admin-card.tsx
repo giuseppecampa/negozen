@@ -31,7 +31,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   const router = useTenantRouter()
   const wasPending = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
-  const [itemsOpen, setItemsOpen] = useState(false)
+  const [itemsOpen, setItemsOpen] = useState(order.status === OrderStatus.OPEN)
   const [isPending, startTransition] = useTransition()
 
   useEffect(() => {
