@@ -35,6 +35,7 @@ const buttonVariants = cva(
           "bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-destructive-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         ghostHighlighted: "hover:text-highlighted",
+        hero: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/25 hover:shadow-primary/40 rounded-xl shadow-lg transition-shadow",
         highlighted:
           "bg-highlighted hover:bg-highlighted/90 focus-visible:ring-highlighted/20 dark:focus-visible:ring-highlighted/40 dark:bg-highlighted/60 text-highlighted-foreground",
         input:

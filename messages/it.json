@@ -176,6 +176,7 @@
     },
     "AnonymousHome": {
       "welcome": "Benvenuti in {name}",
+      "tagline": "Scopri il catalogo, le promozioni e tutto ciò che ti serve in un unico posto.",
       "viewAllItems": "Visualizza tutti gli articoli",
       "discountedTitle": "Articoli in promozione",
       "viewAllDiscounted": "Visualizza tutti gli articoli in promozione",
@@ -207,7 +208,7 @@
         },
         "recipients": {
           "title": "Destinatari dei dati",
-          "body": "I dati possono essere comunicati a soggetti che agiscono come responsabili del trattamento, tra cui:\n• Provider di hosting: Vercel Inc.\n• Provider di database: Neon Inc.\n• Provider di storage immagini: Cloudinary Inc.\n• Provider di invio e-mail: Resend Inc.\n• Provider di invio SMS: Plivo Inc.\n\nI dati non sono ceduti a terzi per finalità di marketing."
+          "body": "I dati possono essere comunicati a soggetti che agiscono come responsabili del trattamento, tra cui:\n• Provider di hosting: Vercel Inc.\n• Provider di database: Neon Inc.\n• Provider di storage immagini: Cloudinary Inc.\n• Provider di invio e-mail: Resend Inc.\n• Provider di invio SMS: Telnyx Inc.\n\nI dati non sono ceduti a terzi per finalità di marketing."
         },
         "transfers": {
           "title": "Trasferimenti extra-UE",

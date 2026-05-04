@@ -176,6 +176,7 @@
     },
     "AnonymousHome": {
       "welcome": "Welcome to {name}",
+      "tagline": "Browse the catalog, the latest deals and everything you need in one place.",
       "viewAllItems": "View all items",
       "discountedTitle": "Items on sale",
       "viewAllDiscounted": "View all items on sale",
@@ -207,7 +208,7 @@
         },
         "recipients": {
           "title": "Recipients",
-          "body": "Data may be shared with parties acting as data processors, including:\n• Hosting provider: Vercel Inc.\n• Database provider: Neon Inc.\n• Image storage provider: Cloudinary Inc.\n• Email provider: Resend Inc.\n• SMS provider: Plivo Inc.\n\nData is never sold to third parties for marketing purposes."
+          "body": "Data may be shared with parties acting as data processors, including:\n• Hosting provider: Vercel Inc.\n• Database provider: Neon Inc.\n• Image storage provider: Cloudinary Inc.\n• Email provider: Resend Inc.\n• SMS provider: Telnyx Inc.\n\nData is never sold to third parties for marketing purposes."
         },
         "transfers": {
           "title": "Transfers outside the EU",
