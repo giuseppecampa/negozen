@@ -14,7 +14,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P2.jpg",
@@ -25,7 +25,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 12.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P8.jpg",
@@ -36,7 +36,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P13.jpg",
@@ -47,7 +47,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.265,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P21.jpg",
@@ -58,7 +58,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P22.jpg",
@@ -69,7 +69,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 1.65,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P23.jpg",
@@ -80,7 +80,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.32,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P24.jpg",
@@ -91,7 +91,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.265,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P25.jpg",
@@ -102,7 +102,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.265,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P26.jpg",
@@ -113,7 +113,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.32,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P27.jpg",
@@ -124,7 +124,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.32,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P28.jpg",
@@ -135,7 +135,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.32,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P29.jpg",
@@ -146,7 +146,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.265,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P30.jpg",
@@ -157,7 +157,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P31.jpg",
@@ -168,7 +168,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.44,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P32.jpg",
@@ -179,7 +179,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P33.jpg",
@@ -190,7 +190,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P34.jpg",
@@ -201,7 +201,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P35.jpg",
@@ -212,7 +212,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P36.jpg",
@@ -223,7 +223,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P37.jpg",
@@ -234,7 +234,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.3,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P38.jpg",
@@ -245,7 +245,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P39.jpg",
@@ -256,7 +256,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P40.jpg",
@@ -267,7 +267,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P42.jpg",
@@ -278,7 +278,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P43.jpg",
@@ -289,7 +289,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P44.jpg",
@@ -300,7 +300,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P45.jpg",
@@ -311,7 +311,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P46.jpg",
@@ -322,7 +322,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P47.jpg",
@@ -333,7 +333,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P49.jpg",
@@ -344,7 +344,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P50.jpg",
@@ -355,7 +355,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.57,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P51.jpg",
@@ -366,7 +366,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.57,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P52.jpg",
@@ -377,7 +377,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P56.jpg",
@@ -388,7 +388,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P57.jpg",
@@ -399,7 +399,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P59.jpg",
@@ -410,7 +410,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P60.jpg",
@@ -421,7 +421,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P61.jpg",
@@ -432,7 +432,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P62.jpg",
@@ -443,7 +443,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.47,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P63.jpg",
@@ -454,7 +454,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.47,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P64.jpg",
@@ -465,7 +465,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 16.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P65.jpg",
@@ -476,7 +476,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 16.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P66.jpg",
@@ -487,7 +487,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK SALATO",
     effectivePrice: 6,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P72.jpg",
@@ -498,7 +498,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.549,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P73.jpg",
@@ -509,7 +509,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P74.jpg",
@@ -520,7 +520,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P76.jpg",
@@ -531,7 +531,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P77.jpg",
@@ -542,7 +542,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.649,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P78.jpg",
@@ -553,7 +553,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P81.jpg",
@@ -564,7 +564,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P83.jpg",
@@ -575,7 +575,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 19.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P84.png",
@@ -586,7 +586,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 38.7,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P85.jpg",
@@ -597,7 +597,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.41,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P86.jpg",
@@ -608,7 +608,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.41,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P87.jpg",
@@ -619,7 +619,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.41,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P88.jpg",
@@ -630,7 +630,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P89.jpg",
@@ -641,7 +641,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P90.jpg",
@@ -652,7 +652,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.575,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P91.jpg",
@@ -663,7 +663,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.575,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P92.jpg",
@@ -674,7 +674,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ORO CIOK",
     category: "SNACK DOLCE",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P93.jpg",
@@ -685,7 +685,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BOTAK",
     category: "SNACK DOLCE",
     effectivePrice: 0.475,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P96.jpg",
@@ -696,7 +696,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P97.jpg",
@@ -707,7 +707,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P98.jpg",
@@ -718,7 +718,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P99.jpg",
@@ -729,7 +729,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P100.jpg",
@@ -740,7 +740,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P102.jpg",
@@ -751,7 +751,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BALCONI",
     category: "SNACK DOLCE",
     effectivePrice: 0.285,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P103.jpg",
@@ -762,7 +762,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BALCONI",
     category: "SNACK DOLCE",
     effectivePrice: 0.285,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P104.png",
@@ -773,7 +773,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 3.19,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P109.jpg",
@@ -784,7 +784,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 1.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P110.jpg",
@@ -795,7 +795,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 5.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P111.jpg",
@@ -806,7 +806,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 5.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P112.jpg",
@@ -817,7 +817,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DUREX",
     category: "PARA FARMACIA",
     effectivePrice: 7.79,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P113.jpg",
@@ -828,7 +828,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DUREX",
     category: "PARA FARMACIA",
     effectivePrice: 6.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P114.jpg",
@@ -839,7 +839,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DUREX",
     category: "PARA FARMACIA",
     effectivePrice: 7.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P115.jpg",
@@ -850,7 +850,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MUCHACHO",
     category: "PARA FARMACIA",
     effectivePrice: 0.79,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P116.jpg",
@@ -861,7 +861,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "PARA FARMACIA",
     effectivePrice: 2.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P117.jpg",
@@ -872,7 +872,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GULLÓN",
     category: "SNACK DOLCE",
     effectivePrice: 0.599,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P119.jpg",
@@ -883,7 +883,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 13.44,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P120.jpg",
@@ -894,7 +894,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 13.44,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P121.jpg",
@@ -905,7 +905,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 13.44,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P122.jpg",
@@ -916,7 +916,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 10.95,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P125.jpg",
@@ -927,7 +927,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FRIZZY",
     category: "SNACK DOLCE",
     effectivePrice: 17.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P126.jpg",
@@ -938,7 +938,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FRIZZY",
     category: "SNACK DOLCE",
     effectivePrice: 17.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P127.jpg",
@@ -949,7 +949,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FRIZZY",
     category: "SNACK DOLCE",
     effectivePrice: 17.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P128.jpg",
@@ -960,7 +960,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 15.68,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P129.png",
@@ -971,7 +971,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 3.79,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P131.jpg",
@@ -982,7 +982,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 5.199,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P132.jpg",
@@ -993,7 +993,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 5.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P133.jpg",
@@ -1004,7 +1004,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 3.85,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P134.jpg",
@@ -1015,7 +1015,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 12.4,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P135.jpg",
@@ -1026,7 +1026,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FLO",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 58,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P136.jpg",
@@ -1037,7 +1037,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ERICLEA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 1.33,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P137.png",
@@ -1048,7 +1048,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "ACCENDINI",
     effectivePrice: 12.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P138.jpg",
@@ -1059,7 +1059,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CLIPPER",
     category: "ACCENDINI",
     effectivePrice: 31.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P139.jpg",
@@ -1070,7 +1070,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "ACCENDINI",
     effectivePrice: 6.3,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P140.jpg",
@@ -1081,7 +1081,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BIC",
     category: "ACCENDINI",
     effectivePrice: 28,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P141.jpg",
@@ -1092,7 +1092,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BIC",
     category: "ACCENDINI",
     effectivePrice: 29.95,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P142.jpg",
@@ -1103,7 +1103,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P150.jpg",
@@ -1114,7 +1114,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.14,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P151.jpg",
@@ -1125,7 +1125,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P152.jpg",
@@ -1136,7 +1136,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P154.jpg",
@@ -1147,7 +1147,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P155.jpg",
@@ -1158,7 +1158,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 2.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P156.jpg",
@@ -1169,7 +1169,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "LAVAZZA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 14.15,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P158.png",
@@ -1180,7 +1180,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "LAVAZZA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 23.6,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P159.jpg",
@@ -1191,7 +1191,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BARILLA",
     category: "SNACK SALATO",
     effectivePrice: 0.335,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P161.jpg",
@@ -1279,7 +1279,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ZORR",
     category: "ACCENDINI",
     effectivePrice: 1.15,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P180.jpg",
@@ -1290,7 +1290,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P183.jpg",
@@ -1301,7 +1301,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P185.jpg",
@@ -1312,7 +1312,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P186.jpg",
@@ -1323,7 +1323,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P188.jpg",
@@ -1334,7 +1334,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P189.jpg",
@@ -1345,7 +1345,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P191.jpg",
@@ -1356,7 +1356,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P192.jpg",
@@ -1367,7 +1367,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P194.jpg",
@@ -1378,7 +1378,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P195.jpg",
@@ -1389,7 +1389,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 1.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P199.jpg",
@@ -1400,7 +1400,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P200.jpg",
@@ -1411,7 +1411,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 1.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P201.jpg",
@@ -1422,7 +1422,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P202.jpg",
@@ -1433,7 +1433,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P203.jpg",
@@ -1444,7 +1444,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P204.jpg",
@@ -1455,7 +1455,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 6.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P205.jpg",
@@ -1466,7 +1466,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P211.jpg",
@@ -1477,7 +1477,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P212.jpg",
@@ -1488,7 +1488,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P213.png",
@@ -1499,7 +1499,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P214.jpg",
@@ -1510,7 +1510,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P215.jpg",
@@ -1521,7 +1521,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P216.jpg",
@@ -1532,7 +1532,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P217.jpg",
@@ -1543,7 +1543,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P218.png",
@@ -1554,7 +1554,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P219.jpg",
@@ -1565,7 +1565,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P220.png",
@@ -1576,7 +1576,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P221.jpg",
@@ -1587,7 +1587,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GIZEH",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P222.jpg",
@@ -1598,7 +1598,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GIZEH",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P223.jpg",
@@ -1609,7 +1609,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P224.jpg",
@@ -1620,7 +1620,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P225.jpg",
@@ -1631,7 +1631,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P226.jpg",
@@ -1642,7 +1642,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P227.jpg",
@@ -1653,7 +1653,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P228.jpg",
@@ -1664,7 +1664,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P229.jpg",
@@ -1675,7 +1675,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P230.jpg",
@@ -1686,7 +1686,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P231.jpg",
@@ -1697,7 +1697,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P232.jpg",
@@ -1708,7 +1708,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P233.jpg",
@@ -1719,7 +1719,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P234.jpg",
@@ -1730,7 +1730,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SMOKING",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P235.jpg",
@@ -1741,7 +1741,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P236.jpg",
@@ -1752,7 +1752,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MOVIDA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P237.jpg",
@@ -1763,7 +1763,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MOVIDA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P238.jpg",
@@ -1774,7 +1774,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MOVIDA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P239.jpg",
@@ -1785,7 +1785,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MOVIDA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P240.jpg",
@@ -1796,7 +1796,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P241.jpg",
@@ -1807,7 +1807,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P242.jpg",
@@ -1818,7 +1818,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P243.jpg",
@@ -1829,7 +1829,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P244.jpg",
@@ -1840,7 +1840,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P245.jpg",
@@ -1851,7 +1851,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P246.jpg",
@@ -1862,7 +1862,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P247.jpg",
@@ -1873,7 +1873,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RIZLA",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P248.jpg",
@@ -1884,7 +1884,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAVID ROSS",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P250.jpg",
@@ -1895,7 +1895,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAVID ROSS",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P251.jpg",
@@ -1906,7 +1906,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAVID ROSS",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P252.jpg",
@@ -1917,7 +1917,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 2.19,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P253.png",
@@ -1928,7 +1928,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 2.19,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P254.png",
@@ -1939,7 +1939,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 2.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P255.jpg",
@@ -1950,7 +1950,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 2.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P256.jpg",
@@ -1961,7 +1961,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 2.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P257.jpg",
@@ -1972,7 +1972,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "KODAK",
     category: "PILE",
     effectivePrice: 0.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P258.jpg",
@@ -1983,7 +1983,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "KODAK",
     category: "PILE",
     effectivePrice: 0.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P259.jpg",
@@ -1994,7 +1994,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 18.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P260.jpg",
@@ -2005,7 +2005,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P273.jpg",
@@ -2016,7 +2016,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P280.jpg",
@@ -2027,7 +2027,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P281.jpg",
@@ -2038,7 +2038,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 18.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P282.jpg",
@@ -2049,7 +2049,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 18.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P283.jpg",
@@ -2060,7 +2060,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 20.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P284.jpg",
@@ -2071,7 +2071,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 10,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P285.jpg",
@@ -2082,7 +2082,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 16.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P287.jpg",
@@ -2093,7 +2093,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GILLETTE",
     category: "PARA FARMACIA",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P288.jpg",
@@ -2104,7 +2104,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BIC",
     category: "CARTOLERIA",
     effectivePrice: 0.24,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P289.jpg",
@@ -2115,7 +2115,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BIC",
     category: "CARTOLERIA",
     effectivePrice: 0.24,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P290.jpg",
@@ -2126,7 +2126,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P291.jpg",
@@ -2137,7 +2137,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P292.jpg",
@@ -2148,7 +2148,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P293.jpg",
@@ -2159,7 +2159,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P294.jpg",
@@ -2170,7 +2170,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.56,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P295.jpg",
@@ -2181,7 +2181,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DURACELL",
     category: "PILE",
     effectivePrice: 1.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P296.jpg",
@@ -2192,7 +2192,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P297.jpg",
@@ -2203,7 +2203,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P298.jpg",
@@ -2214,7 +2214,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.6,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P299.jpg",
@@ -2225,7 +2225,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 3.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P300.jpg",
@@ -2236,7 +2236,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P301.jpg",
@@ -2247,7 +2247,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 2.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P302.jpg",
@@ -2258,7 +2258,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.74,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P304.jpg",
@@ -2269,7 +2269,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PATTEX",
     category: "CARTOLERIA",
     effectivePrice: 2.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P305.jpg",
@@ -2280,7 +2280,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "3M",
     category: "CARTOLERIA",
     effectivePrice: 3.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P306.jpg",
@@ -2291,7 +2291,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P307.png",
@@ -2302,7 +2302,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P308.jpg",
@@ -2313,7 +2313,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P309.png",
@@ -2324,7 +2324,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "ACCENDINI",
     effectivePrice: 21,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P310.png",
@@ -2335,7 +2335,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.275,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P311.jpg",
@@ -2346,7 +2346,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P312.jpg",
@@ -2357,7 +2357,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.62,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P313.jpg",
@@ -2368,7 +2368,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 2.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P314.jpg",
@@ -2379,7 +2379,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P315.jpg",
@@ -2390,7 +2390,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 8.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P316.jpg",
@@ -2401,7 +2401,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P317.jpg",
@@ -2412,7 +2412,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BIC",
     category: "CARTOLERIA",
     effectivePrice: 6.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P318.jpg",
@@ -2423,7 +2423,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P319.jpg",
@@ -2434,7 +2434,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P320.jpg",
@@ -2445,7 +2445,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P321.jpg",
@@ -2456,7 +2456,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P322.jpg",
@@ -2467,7 +2467,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P323.jpg",
@@ -2478,7 +2478,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CARIOCA",
     category: "CARTOLERIA",
     effectivePrice: 9.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P324.jpg",
@@ -2489,7 +2489,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 9.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P325.jpg",
@@ -2500,7 +2500,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 10.8,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P326.jpg",
@@ -2511,7 +2511,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SACBOLL",
     category: "CARTOLERIA",
     effectivePrice: 4.2,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P327.png",
@@ -2522,7 +2522,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SACBOLL",
     category: "CARTOLERIA",
     effectivePrice: 3.4,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P328.png",
@@ -2533,7 +2533,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SACBOLL",
     category: "CARTOLERIA",
     effectivePrice: 1.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P329.png",
@@ -2544,7 +2544,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SACBOLL",
     category: "CARTOLERIA",
     effectivePrice: 1.45,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P330.png",
@@ -2555,7 +2555,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SACBOLL",
     category: "CARTOLERIA",
     effectivePrice: 1.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P331.png",
@@ -2566,7 +2566,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 0.79,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P332.jpg",
@@ -2577,7 +2577,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P333.jpg",
@@ -2588,7 +2588,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P334.jpg",
@@ -2599,7 +2599,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ZORR",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P335.jpg",
@@ -2610,7 +2610,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ZORR",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P336.jpg",
@@ -2621,7 +2621,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "OCB",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P337.jpg",
@@ -2632,7 +2632,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTE DA GIOCO",
     effectivePrice: 4.65,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P338.jpg",
@@ -2643,7 +2643,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTE DA GIOCO",
     effectivePrice: 10.88,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P339.jpg",
@@ -2654,7 +2654,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTE DA GIOCO",
     effectivePrice: 4.85,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P341.jpg",
@@ -2665,7 +2665,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTE DA GIOCO",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P342.jpg",
@@ -2676,7 +2676,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTE DA GIOCO",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P343.jpg",
@@ -2687,7 +2687,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAL NEGRO",
     category: "CARTE DA GIOCO",
     effectivePrice: 8.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P344.jpg",
@@ -2698,7 +2698,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAL NEGRO",
     category: "CARTE DA GIOCO",
     effectivePrice: 9.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P345.jpg",
@@ -2709,7 +2709,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "GAS-FIAMMIFERI",
     effectivePrice: 0.61,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P346.jpg",
@@ -2720,7 +2720,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FLAMINAIRE",
     category: "GAS-FIAMMIFERI",
     effectivePrice: 0.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P347.jpg",
@@ -2731,7 +2731,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "GAS-FIAMMIFERI",
     effectivePrice: 0.52,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P348.jpg",
@@ -2742,7 +2742,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ZORR",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 2,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P349.jpg",
@@ -2753,7 +2753,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 2,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P350.jpg",
@@ -2775,7 +2775,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 5.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P352.jpg",
@@ -2786,7 +2786,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 3.45,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P353.jpg",
@@ -2797,7 +2797,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTOLERIA",
     effectivePrice: 19.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P354.jpg",
@@ -2808,7 +2808,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.53,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P356.jpg",
@@ -2819,7 +2819,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P358.png",
@@ -2830,7 +2830,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CLIPPER",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P359.jpg",
@@ -2841,7 +2841,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CLIPPER",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P360.jpg",
@@ -2852,7 +2852,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CLIPPER",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P361.jpg",
@@ -2863,7 +2863,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARTINE FILTRI TUBI",
     effectivePrice: 1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P362.jpg",
@@ -2896,7 +2896,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P385.png",
@@ -2907,7 +2907,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.265,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P386.png",
@@ -2929,7 +2929,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P388.jpg",
@@ -2940,7 +2940,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 13.53,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P389.jpg",
@@ -2951,7 +2951,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 5.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P404.png",
@@ -2962,7 +2962,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P405.png",
@@ -2973,7 +2973,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P406.png",
@@ -2984,7 +2984,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P407.png",
@@ -2995,7 +2995,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P408.png",
@@ -3006,7 +3006,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 6.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P410.png",
@@ -3017,7 +3017,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P414.jpg",
@@ -3028,7 +3028,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.39,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P415.jpg",
@@ -3039,7 +3039,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P416.png",
@@ -3050,7 +3050,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "HARIBO",
     category: "CARAMELLE",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P424.jpg",
@@ -3061,7 +3061,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "HARIBO",
     category: "CARAMELLE",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P425.jpg",
@@ -3072,7 +3072,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.44,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P426.jpg",
@@ -3083,7 +3083,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 5.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P430.png",
@@ -3094,7 +3094,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P431.png",
@@ -3105,7 +3105,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P433.png",
@@ -3116,7 +3116,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P434.png",
@@ -3127,7 +3127,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P435.png",
@@ -3138,7 +3138,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P438.png",
@@ -3149,7 +3149,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.32,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P440.jpg",
@@ -3160,7 +3160,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SCOTTI",
     category: "SNACK DOLCE",
     effectivePrice: 0.37,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P449.png",
@@ -3171,7 +3171,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SCOTTI",
     category: "SNACK DOLCE",
     effectivePrice: 0.37,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P450.png",
@@ -3182,7 +3182,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SCOTTI",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P451.png",
@@ -3193,7 +3193,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 13.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P453.jpg",
@@ -3204,7 +3204,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "MR BROWN",
     category: "SNACK DOLCE",
     effectivePrice: 0.545,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P457.png",
@@ -3215,7 +3215,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "ORO CIOK",
     category: "SNACK DOLCE",
     effectivePrice: 0.27,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P461.jpg",
@@ -3226,7 +3226,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "FRIZZY",
     category: "CARAMELLE",
     effectivePrice: 0.37,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P463.png",
@@ -3237,7 +3237,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK DOLCE",
     effectivePrice: 0.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P467.png",
@@ -3248,7 +3248,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MR BROWN",
     category: "SNACK DOLCE",
     effectivePrice: 0.545,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P468.png",
@@ -3259,7 +3259,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "DUREX",
     category: "PARA FARMACIA",
     effectivePrice: 1.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P469.png",
@@ -3270,7 +3270,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "CARAMELLE",
     effectivePrice: 0.37,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P470.jpg",
@@ -3281,7 +3281,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "ACCENDINI",
     effectivePrice: 0.75,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P472.jpg",
@@ -3292,7 +3292,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "KIMBO",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 17.12,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P475.png",
@@ -3303,7 +3303,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.559,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P476.png",
@@ -3314,7 +3314,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.76,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P484.png",
@@ -3325,7 +3325,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P492.png",
@@ -3336,7 +3336,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P493.png",
@@ -3347,7 +3347,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P494.png",
@@ -3358,7 +3358,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P495.png",
@@ -3369,7 +3369,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.399,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P496.jpg",
@@ -3380,7 +3380,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P497.jpg",
@@ -3391,7 +3391,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P499.jpg",
@@ -3402,7 +3402,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P500.jpg",
@@ -3413,7 +3413,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P501.jpg",
@@ -3424,7 +3424,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P503.jpg",
@@ -3435,7 +3435,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.399,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P505.jpg",
@@ -3446,7 +3446,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 6.05,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P510.jpg",
@@ -3457,7 +3457,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 1.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P511.jpg",
@@ -3468,7 +3468,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.31,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P515.jpg",
@@ -3479,7 +3479,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "HARIBO",
     category: "CARAMELLE",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P516.jpg",
@@ -3490,7 +3490,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P517.jpg",
@@ -3501,7 +3501,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P520.jpg",
@@ -3512,7 +3512,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 1.04,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P521.jpg",
@@ -3523,7 +3523,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.699,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P522.jpg",
@@ -3534,7 +3534,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.699,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P524.jpg",
@@ -3545,7 +3545,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P526.jpg",
@@ -3556,7 +3556,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 1.24,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P527.jpg",
@@ -3567,7 +3567,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P529.jpg",
@@ -3578,7 +3578,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P530.jpg",
@@ -3589,7 +3589,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BUM BUM",
     category: "BEVANDE",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P531.jpg",
@@ -3600,7 +3600,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 6.7,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P532.jpg",
@@ -3611,7 +3611,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P533.jpg",
@@ -3622,7 +3622,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P534.jpg",
@@ -3633,7 +3633,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "BEVANDE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P535.jpg",
@@ -3644,7 +3644,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "BEVANDE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P536.jpg",
@@ -3655,7 +3655,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BUM BUM",
     category: "BEVANDE",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P537.jpg",
@@ -3666,7 +3666,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.575,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P538.jpg",
@@ -3677,7 +3677,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.61,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P539.jpg",
@@ -3688,7 +3688,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.61,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P540.png",
@@ -3699,7 +3699,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.61,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P541.jpg",
@@ -3710,7 +3710,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.275,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P542.jpg",
@@ -3732,7 +3732,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "CONTROL",
     category: "PARA FARMACIA",
     effectivePrice: 6.57,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P544.jpg",
@@ -3743,7 +3743,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "CARAMELLE",
     effectivePrice: 1.05,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P546.jpg",
@@ -3754,7 +3754,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 8.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P548.jpg",
@@ -3765,7 +3765,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P551.jpg",
@@ -3776,7 +3776,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 10.16,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P552.jpg",
@@ -3787,7 +3787,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P553.jpg",
@@ -3798,7 +3798,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 10.16,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P554.jpg",
@@ -3809,7 +3809,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P555.jpg",
@@ -3820,7 +3820,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 10.16,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P556.jpg",
@@ -3831,7 +3831,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 10.16,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P557.jpg",
@@ -3842,7 +3842,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 10.16,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P558.jpg",
@@ -3853,7 +3853,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P559.jpg",
@@ -3864,7 +3864,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P560.jpg",
@@ -3875,7 +3875,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P561.jpg",
@@ -3886,7 +3886,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P562.jpg",
@@ -3897,7 +3897,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P563.jpg",
@@ -3908,7 +3908,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P564.jpg",
@@ -3919,7 +3919,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 7.63,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P565.jpg",
@@ -3930,7 +3930,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.43,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P566.jpg",
@@ -3941,7 +3941,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "PARMALAT",
     category: "BEVANDE",
     effectivePrice: 0.43,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P567.jpg",
@@ -3952,7 +3952,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 24.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P568.jpg",
@@ -3963,7 +3963,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 24.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P569.jpg",
@@ -3974,7 +3974,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 15.92,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P570.jpg",
@@ -3985,7 +3985,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 7.1,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P571.jpg",
@@ -3996,7 +3996,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GOLEADOR",
     category: "CARAMELLE",
     effectivePrice: 6.88,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P572.jpg",
@@ -4007,7 +4007,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "GOLEADOR",
     category: "CARAMELLE",
     effectivePrice: 11.7,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P573.jpg",
@@ -4018,7 +4018,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P574.jpg",
@@ -4029,7 +4029,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P575.jpg",
@@ -4040,7 +4040,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 1.22,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P576.jpg",
@@ -4051,7 +4051,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P577.png",
@@ -4062,7 +4062,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.899,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P578.png",
@@ -4073,7 +4073,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.328,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P579.jpg",
@@ -4084,7 +4084,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 9.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P580.jpg",
@@ -4095,7 +4095,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 9.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P581.jpg",
@@ -4106,7 +4106,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 9.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P582.jpg",
@@ -4117,7 +4117,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAMEL",
     category: "CARAMELLE",
     effectivePrice: 0.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P583.jpg",
@@ -4128,7 +4128,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAMEL",
     category: "CARAMELLE",
     effectivePrice: 0.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P584.jpg",
@@ -4139,7 +4139,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "CARAMELLE",
     effectivePrice: 18.31,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P585.jpg",
@@ -4150,7 +4150,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "CARAMELLE",
     effectivePrice: 18.31,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P586.jpg",
@@ -4161,7 +4161,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "FALCONE",
     category: "SNACK DOLCE",
     effectivePrice: 0.275,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P589.jpg",
@@ -4172,7 +4172,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 24.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P590.jpg",
@@ -4183,7 +4183,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "HARIBO",
     category: "CARAMELLE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P591.jpg",
@@ -4194,7 +4194,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "CARAMELLE",
     effectivePrice: 0.82,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P592.jpg",
@@ -4205,7 +4205,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 1.21,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P593.jpg",
@@ -4227,7 +4227,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAMEL",
     category: "CARAMELLE",
     effectivePrice: 0.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P597.png",
@@ -4238,7 +4238,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 0.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P598.jpg",
@@ -4249,7 +4249,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 17.95,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P600.jpg",
@@ -4260,7 +4260,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P601.jpg",
@@ -4271,7 +4271,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.549,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P603.jpg",
@@ -4282,7 +4282,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P604.jpg",
@@ -4293,7 +4293,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P605.jpg",
@@ -4304,7 +4304,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P606.jpg",
@@ -4315,7 +4315,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BALCONI",
     category: "SNACK DOLCE",
     effectivePrice: 0.285,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P607.jpg",
@@ -4326,7 +4326,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BALCONI",
     category: "SNACK DOLCE",
     effectivePrice: 0.285,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P608.jpg",
@@ -4337,7 +4337,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BALCONI",
     category: "SNACK DOLCE",
     effectivePrice: 0.285,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P609.jpg",
@@ -4348,7 +4348,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.19,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P610.jpg",
@@ -4359,7 +4359,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P611.jpg",
@@ -4370,7 +4370,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 10.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P612.jpg",
@@ -4381,7 +4381,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.73,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P613.jpg",
@@ -4392,7 +4392,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.73,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P614.jpg",
@@ -4403,7 +4403,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.73,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P615.png",
@@ -4414,7 +4414,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 0.88,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P616.jpg",
@@ -4425,7 +4425,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 1.21,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P617.jpg",
@@ -4436,7 +4436,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P618.jpg",
@@ -4447,7 +4447,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P619.jpg",
@@ -4458,7 +4458,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "SNACK DOLCE",
     effectivePrice: 0.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P620.png",
@@ -4480,7 +4480,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BARILLA",
     category: "SNACK DOLCE",
     effectivePrice: 0.41,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P623.jpg",
@@ -4491,7 +4491,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "KELLOGG",
     category: "SNACK SALATO",
     effectivePrice: 1.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P624.jpg",
@@ -4502,7 +4502,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "KELLOGG",
     category: "SNACK SALATO",
     effectivePrice: 1.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P625.jpg",
@@ -4513,7 +4513,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "KELLOGG",
     category: "SNACK SALATO",
     effectivePrice: 1.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P626.jpg",
@@ -4535,7 +4535,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P629.jpg",
@@ -4546,7 +4546,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BOTAK",
     category: "SNACK DOLCE",
     effectivePrice: 0.79,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P630.jpg",
@@ -4557,7 +4557,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "HARIBO",
     category: "SNACK SALATO",
     effectivePrice: 0.38,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P631.png",
@@ -4568,7 +4568,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 24.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P632.jpg",
@@ -4579,7 +4579,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "LOTUS",
     category: "SNACK DOLCE",
     effectivePrice: 0.55,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P634.png",
@@ -4590,7 +4590,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 30.61,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P635.jpg",
@@ -4601,7 +4601,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "SNACK DOLCE",
     effectivePrice: 24.48,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P636.jpg",
@@ -4623,7 +4623,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.255,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P638.jpg",
@@ -4634,7 +4634,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "DAMEL",
     category: "CARAMELLE",
     effectivePrice: 0.69,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P639.jpg",
@@ -4645,7 +4645,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P640.jpg",
@@ -4667,7 +4667,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 14.82,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P642.jpg",
@@ -4678,7 +4678,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TROLLI",
     category: "CARAMELLE",
     effectivePrice: 8.89,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P643.jpg",
@@ -4689,7 +4689,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P644.jpg",
@@ -4700,7 +4700,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P645.jpg",
@@ -4711,7 +4711,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P646.jpg",
@@ -4722,7 +4722,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.295,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P647.jpg",
@@ -4733,7 +4733,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "PERFETTI VAN MELLE",
     category: "CARAMELLE",
     effectivePrice: 25.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P648.jpg",
@@ -4744,7 +4744,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 19.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P649.jpg",
@@ -4755,7 +4755,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 19.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P650.jpg",
@@ -4766,7 +4766,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CARAMELLE",
     effectivePrice: 6.88,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P651.jpg",
@@ -4777,7 +4777,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P652.png",
@@ -4788,7 +4788,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.36,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P653.jpg",
@@ -4799,7 +4799,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P654.jpg",
@@ -4810,7 +4810,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "RISTORA",
     category: "SOLUBILI & ACCESSORI",
     effectivePrice: 8.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P655.jpg",
@@ -4821,7 +4821,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MARS",
     category: "SNACK DOLCE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P656.jpg",
@@ -4832,7 +4832,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 11.9,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P657.jpg",
@@ -4843,7 +4843,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.35,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P658.jpg",
@@ -4854,7 +4854,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 3.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P659.jpg",
@@ -4865,7 +4865,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 3.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P660.jpg",
@@ -4876,7 +4876,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P661.jpg",
@@ -4887,7 +4887,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.49,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P662.jpg",
@@ -4898,7 +4898,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "TEKMEE",
     category: "CAVI TELEFONIA",
     effectivePrice: 3.25,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P663.jpg",
@@ -4909,7 +4909,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.29,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P664.jpg",
@@ -4920,7 +4920,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 2.09,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P665.jpg",
@@ -4931,7 +4931,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 1.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P666.jpg",
@@ -4942,7 +4942,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 1.99,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P667.jpg",
@@ -4953,7 +4953,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "CAVI TELEFONIA",
     effectivePrice: 3.5,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P668.jpg",
@@ -4964,7 +4964,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.23,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P669.jpg",
@@ -4975,7 +4975,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.27,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P670.jpg",
@@ -4986,7 +4986,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "MONDELEZ",
     category: "SNACK DOLCE",
     effectivePrice: 0.37,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P671.jpg",
@@ -4997,7 +4997,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "BUM BUM",
     category: "BEVANDE",
     effectivePrice: 0.42,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P672.jpg",
@@ -5008,7 +5008,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK SALATO",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P673.jpg",
@@ -5019,7 +5019,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "BARILLA",
     category: "SNACK SALATO",
     effectivePrice: 0.48,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P674.jpg",
@@ -5030,7 +5030,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "NESTLÉ",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P675.jpg",
@@ -5041,7 +5041,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "SNACK DOLCE",
     effectivePrice: 0.24,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P676.jpg",
@@ -5052,7 +5052,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "YOO-HOO",
     category: "SNACK DOLCE",
     effectivePrice: 0.499,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P677.jpg",
@@ -5063,7 +5063,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: false,
-    brand: "FERRERO",
+    brand: "SAN CARLO",
     category: "SNACK SALATO",
     effectivePrice: 0.46,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P678.png",
@@ -5074,7 +5074,7 @@ const items: Prisma.ItemCreateWithoutTenantInput[] = [
   },
   {
     available: true,
-    brand: "FERRERO",
+    brand: "sconosciuto",
     category: "BEVANDE",
     effectivePrice: 0.59,
     imageUrl: "https://giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com/P679.jpg",
