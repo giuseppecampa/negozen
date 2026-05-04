@@ -30,7 +30,7 @@ export default async function () {
   const valorizedBrands = brands.filter(Boolean)
   return (
     <div className="mx-auto flex w-4xl max-w-full flex-col items-center gap-10 p-3 pt-10">
-      <Heading as="h1" variant="display">
+      <Heading as="h1" className="text-center" variant="display">
         {t("welcome", { name: tenant.name })}
       </Heading>
       <TenantLink
@@ -64,6 +64,11 @@ export default async function () {
           </TenantLink>
         </section>
       )}
+      <section className="relative flex w-full flex-col gap-5">
+        <Separator />
+        <Heading as="h2">{t("info")}</Heading>
+        <TenantProfile tenant={tenant} />
+      </section>
       {valorizedCategories.length > 0 && (
         <section className="relative flex w-full flex-col gap-5">
           <Separator />
@@ -71,7 +76,10 @@ export default async function () {
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
             {valorizedCategories.map((category) => (
               <TenantLink
-                className={cn(buttonVariants({ size: "lg" }), "h-20 rounded-xl")}
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "bg-card rounded-xl text-center whitespace-break-spaces"
+                )}
                 href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify([{ id: "category", value: [category] }]))}`}
                 key={category}
               >
@@ -88,7 +96,10 @@ export default async function () {
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
             {valorizedBrands.map((brand) => (
               <TenantLink
-                className={cn(buttonVariants({ size: "lg" }), "h-20 rounded-xl")}
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "bg-card rounded-xl text-center whitespace-break-spaces"
+                )}
                 href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify([{ id: "brand", value: [brand] }]))}`}
                 key={brand}
               >
@@ -98,11 +109,6 @@ export default async function () {
           </div>
         </section>
       )}
-      <section className="relative flex w-full flex-col gap-5">
-        <Separator />
-        <Heading as="h2">{t("info")}</Heading>
-        <TenantProfile tenant={tenant} />
-      </section>
     </div>
   )
 }
