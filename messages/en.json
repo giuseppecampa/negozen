@@ -467,7 +467,7 @@
         "imageRequired": "Select an image.",
         "name": "Name",
         "packagingSize": "Pieces per package",
-        "price": "Price",
+        "price": "Unit price",
         "updateDescription": "Here you can update the selected item.",
         "updateSubmit": "Update item",
         "updateTitle": "Update item",
@@ -532,7 +532,7 @@
           "min": "At least 1 piece"
         },
         "price": {
-          "required": "Enter the price of the item"
+          "required": "Enter the unit price of the item"
         },
         "quantity": {
           "integer": "Quantity must be an integer",

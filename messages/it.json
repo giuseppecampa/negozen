@@ -467,7 +467,7 @@
         "imageRequired": "Seleziona un’immagine.",
         "name": "Nome",
         "packagingSize": "Pezzi per confezione",
-        "price": "Prezzo",
+        "price": "Prezzo unitario",
         "updateDescription": "Qui puoi aggiornare l’articolo selezionato.",
         "updateSubmit": "Aggiorna articolo",
         "updateTitle": "Aggiorna articolo",
@@ -532,7 +532,7 @@
           "min": "Almeno 1 pezzo"
         },
         "price": {
-          "required": "Digita il prezzo dell’articolo"
+          "required": "Digita il prezzo unitario dell’articolo"
         },
         "quantity": {
           "integer": "La quantità deve essere un numero intero",

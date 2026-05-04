@@ -46,7 +46,13 @@ export async function createOrderFromCart() {
     safeNumber(unitPrice) * quantity * (1 + safeNumber(vat) / 100)
 
   const total = orderableItems.reduce(
-    (acc, i) => acc + lineGross(safeNumber(i.item.effectivePrice), i.quantity, i.item.vat ?? null),
+    (acc, i) =>
+      acc +
+      lineGross(
+        safeNumber(i.item.effectivePrice) * i.item.packagingSize,
+        i.quantity,
+        i.item.vat ?? null
+      ),
     0
   )
 
@@ -56,7 +62,8 @@ export async function createOrderFromCart() {
         data: {
           items: {
             create: orderableItems.map((cartItem) => {
-              const unitPrice = safeNumber(cartItem.item.effectivePrice)
+              const unitPrice =
+                safeNumber(cartItem.item.effectivePrice) * cartItem.item.packagingSize
               const vat = cartItem.item.vat
               return {
                 imageUrl: cartItem.item.imageUrl,

@@ -42,6 +42,7 @@ export default function ({ isTenantMember, items }: Props) {
       item.available
         ? acc +
           (item.effectivePrice ?? 0) *
+            item.packagingSize *
             (quantityById.get(item.id) ?? 0) *
             (1 + safeNumber(item.vat) / 100)
         : acc,

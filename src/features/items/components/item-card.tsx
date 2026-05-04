@@ -294,15 +294,14 @@ function ItemCard(props: ItemCardProps) {
                 count: item.packagingSize,
                 priced: item.effectivePrice ? "yes" : "no",
                 unit: (chunks) => <Text as="span">{chunks}</Text>,
-                unitPrice: item.effectivePrice
-                  ? formatAmount(item.effectivePrice / item.packagingSize, 2)
-                  : "",
+                unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
               })}
             </Badge>
           )}
           <ItemPriceTag
             discount={item.discount}
             effectivePrice={item.effectivePrice}
+            packagingSize={item.packagingSize}
             price={item.price}
             vat={item.vat}
           />

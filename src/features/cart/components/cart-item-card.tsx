@@ -38,6 +38,7 @@ function CartItemCard({ item }: { item: Item }) {
         <CardContent className="flex-1 p-1.5 lg:p-2">
           <ItemFinalPriceTag
             effectivePrice={item.effectivePrice}
+            packagingSize={item.packagingSize}
             quantity={quantity}
             vat={item.vat}
           />

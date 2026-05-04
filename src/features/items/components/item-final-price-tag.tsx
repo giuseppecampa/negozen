@@ -6,18 +6,25 @@ import { safeNumber } from "@/utils/safety.utils"
 
 type ItemFinalPriceTagProps = {
   effectivePrice: number | null
+  packagingSize?: number | null
   quantity: number
   vat: number | null
 }
 
-function ItemFinalPriceTag({ effectivePrice, quantity, vat }: ItemFinalPriceTagProps) {
-  const subtotal = effectivePrice ? effectivePrice * quantity * (1 + safeNumber(vat) / 100) : null
+function ItemFinalPriceTag({
+  effectivePrice,
+  packagingSize,
+  quantity,
+  vat,
+}: ItemFinalPriceTagProps) {
+  const lineUnitPrice = effectivePrice ? effectivePrice * safeNumber(packagingSize, 1) : null
+  const subtotal = lineUnitPrice ? lineUnitPrice * quantity * (1 + safeNumber(vat) / 100) : null
 
-  if (effectivePrice && subtotal) {
+  if (lineUnitPrice && subtotal) {
     return (
       <div className="ml-auto flex flex-col items-end gap-1">
         <Text className="text-right" tone="muted" variant="helper">
-          {`${quantity} × ${formatAmount(effectivePrice, 2)}€`}
+          {`${quantity} × ${formatAmount(lineUnitPrice, 2)}€`}
           {vat && (
             <Text as="span" className="font-medium" tone="muted">
               {` +${formatAmount(vat, 0)}% iva`}

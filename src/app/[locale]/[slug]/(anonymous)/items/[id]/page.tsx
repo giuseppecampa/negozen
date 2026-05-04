@@ -53,6 +53,7 @@ export default async function ({ params }: PageProps) {
               className="mt-auto p-1.5"
               discount={item.discount}
               effectivePrice={item.effectivePrice}
+              packagingSize={item.packagingSize}
               price={item.price}
               size="lg"
               vat={item.vat}

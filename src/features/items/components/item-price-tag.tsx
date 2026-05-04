@@ -6,6 +6,7 @@ type ItemPriceTagProps = {
   className?: string
   discount: null | number
   effectivePrice: null | number
+  packagingSize: number
   price: null | number
   size?: "lg" | "sm"
   vat: null | number
@@ -15,11 +16,14 @@ function ItemPriceTag({
   className,
   discount,
   effectivePrice,
+  packagingSize,
   price,
   size = "sm",
   vat,
 }: ItemPriceTagProps) {
   if (price && effectivePrice) {
+    const packagePrice = price * packagingSize
+    const packageEffectivePrice = effectivePrice * packagingSize
     const textVariants = {
       lg: { effectivePrice: "lead", oldPrice: "lead", vat: "helper" },
       sm: { effectivePrice: "body", oldPrice: "helper", vat: "info" },
@@ -28,7 +32,7 @@ function ItemPriceTag({
     return (
       <div className={cn("flex items-baseline justify-between gap-2", className)}>
         <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
-          {discount ? `${formatAmount(price, 2)}€` : ""}
+          {discount ? `${formatAmount(packagePrice, 2)}€` : ""}
         </Text>
         <div
           className={cn("flex flex-col items-end", {
@@ -39,7 +43,7 @@ function ItemPriceTag({
           <Text
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
-          >{`${formatAmount(effectivePrice, 2)}€`}</Text>
+          >{`${formatAmount(packageEffectivePrice, 2)}€`}</Text>
           {vat && (
             <Text
               className="text-highlighted leading-none font-medium"
