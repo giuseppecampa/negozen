@@ -96,6 +96,7 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
                 onFocus={(e) => {
                   const end = e.target.value.length
                   e.target.setSelectionRange(end, end)
+                  e.target.scrollIntoView({ behavior: "smooth", block: "center" })
                 }}
                 required
               />
