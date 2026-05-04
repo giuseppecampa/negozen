@@ -48,7 +48,7 @@ function AppNavigatorLink({ adminNavigatorBadges, isSelected, link }: AppNavigat
     <TenantLink
       className={cn(
         buttonVariants({ size: "icon", variant: isSelected ? "default" : "ghost" }),
-        "text-background hover:bg-background hover:text-foreground min-w-9 rounded-full duration-300 md:w-auto md:px-3 [&_svg:not([class*='size-'])]:size-5",
+        "text-background hover:bg-background hover:text-foreground min-w-9 rounded-full duration-300 sm:w-auto sm:px-3 [&_svg:not([class*='size-'])]:size-5",
         isSelected && "bg-background text-foreground",
         link.classNameLink
       )}
@@ -61,7 +61,7 @@ function AppNavigatorLink({ adminNavigatorBadges, isSelected, link }: AppNavigat
       ) : (
         <AppNavigatorLinkBadge count={badgeCount}>{link.icon}</AppNavigatorLinkBadge>
       )}
-      <Text as="span" className={cn("hidden md:block", link.classNameLabel)}>
+      <Text as="span" className={cn("hidden sm:block", link.classNameLabel)}>
         {link.label}
       </Text>
     </TenantLink>
