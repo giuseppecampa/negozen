@@ -1,6 +1,6 @@
 "use client"
 
-import { ListFilter, X } from "lucide-react"
+import { ArrowRight, Ban, ListFilter, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 
@@ -129,17 +129,25 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
         <DrawerFooter>
           {numberOfAppliedFilters > 0 && (
             <DrawerClose asChild>
-              <Button onClick={() => setSearchParams(null)} variant="outline">
+              <Button
+                className="justify-between"
+                onClick={() => setSearchParams(null)}
+                variant="outline"
+              >
                 {t("clearAll")}
+                <Ban />
               </Button>
             </DrawerClose>
           )}
           <DrawerClose asChild>
-            <Button>
+            <Button className="justify-between">
               {isDataFetching ? (
                 <Loader backgroundColor="bg-loader-inverse" />
               ) : (
-                t("showResults", { count: items?.totalCount ?? 0 })
+                <div className="contents">
+                  {t("showResults", { count: items?.totalCount ?? 0 })}
+                  <ArrowRight />
+                </div>
               )}
             </Button>
           </DrawerClose>
