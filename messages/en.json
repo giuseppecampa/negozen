@@ -284,6 +284,9 @@
       "completeOrderDescription": "Do you want to send the order with the items in the cart?",
       "completeOrderTitle": "Complete order",
       "empty": "The cart is empty",
+      "pendingApprovalConfirm": "Ok, thank you",
+      "pendingApprovalDescription": "Your access request is awaiting approval. You will be able to send the order as soon as you are approved.",
+      "pendingApprovalTitle": "Awaiting approval",
       "total": "Cart total: {amount}€"
     }
   },

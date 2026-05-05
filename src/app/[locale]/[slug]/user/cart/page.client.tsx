@@ -22,11 +22,12 @@ import { formatAmount } from "@/utils/format.utils"
 import { safeNumber } from "@/utils/safety.utils"
 
 type Props = {
+  isPendingApproval: boolean
   isTenantMember: boolean
   items: Item[]
 }
 
-export default function ({ isTenantMember, items }: Props) {
+export default function ({ isPendingApproval, isTenantMember, items }: Props) {
   const t = useTranslations("pages.UserCart")
   const tActions = useTranslations("actions.orders")
   const { items: cartItems, pendingItemIds } = useCartProvider()
@@ -50,6 +51,14 @@ export default function ({ isTenantMember, items }: Props) {
   )
 
   async function completeOrder() {
+    if (isPendingApproval) {
+      await dialog.error({
+        description: t("pendingApprovalDescription"),
+        title: t("pendingApprovalTitle"),
+        titleConfirm: t("pendingApprovalConfirm"),
+      })
+      return
+    }
     if (!isTenantMember) {
       const confirmed = await dialog.confirm({
         description: t("approvalRequiredDescription"),

@@ -284,6 +284,9 @@
       "completeOrderDescription": "Vuoi inviare l’ordine con gli articoli nel carrello?",
       "completeOrderTitle": "Completa l’ordine",
       "empty": "Il carrello è vuoto",
+      "pendingApprovalConfirm": "Ok, grazie",
+      "pendingApprovalDescription": "La tua richiesta di accesso è in attesa di approvazione. Potrai inviare l’ordine non appena verrai approvato.",
+      "pendingApprovalTitle": "In attesa di approvazione",
       "total": "Totale del carrello: {amount}€"
     }
   },
