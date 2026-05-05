@@ -30,9 +30,7 @@ function CartItemCard({ item }: { item: Item }) {
       <div className="flex flex-1 flex-col">
         <TenantLink className="contents" href={href}>
           <CardHeader className="grid-rows-none p-1.5 lg:p-2">
-            <CardTitle className="line-clamp-2 text-sm hover:underline lg:text-base">
-              {item.name}
-            </CardTitle>
+            <CardTitle className="line-clamp-2 text-base hover:underline">{item.name}</CardTitle>
           </CardHeader>
         </TenantLink>
         <CardContent className="flex-1 p-1.5 lg:p-2">

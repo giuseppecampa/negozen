@@ -287,7 +287,7 @@ function ItemCard(props: ItemCardProps) {
         <ItemDiscountBadge discount={item.discount} />
         <CardHeader className="grid-rows-none p-1.5 lg:p-2">
           <CardTitle
-            className={cn("text-sm underline-offset-2 lg:text-base", {
+            className={cn("text-base underline-offset-2", {
               "hover:underline": isLinkable,
             })}
           >

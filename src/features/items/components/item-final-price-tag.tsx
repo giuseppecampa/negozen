@@ -23,7 +23,7 @@ function ItemFinalPriceTag({
   if (lineUnitPrice && subtotal) {
     return (
       <div className="ml-auto flex flex-col items-end gap-1">
-        <Text className="text-right" tone="muted" variant="helper">
+        <Text className="text-right" tone="muted">
           {`${quantity} × ${formatAmount(lineUnitPrice, 2)}€`}
           {vat && (
             <Text as="span" className="font-medium" tone="muted">
