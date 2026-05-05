@@ -15,15 +15,15 @@ import {
 import { itemsParsers } from "@/features/items/parsers"
 import { cn } from "@/utils/tailwind.utils"
 
-const OPTIONS = [
+const OPTIONS = (showPrices: boolean) => [
   { desc: true, id: "createdAt", labelKey: "createdAtDesc" },
-  { desc: false, id: "effectivePrice", labelKey: "effectivePriceAsc" },
-  { desc: true, id: "effectivePrice", labelKey: "effectivePriceDesc" },
+  ...(showPrices ? [{ desc: false, id: "effectivePrice", labelKey: "effectivePriceAsc" }] : []),
+  ...(showPrices ? [{ desc: true, id: "effectivePrice", labelKey: "effectivePriceDesc" }] : []),
   { desc: false, id: "name", labelKey: "nameAsc" },
   { desc: true, id: "name", labelKey: "nameDesc" },
 ]
 
-function ItemsSortingDropdown() {
+function ItemsSortingDropdown({ showPrices }: { showPrices: boolean }) {
   const t = useTranslations("features.items.ItemsSortingDropdown")
   const [{ sorting }, setSearchParams] = useQueryStates(itemsParsers)
   const [isOpen, setIsOpen] = useState(false)
@@ -37,7 +37,7 @@ function ItemsSortingDropdown() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {OPTIONS.map((option) => (
+        {OPTIONS(showPrices).map((option) => (
           <DropdownMenuCheckboxItem
             checked={
               (sorting.length === 0 && option.id === "createdAt") ||

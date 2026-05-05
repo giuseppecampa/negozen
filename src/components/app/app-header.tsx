@@ -23,13 +23,14 @@ import { cn } from "@/utils/tailwind.utils"
 
 type AppHeaderProps = {
   personType: PersonType
+  showPrices: boolean
   subHeader?: "customerOrders" | "customers" | "items" | "orders"
   tenant?: Tenant
   user?: User
   withBack: boolean
 }
 
-function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderProps) {
+function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }: AppHeaderProps) {
   const pathname = useTenantPathname()
   const personLinks = NAVIGATOR_LINKS[personType]
   const matchedLink = personLinks.find((link) => pathname.startsWith(link.route))
@@ -70,7 +71,7 @@ function AppHeader({ personType, subHeader, tenant, user, withBack }: AppHeaderP
             <>
               <ItemsFiltersDrawerTrigger />
               <ItemsSearchCommand tenantId={tenant.id} />
-              <ItemsSortingDropdown />
+              <ItemsSortingDropdown showPrices={showPrices} />
             </>
           )}
           {subHeader === "customers" && (

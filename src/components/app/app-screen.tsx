@@ -19,11 +19,19 @@ import { cn } from "@/utils/tailwind.utils"
 type AppScreenProps = React.PropsWithChildren<{
   adminNavigatorBadges?: AdminNavigatorBadges
   personType: PersonType
+  showPrices: boolean
   tenant?: Tenant
   user?: User
 }>
 
-function AppScreen({ adminNavigatorBadges, children, personType, tenant, user }: AppScreenProps) {
+function AppScreen({
+  adminNavigatorBadges,
+  children,
+  personType,
+  showPrices,
+  tenant,
+  user,
+}: AppScreenProps) {
   const segments = useSelectedLayoutSegments()
   const searchParams = useSearchParams()
   const l1Segment = segments.slice(-1)[0]
@@ -45,6 +53,7 @@ function AppScreen({ adminNavigatorBadges, children, personType, tenant, user }:
     <>
       <AppHeader
         personType={personType}
+        showPrices={showPrices}
         subHeader={subHeader}
         tenant={tenant}
         user={user}

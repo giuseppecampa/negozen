@@ -5,7 +5,7 @@ import { getUser } from "@/features/access/queries"
 import { queryCart } from "@/features/cart/queries"
 import { queryAdminRequestingCustomersCount } from "@/features/customers/queries"
 import { queryAdminOpenOrdersCount } from "@/features/orders/queries"
-import { getPersonType, requireTenant } from "@/features/tenants/queries"
+import { canSeePrices, getPersonType, requireTenant } from "@/features/tenants/queries"
 import { LayoutProps } from "@/lib/types"
 import { CartProvider } from "@/providers/cart.provider"
 import { TenantProvider } from "@/providers/tenant.provider"
@@ -30,10 +30,11 @@ export async function generateMetadata() {
 }
 
 export default async function ({ children }: LayoutProps) {
-  const [tenant, user, personType] = await Promise.all([
+  const [tenant, user, personType, showPrices] = await Promise.all([
     requireTenant(),
     getUser(),
     getPersonType(),
+    canSeePrices(),
   ])
 
   const canUseCart = !!user && personType !== "OWNER" && personType !== "ADMIN"
@@ -56,6 +57,7 @@ export default async function ({ children }: LayoutProps) {
     <AppScreen
       adminNavigatorBadges={adminNavigatorBadges}
       personType={personType}
+      showPrices={showPrices}
       tenant={tenant}
       user={user}
     >
