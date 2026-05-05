@@ -1,6 +1,6 @@
 # Audit di sicurezza — negozen
 
-*Data: 2026-04-30 · Branch: `main` · Stack: Next.js 16 + React 19 + Prisma 7 + better-auth + multi-tenant (Cloudinary, Resend, Plivo)*
+*Data: 2026-04-30 · Branch: `main` · Stack: Next.js 16 + React 19 + Prisma 7 + better-auth + multi-tenant (Cloudinary, Resend, Telnyx)*
 
 ## Sintesi
 
@@ -15,14 +15,14 @@ Il modello tenant-isolation e RBAC è **solido** (filtri `tenantId` consistenti 
 Tre problemi che si rinforzano:
 
 - `otpLength: 4` → solo 10.000 combinazioni
-- `sendOTP: ({ code, phoneNumber }) => { console.log(code, phoneNumber) }` — l'OTP **non viene inviato via SMS** (Plivo non è cablato), viene solo loggato in stdout
+- `sendOTP: ({ code, phoneNumber }) => { console.log(code, phoneNumber) }` — l'OTP **non viene inviato via SMS** (Telnyx non è cablato), viene solo loggato in stdout
 - Nessun rate-limit su `/api/auth/[...all]/route.ts` (`src/app/api/auth/[...all]/route.ts`)
 
-**Exploit**: chiunque acceda ai log Vercel/console legge OTP+telefono in chiaro → impersona qualunque utente. In assenza di accesso ai log, brute-force di 10.000 codici sono pochi minuti senza throttle. Inoltre la privacy policy promette esplicitamente "SMS provider: Plivo Inc." — discrepanza con quanto realmente implementato.
+**Exploit**: chiunque acceda ai log Vercel/console legge OTP+telefono in chiaro → impersona qualunque utente. In assenza di accesso ai log, brute-force di 10.000 codici sono pochi minuti senza throttle. Inoltre la privacy policy promette esplicitamente "SMS provider: Telnyx Inc." — discrepanza con quanto realmente implementato.
 
 **Fix**:
 
-- Integrare Plivo prima di andare in produzione
+- Integrare Telnyx prima di andare in produzione
 - Alzare a 6 cifre
 - Aggiungere expiry breve (5 min) e backoff esponenziale + lockout su `verify-phone`
 - Better-auth supporta tutto questo nativamente
@@ -110,7 +110,7 @@ Tre agenti automatici hanno segnalato ulteriori issue che, dopo verifica, non so
 
 | Priorità                          | Cosa                                                                                       | Dove                                                                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| 🔴 **Subito (blocca il go-live)** | Cablare Plivo SMS, rimuovere `console.log`, OTP a 6 cifre, rate-limit + lockout            | `src/features/access/auth.ts`, `src/app/api/auth/[...all]/route.ts`                                                             |
+| 🔴 **Subito (blocca il go-live)** | Cablare Telnyx SMS, rimuovere `console.log`, OTP a 6 cifre, rate-limit + lockout            | `src/features/access/auth.ts`, `src/app/api/auth/[...all]/route.ts`                                                             |
 | 🟠 **Questa settimana**           | Security headers + pagina di conferma esplicita per `acceptTenantInvite`                   | `next.config.ts`, `src/app/[locale]/[slug]/invite/[token]/page.tsx`                                                             |
 | 🟡 **Quando capita**              | Cancellare `CloudinaryProvider`, clear localStorage al logout, irrobustire `getTenantSlug` | `src/lib/providers/cloudinary.provider.tsx`, `src/features/access/components/sign-out-button.tsx`, `src/lib/utils/ssr.utils.ts` |
 

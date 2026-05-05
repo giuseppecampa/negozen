@@ -30,9 +30,29 @@ export const auth = betterAuth({
   plugins: [
     phoneNumber({
       otpLength: 4,
-      sendOTP: ({ code, phoneNumber }) => {
-        console.log(code, phoneNumber)
-        // Implement sending OTP code via SMS
+      sendOTP: async ({ code, phoneNumber }) => {
+        if (process.env.NODE_ENV !== "production") {
+          console.log(`OTP for ${phoneNumber}: ${code}`)
+          return
+        }
+        const response = await fetch("https://api.telnyx.com/v2/messages", {
+          body: JSON.stringify({
+            from: process.env.TELNYX_SENDER_ID,
+            messaging_profile_id: process.env.TELNYX_MESSAGING_PROFILE_ID,
+            text: `Il tuo codice di verifica è ${code}. Non condividerlo con nessuno.`,
+            to: phoneNumber,
+          }),
+          headers: {
+            Authorization: `Bearer ${process.env.TELNYX_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          method: "POST",
+        })
+        if (!response.ok) {
+          const body = await response.text()
+          console.error("Telnyx sendOTP failed", response.status, body)
+          throw new Error("Failed to send OTP via Telnyx")
+        }
       },
       signUpOnVerification: {
         getTempEmail: (phoneNumber) => {
