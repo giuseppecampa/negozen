@@ -4,7 +4,6 @@ import { ArrowRight, Ban, ListFilter, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 
-import { InputSwitch } from "@/components/input/input-switch"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Drawer,
@@ -17,6 +16,7 @@ import {
 import { Heading } from "@/components/ui/heading"
 import { Loader } from "@/components/ui/loader"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Switch } from "@/components/ui/switch"
 import { Text } from "@/components/ui/text"
 import { TAGS } from "@/constants/tag.constants"
 import { getNumberOfAppliedFilters, itemsParsers } from "@/features/items/parsers"
@@ -104,7 +104,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
               .filter((group) => group.filters.length > 0)
               .map((group, index) => (
                 <div
-                  className="bg-background border-border mx-4 flex flex-col gap-2 rounded-lg p-3 dark:border"
+                  className="border-border bg-background mx-4 flex flex-col gap-2 rounded-xl px-3 py-2 dark:border"
                   key={index}
                 >
                   {group.title && (
@@ -112,16 +112,27 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
                       {group.title}
                     </Heading>
                   )}
-                  {group.filters.map((filter) => (
-                    <InputSwitch
-                      checked={group.checked(filter)}
-                      errors={null}
-                      id={filter}
-                      key={filter}
-                      label={filter}
-                      onCheckedChange={group.onCheckedChange(filter)}
-                    />
-                  ))}
+                  <ul className="divide-border flex flex-col divide-y">
+                    {group.filters.map((filter) => {
+                      const id = `filter-${group.id}-${filter}`
+                      return (
+                        <li key={filter}>
+                          <label
+                            className="flex cursor-pointer items-center justify-between gap-2 py-2"
+                            htmlFor={id}
+                          >
+                            <Switch
+                              checked={group.checked(filter)}
+                              id={id}
+                              onCheckedChange={group.onCheckedChange(filter)}
+                              size="md"
+                            />
+                            <Text as="span">{filter}</Text>
+                          </label>
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </div>
               ))}
           </div>
