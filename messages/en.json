@@ -537,6 +537,7 @@
         },
         "quantity": {
           "integer": "Quantity must be an integer",
+          "max": "At most 999",
           "min": "At least 1",
           "required": "Enter the quantity"
         }

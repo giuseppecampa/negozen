@@ -24,6 +24,7 @@ import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { Image } from "@/components/ui/image"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
+import { MAX_CART_ITEM_QUANTITY } from "@/features/cart/schema"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
@@ -43,6 +44,7 @@ const formSchema = z.object({
       .number("features.items.schema.quantity.required")
       .int("features.items.schema.quantity.integer")
       .min(1, "features.items.schema.quantity.min")
+      .max(MAX_CART_ITEM_QUANTITY, "features.items.schema.quantity.max")
   ),
 })
 
@@ -227,7 +229,12 @@ function AddToCartButton({ cart, isPending, item, quantity, role }: AddToCartBut
   }
 
   return (
-    <Button className="rounded-full" onClick={handleClick} size="icon-sm">
+    <Button
+      className="rounded-full"
+      disabled={quantity >= MAX_CART_ITEM_QUANTITY}
+      onClick={handleClick}
+      size="icon-sm"
+    >
       {isLoading ? <Loader2 className="size-5 animate-spin" /> : <Plus />}
     </Button>
   )

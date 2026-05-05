@@ -537,6 +537,7 @@
         },
         "quantity": {
           "integer": "La quantità deve essere un numero intero",
+          "max": "Massimo 999 quantità",
           "min": "Almeno 1 quantità",
           "required": "Digita la quantità"
         }

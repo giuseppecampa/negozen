@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner"
 
 import { setCartItemQuantity } from "@/features/cart/actions"
+import { MAX_CART_ITEM_QUANTITY } from "@/features/cart/schema"
 import { ActionResult } from "@/utils/action.client.utils"
 
 type CartItem = { addedAt: string; available: boolean; itemId: string; quantity: number }
@@ -90,7 +91,7 @@ function CartProvider({
   }
 
   function commitQuantity(itemId: string, quantity: number) {
-    const normalized = Math.max(0, Math.floor(quantity))
+    const normalized = Math.min(MAX_CART_ITEM_QUANTITY, Math.max(0, Math.floor(quantity)))
     const wasInFlight = pendingQuantitiesRef.current.has(itemId)
     pendingQuantitiesRef.current.set(itemId, normalized)
 
