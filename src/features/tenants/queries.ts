@@ -93,7 +93,12 @@ export const getPersonType = cache(async function () {
   if (user?.role === UserRole.PLATFORM_OWNER) return "OWNER"
   const tenantMember = await queryTenantMember()
   if (tenantMember?.role === TenantMemberRole.ADMIN) return "ADMIN"
-  if (tenantMember?.role === TenantMemberRole.CUSTOMER) return "CUSTOMER"
+  if (
+    tenantMember?.role === TenantMemberRole.CUSTOMER &&
+    tenantMember.status === TenantMemberStatus.APPROVED
+  ) {
+    return "CUSTOMER"
+  }
   if (await getUser()) return "USER"
   return "ANONYMOUS"
 })
