@@ -36,8 +36,13 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
   const matchedLink = personLinks.find((link) => pathname.startsWith(link.route))
   const withSubHeader = !!subHeader && !!tenant
   return (
-    <header className="glass fixed top-0 z-40 w-full gap-1">
-      <div className="h-header flex items-center justify-between gap-3 p-2">
+    <header className="glass fixed top-0 z-40 w-full">
+      <div
+        className={cn(
+          "h-header flex items-center justify-between gap-3 p-2",
+          withSubHeader && "pb-1"
+        )}
+      >
         <BackLink
           className={cn(
             "bg-card overflow-hidden transition-all duration-300 ease-in-out",
@@ -66,7 +71,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
         <ModeToggle />
       </div>
       {withSubHeader && (
-        <div className="h-header flex items-center justify-between gap-3 p-2">
+        <div className="h-header flex items-center justify-between gap-3 p-2 pt-1">
           {subHeader === "items" && (
             <>
               <ItemsFiltersDrawerTrigger />

@@ -119,7 +119,7 @@
 }
 
 :root {
-  --header-height: 3.25rem;
+  --header-height: 3.75rem;
   --footer-height: 5rem;
   --height-table-row: 2rem;
   --radius: 0.625rem;
@@ -188,6 +188,12 @@
   --apple-purple: #bf5af2;
   --apple-pink: #ff375f;
   --apple-brown: #ac8e68;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 3.25rem;
+  }
 }
 
 .dark {
