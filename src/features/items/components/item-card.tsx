@@ -29,7 +29,6 @@ import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
-import { hasKeys } from "@/utils/basic.utils"
 import { formatAmount } from "@/utils/format.utils"
 import { znum } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
@@ -60,8 +59,10 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
   const t = useTranslations("features.items.QuantityDialog")
   const form = useForm({
     defaultValues: { quantity: quantity.toString() },
+    mode: "onChange",
     resolver: zodResolver(formSchema),
   })
+  const { isValid } = form.formState
 
   useEffect(() => {
     if (isOpen) form.reset({ quantity: quantity.toString() })
@@ -108,7 +109,7 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
                   <Trash />
                   {t("remove")}
                 </Button>
-                <Button className="flex-1" disabled={hasKeys(form.formState.errors)} type="submit">
+                <Button className="flex-1" disabled={!isValid} type="submit">
                   {t("submit")}
                 </Button>
               </Field>
