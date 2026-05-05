@@ -153,7 +153,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
           <DrawerClose asChild>
             <Button className="justify-between">
               {isDataFetching ? (
-                <Loader backgroundColor="bg-loader-inverse" />
+                <Loader backgroundColor="bg-loader-inverse" className="mx-auto" />
               ) : (
                 <div className="contents">
                   {t("showResults", { count: items?.totalCount ?? 0 })}
