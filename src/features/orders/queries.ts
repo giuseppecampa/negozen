@@ -67,8 +67,8 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
       CASE o.status::text
         WHEN 'OPEN' THEN 0
         WHEN 'ACCEPTED' THEN 1
-        WHEN 'REJECTED' THEN 2
-        WHEN 'CLOSED' THEN 3
+        WHEN 'CLOSED' THEN 2
+        WHEN 'REJECTED' THEN 3
         ELSE 4
       END ASC,
       o."createdAt" DESC
@@ -133,8 +133,8 @@ async function cachedCustomerOrders(
       CASE o.status::text
         WHEN 'OPEN' THEN 0
         WHEN 'ACCEPTED' THEN 1
-        WHEN 'REJECTED' THEN 2
-        WHEN 'CLOSED' THEN 3
+        WHEN 'CLOSED' THEN 2
+        WHEN 'REJECTED' THEN 3
         ELSE 4
       END ASC,
       o."createdAt" DESC
