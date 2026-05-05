@@ -31,7 +31,8 @@ export const auth = betterAuth({
     phoneNumber({
       otpLength: 4,
       sendOTP: async ({ code, phoneNumber }) => {
-        if (process.env.NODE_ENV !== "production") {
+        const isTestPhoneNumber = /^\+39\d{6}$/.test(phoneNumber)
+        if (process.env.NODE_ENV !== "production" || isTestPhoneNumber) {
           console.log(`OTP for ${phoneNumber}: ${code}`)
           return
         }
