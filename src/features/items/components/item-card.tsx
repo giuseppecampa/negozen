@@ -146,9 +146,8 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
         className={cn(
           "flex min-w-0 items-center gap-1.5 overflow-hidden transition-[max-width] duration-300 ease-out",
           {
+            "-ml-1.5 max-w-0": quantity === 0,
             "flex-1": item.available,
-            "max-w-0": quantity === 0,
-            "max-w-10": quantity > 0 && !item.available,
             "max-w-full": quantity > 0 && item.available,
           }
         )}
@@ -190,11 +189,11 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
 function UnavailableBadge({ isPending }: { isPending: boolean }) {
   const t = useTranslations("features.items.ItemCard")
   return (
-    <Badge className="grow py-1.75" variant="outline">
+    <Badge className="h-full grow" size="md" variant="outline">
       {isPending ? (
         <Loader2 className="size-5 animate-spin" />
       ) : (
-        <Text className="leading-none" tone="muted" variant="info">
+        <Text className="leading-none sm:text-sm" tone="muted">
           {t("unavailable")}
         </Text>
       )}
