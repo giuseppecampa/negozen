@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useEffect, useState } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Text } from "@/components/ui/text"
@@ -38,11 +38,19 @@ function AppNavigatorLinkCartBadge({ children }: React.PropsWithChildren) {
 
 type AppNavigatorLinkProps = {
   adminNavigatorBadges?: AdminNavigatorBadges
+  isPending: boolean
   isSelected: boolean
   link: (typeof NAVIGATOR_LINKS)[PersonType][number]
+  onNavigate: (route: string) => void
 }
 
-function AppNavigatorLink({ adminNavigatorBadges, isSelected, link }: AppNavigatorLinkProps) {
+function AppNavigatorLink({
+  adminNavigatorBadges,
+  isPending,
+  isSelected,
+  link,
+  onNavigate,
+}: AppNavigatorLinkProps) {
   const badgeCount = adminNavigatorBadges?.[link.route]
   return (
     <TenantLink
@@ -50,9 +58,11 @@ function AppNavigatorLink({ adminNavigatorBadges, isSelected, link }: AppNavigat
         buttonVariants({ size: "icon", variant: isSelected ? "default" : "ghost" }),
         "text-background hover:bg-background hover:text-foreground min-w-9 rounded-full duration-300 sm:w-auto sm:px-3 [&_svg:not([class*='size-'])]:size-5",
         isSelected && "bg-background text-foreground",
+        isPending && "animate-pulse",
         link.classNameLink
       )}
       href={link.route}
+      onClick={() => onNavigate(link.route)}
     >
       {link.route === TENANT_ROUTES.USER_CART ? (
         <AppNavigatorLinkCartBadge>{link.icon}</AppNavigatorLinkCartBadge>
@@ -75,16 +85,31 @@ type AppNavigatorProps = {
 
 function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
   const pathname = useTenantPathname()
+  const [optimisticRoute, setOptimisticRoute] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (optimisticRoute && pathname.startsWith(optimisticRoute.split("?")[0])) {
+      setOptimisticRoute(null)
+    }
+  }, [pathname, optimisticRoute])
+
   return (
     <nav className="supports-backdrop-filter:bg-foreground/75! glass fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full p-1 shadow-lg!">
-      {NAVIGATOR_LINKS[personType].map((link) => (
-        <AppNavigatorLink
-          adminNavigatorBadges={adminNavigatorBadges}
-          isSelected={pathname.startsWith(link.route.split("?")[0])}
-          key={link.route}
-          link={link}
-        />
-      ))}
+      {NAVIGATOR_LINKS[personType].map((link) => {
+        const baseRoute = link.route.split("?")[0]
+        const isPending = optimisticRoute === link.route
+        const isSelected = optimisticRoute ? isPending : pathname.startsWith(baseRoute)
+        return (
+          <AppNavigatorLink
+            adminNavigatorBadges={adminNavigatorBadges}
+            isPending={isPending}
+            isSelected={isSelected}
+            key={link.route}
+            link={link}
+            onNavigate={setOptimisticRoute}
+          />
+        )
+      })}
     </nav>
   )
 }
