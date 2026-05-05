@@ -280,5 +280,31 @@
 }
 
 @utility glass {
-  @apply bg-background! backdrop-blur-xl! backdrop-saturate-150! supports-backdrop-filter:bg-background/75!;
+  --glass-color: var(--background);
+  --glass-alpha: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: color-mix(
+      in oklab,
+      var(--glass-color) calc(var(--glass-alpha) * 100%),
+      transparent
+    );
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    --glass-alpha: 0.75;
+
+    &::before {
+      backdrop-filter: blur(24px) saturate(1.5);
+    }
+  }
 }
