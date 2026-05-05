@@ -132,7 +132,11 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
 
   async function handleSubmit({ otp }: OtpOutput) {
     toast.promise(
-      verifyOtp({ otp }).catch(() => {}),
+      verifyOtp({ otp }).catch((error) => {
+        if (error.message === "invalid_code") {
+          throw new Error("invalid_code")
+        }
+      }),
       {
         error: ({ message }) => {
           form.reset()
