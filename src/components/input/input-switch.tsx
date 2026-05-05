@@ -15,7 +15,7 @@ function InputSwitch({ className, errors, label, ...props }: InputSwitchProps) {
   return (
     <Field
       className={cn(
-        "group-aria-busy/fieldset:pointer-events-none group-aria-busy/fieldset:opacity-50",
+        "items-center! group-aria-busy/fieldset:pointer-events-none group-aria-busy/fieldset:opacity-50",
         className
       )}
       orientation="horizontal"
@@ -25,7 +25,7 @@ function InputSwitch({ className, errors, label, ...props }: InputSwitchProps) {
         <FieldLabel
           aria-disabled={props.disabled}
           aria-required={props.required}
-          className="mt-[-0.5px] cursor-pointer text-sm"
+          className="cursor-pointer text-base"
           htmlFor={props.id}
         >
           {label}
