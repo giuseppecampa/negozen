@@ -15,12 +15,12 @@ function InputSwitch({ className, errors, label, ...props }: InputSwitchProps) {
   return (
     <Field
       className={cn(
-        "items-center! group-aria-busy/fieldset:pointer-events-none group-aria-busy/fieldset:opacity-50",
+        "group-aria-busy/fieldset:pointer-events-none group-aria-busy/fieldset:opacity-50",
         className
       )}
       orientation="horizontal"
     >
-      <Switch aria-invalid={hasErrors(errors)} {...props} />
+      <Switch aria-invalid={hasErrors(errors)} className="mt-1" {...props} />
       <FieldContent>
         <FieldLabel
           aria-disabled={props.disabled}
