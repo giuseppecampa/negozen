@@ -94,7 +94,7 @@ function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
   }, [pathname, optimisticRoute])
 
   return (
-    <nav className="glass supports-backdrop-filter:[--glass-color:var(--foreground)] fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full p-1 shadow-lg">
+    <nav className="supports-backdrop-filter:bg-foreground/75! glass fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full p-1 shadow-lg!">
       {NAVIGATOR_LINKS[personType].map((link) => {
         const baseRoute = link.route.split("?")[0]
         const isPending = optimisticRoute === link.route
