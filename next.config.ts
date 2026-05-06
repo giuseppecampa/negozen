@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { hostname: "raw.githubusercontent.com" },
       { hostname: "res.cloudinary.com", protocol: "https" },
+      {
+        hostname: "giovanni-giudice-srl-thumbnails-prod.s3.eu-south-1.amazonaws.com",
+        protocol: "https",
+      },
     ],
     unoptimized: process.env.NODE_ENV === "development",
   },
