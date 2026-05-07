@@ -179,14 +179,15 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
           locale: emailLocale,
           namespace: "emails.customerRequest",
         })
+        const customerName = getUserDisplayName({ ...user, ...parsed.data })
         await sendEmail({
           subject: tEmails("subject", {
-            customerName: getUserDisplayName(user),
+            customerName,
             tenantName: tenant.name,
           }),
           template: CustomerRequestEmail({
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_CUSTOMERS}`,
-            customerName: getUserDisplayName(user),
+            customerName,
             customerPhoneNumber: user.phoneNumber,
             locale: emailLocale,
             t: tEmails,
