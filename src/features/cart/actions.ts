@@ -75,14 +75,14 @@ export async function resetCartFromOrder(orderId: string) {
     }
 
     const orderItemIds = order.items.map((i) => i.itemId).filter((id): id is string => id !== null)
-    const availableItems = await prisma.item.findMany({
+    const existingItems = await prisma.item.findMany({
       select: { id: true },
-      where: { available: true, id: { in: orderItemIds }, tenantId: tenant.id },
+      where: { id: { in: orderItemIds }, tenantId: tenant.id },
     })
-    const availableIds = new Set(availableItems.map((i) => i.id))
+    const existingIds = new Set(existingItems.map((i) => i.id))
     const itemsToAdd = safeArray(
       order.items.flatMap((i) =>
-        i.itemId && availableIds.has(i.itemId) ? [{ itemId: i.itemId, quantity: i.quantity }] : []
+        i.itemId && existingIds.has(i.itemId) ? [{ itemId: i.itemId, quantity: i.quantity }] : []
       )
     )
 
