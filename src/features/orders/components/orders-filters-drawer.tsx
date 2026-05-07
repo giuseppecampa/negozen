@@ -28,18 +28,20 @@ import { OrderStatus } from "@/generated/prisma/enums"
 import { useContextProvider } from "@/lib/providers/context.provider"
 import { cn } from "@/utils/tailwind.utils"
 
-function OrdersFiltersDrawerTrigger() {
+function OrdersFiltersDrawerTrigger({ withLabel }: { withLabel?: boolean }) {
+  const t = useTranslations("features.orders.OrdersFiltersDrawer")
   const { setAreOrdersFiltersOpen } = useContextProvider()
   const [searchParams] = useQueryStates(ordersParsers)
   const numberOfAppliedFilters = getNumberOfAppliedOrdersFilters(searchParams)
   return (
     <Button
-      className="bg-card relative"
+      className={cn("bg-card relative", { "grow sm:flex-0": withLabel })}
       onClick={() => setAreOrdersFiltersOpen(true)}
-      size="icon"
+      size={withLabel ? "default" : "icon"}
       variant="outline"
     >
       <Search />
+      {withLabel ? t("title") : <span className="sr-only">{t("title")}</span>}
       {numberOfAppliedFilters > 0 && (
         <div className="bg-badge absolute -top-2.5 -right-2.5 flex size-5 items-center justify-center rounded-full">
           <Text as="span" className="text-badge-foreground" variant="info">

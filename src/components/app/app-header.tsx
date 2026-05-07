@@ -16,7 +16,6 @@ import { ItemsSearchCommand } from "@/features/items/components/items-search-com
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
 import { OrdersFiltersDrawerTrigger } from "@/features/orders/components/orders-filters-drawer"
 import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
-import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
 import { PersonType } from "@/features/tenants/queries"
 import { Tenant } from "@/generated/prisma/browser"
 import { TenantLink, useTenantPathname } from "@/i18n/tenant-navigation"
@@ -95,7 +94,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
           )}
           {subHeader === "customerOrders" && (
             <>
-              <OrdersTimeRangeFilter withLabel />
+              <OrdersFiltersDrawerTrigger withLabel />
               <AppRefreshButton withLabel />
             </>
           )}

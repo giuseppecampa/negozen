@@ -97,7 +97,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
       )}
       <CardFooter className="mt-auto justify-between gap-2 px-3">
         {isPending ? (
-          <Loader className="my-2 size-4" />
+          <Loader className="mx-auto my-2 size-4" />
         ) : customer.status === TenantMemberStatus.REQUESTING ? (
           <>
             <Button className="grow" onClick={reject} variant="outline">
