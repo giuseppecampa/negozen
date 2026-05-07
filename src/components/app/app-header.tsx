@@ -37,12 +37,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
   const withSubHeader = !!subHeader && !!tenant
   return (
     <header className="glass fixed top-0 z-40 w-full">
-      <div
-        className={cn(
-          "h-header flex items-center justify-between gap-3 p-2",
-          withSubHeader && "pb-1"
-        )}
-      >
+      <div className="h-header flex items-center justify-between gap-3 p-2">
         <BackLink
           className={cn(
             "bg-card overflow-hidden transition-all duration-300 ease-in-out",
@@ -70,7 +65,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
         {user ? <AppHeaderDropdown slug={tenant?.slug} /> : <ModeToggle />}
       </div>
       {withSubHeader && (
-        <div className="h-header flex items-center justify-between gap-3 p-2 pt-1">
+        <div className="h-header flex items-center justify-between gap-3 px-2 pb-2">
           {subHeader === "items" && (
             <>
               <ItemsFiltersDrawerTrigger />
