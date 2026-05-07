@@ -141,9 +141,9 @@
   },
   "emails": {
     "customerRequest": {
-      "subject": "Richiesta cliente da {customerName} · {tenantName}",
+      "subject": "Richiesta di abilitazione da {customerName} · {tenantName}",
       "title": "Nuova richiesta di abilitazione",
-      "intro": "Un cliente ha richiesto di essere abilitato a {tenantName}. Esamina la richiesta e approvala o rifiutala dalla dashboard.",
+      "intro": "Un nuovo cliente ha richiesto di essere abilitato a {tenantName}. Esamina la richiesta e approvala o rifiutala dalla dashboard.",
       "customerLabel": "Cliente",
       "ctaLabel": "Vedi richiesta",
       "fallbackLink": "Se il pulsante non funziona, copia e incolla questo link nel browser:",
