@@ -503,6 +503,9 @@
         "updateTitle": "Aggiorna articolo",
         "vat": "IVA"
       },
+      "ItemExciseBadge": {
+        "label": "Articolo con accisa ({amount}) vendibile solo ad autorizzati"
+      },
       "ItemPreviewDialog": {
         "close": "Chiudi",
         "trigger": "Anteprima"

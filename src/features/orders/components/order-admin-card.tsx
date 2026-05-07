@@ -116,7 +116,7 @@ function OrderAdminCard({ order }: { order: Order }) {
           <div className="min-h-0 overflow-hidden">
             <ul className="flex flex-col gap-2 pt-3">
               {order.items.map((line) => (
-                <li className="flex items-start gap-3" key={line.id}>
+                <li className="flex gap-3" key={line.id}>
                   <Image
                     alt={line.itemName}
                     classNameContainer="relative size-11 shrink-0 overflow-hidden rounded-md border bg-muted"

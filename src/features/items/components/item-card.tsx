@@ -34,6 +34,7 @@ import { znum } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 import { ItemDiscountBadge } from "./item-discount-badge"
+import { ItemExciseBadge } from "./item-excise-badge"
 import { ItemPriceTag } from "./item-price-tag"
 
 const formSchema = z.object({
@@ -313,6 +314,7 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
+      <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
       <div className="w-full grow" />
       <ItemCardFooter {...props} />
     </Card>

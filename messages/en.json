@@ -503,6 +503,9 @@
         "updateTitle": "Update item",
         "vat": "VAT"
       },
+      "ItemExciseBadge": {
+        "label": "Excise-regulated item ({amount}) only available to authorized"
+      },
       "ItemPreviewDialog": {
         "close": "Close",
         "trigger": "Preview"

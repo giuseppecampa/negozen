@@ -32,7 +32,7 @@ const badgeVariants = cva(
         success:
           "bg-success/10 text-success border-success/30 [a&]:hover:bg-success/15 focus-visible:ring-success/20 dark:bg-success/15 dark:focus-visible:ring-success/40",
         warning:
-          "bg-warning/10 text-[oklch(0.55_0.17_94.78)] border-[oklch(0.55_0.17_94.78)]/30 [a&]:hover:bg-warning/15 focus-visible:ring-warning/20 dark:bg-warning/15 dark:text-warning dark:border-warning/30 dark:focus-visible:ring-warning/40",
+          "bg-warning/25 text-[oklch(0.55_0.17_94.78)] border-[oklch(0.55_0.17_94.78)]/30 [a&]:hover:bg-warning/15 focus-visible:ring-warning/20 dark:bg-warning/15 dark:text-warning dark:border-warning/30 dark:focus-visible:ring-warning/40",
       },
     },
   }

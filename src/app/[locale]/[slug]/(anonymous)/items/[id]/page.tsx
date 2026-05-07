@@ -10,6 +10,7 @@ import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { ItemCardFooter } from "@/features/items/components/item-card"
 import { ItemDiscountBadge } from "@/features/items/components/item-discount-badge"
+import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
 import { ItemPriceTag } from "@/features/items/components/item-price-tag"
 import { ItemShareButton } from "@/features/items/components/item-share-button"
 import { queryItem } from "@/features/items/queries"
@@ -48,6 +49,7 @@ export default async function ({ params }: PageProps) {
               )}
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
+            <ItemExciseBadge excise={item.excise} />
             <ItemShareButton />
             <ItemPriceTag
               className="mt-auto p-1.5"
