@@ -506,6 +506,16 @@
       "ItemExciseBadge": {
         "label": "Articolo con accisa ({amount}) vendibile solo ad autorizzati"
       },
+      "ItemPriceBreakdown": {
+        "discount": "Sconto {percent}%",
+        "excise": "Accisa",
+        "packaging": "Confezione × {size}",
+        "preTaxUnit": "Imponibile",
+        "price": "Prezzo",
+        "quantity": "Quantità × {quantity}",
+        "total": "Totale",
+        "vat": "IVA {percent}%"
+      },
       "ItemPreviewDialog": {
         "close": "Chiudi",
         "trigger": "Anteprima"

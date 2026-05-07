@@ -17,7 +17,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
   const order = await prisma.order.findUnique({
     include: {
       items: {
-        select: { itemName: true, quantity: true, subtotal: true, unitPrice: true, vat: true },
+        select: {
+          discount: true,
+          excise: true,
+          itemName: true,
+          packagingSize: true,
+          price: true,
+          quantity: true,
+          subtotal: true,
+          unitPrice: true,
+          vat: true,
+        },
       },
       user: { select: { businessName: true, name: true, surname: true } },
     },

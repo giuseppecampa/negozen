@@ -10,6 +10,7 @@ import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { CartItemCard } from "@/features/cart/components/cart-item-card"
+import { computeLineBreakdown } from "@/features/items/utils"
 import { createOrderFromCart } from "@/features/orders/actions"
 import { Item } from "@/generated/prisma/browser"
 import { useActionTransition } from "@/hooks/use-action-transition"
@@ -17,7 +18,6 @@ import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { useCartProvider } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
 import { formatAmount } from "@/utils/format.utils"
-import { safeNumber } from "@/utils/safety.utils"
 
 type Props = {
   isPendingApproval: boolean
@@ -40,10 +40,14 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
     (acc, item) =>
       item.available
         ? acc +
-          (item.effectivePrice ?? 0) *
-            item.packagingSize *
-            (quantityById.get(item.id) ?? 0) *
-            (1 + safeNumber(item.vat) / 100)
+          computeLineBreakdown({
+            discount: item.discount,
+            excise: item.excise,
+            packagingSize: item.packagingSize,
+            price: item.price,
+            quantity: quantityById.get(item.id) ?? 0,
+            vat: item.vat,
+          }).finalPrice
         : acc,
     0
   )

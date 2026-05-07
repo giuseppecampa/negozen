@@ -1,5 +1,5 @@
 import { Text } from "@/components/ui/text"
-import { formatAmount } from "@/utils/format.utils"
+import { formatAmount, formatCurrency } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 type ItemPriceTagProps = {
@@ -32,7 +32,7 @@ function ItemPriceTag({
     return (
       <div className={cn("flex items-baseline justify-between gap-2", className)}>
         <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
-          {discount ? `${formatAmount(packagePrice, 2)}€` : ""}
+          {discount ? formatCurrency(packagePrice) : ""}
         </Text>
         <div
           className={cn("flex flex-col items-end", {
@@ -43,7 +43,9 @@ function ItemPriceTag({
           <Text
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
-          >{`${formatAmount(packageEffectivePrice, 2)}€`}</Text>
+          >
+            {formatCurrency(packageEffectivePrice)}
+          </Text>
           {!!vat && (
             <Text
               className="text-highlighted leading-none font-medium"

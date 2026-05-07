@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "OrderItem" ADD COLUMN     "discount" DOUBLE PRECISION,
+ADD COLUMN     "excise" DOUBLE PRECISION,
+ADD COLUMN     "packagingSize" INTEGER NOT NULL DEFAULT 1,
+ADD COLUMN     "price" DOUBLE PRECISION;

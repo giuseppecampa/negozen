@@ -2,7 +2,7 @@ import { Info } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
-import { formatAmount } from "@/utils/format.utils"
+import { formatCurrency } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 type ItemExciseBadgeProps = {
@@ -20,7 +20,7 @@ function ItemExciseBadge({ className, excise }: ItemExciseBadgeProps) {
         variant="warning"
       >
         <Info className="shrink-0" />
-        {t("label", { amount: `${formatAmount(excise, 2)}€` })}
+        {t("label", { amount: formatCurrency(excise) })}
       </Badge>
     )
   }

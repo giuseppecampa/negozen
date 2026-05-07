@@ -8,7 +8,7 @@ import { OrderStatus } from "@/generated/prisma/enums"
 
 const STATUS_VARIANTS: Record<OrderStatus, VariantProps<typeof badgeVariants>["variant"]> = {
   ACCEPTED: "success",
-  CLOSED: "highlighted",
+  CLOSED: "default",
   OPEN: "warning",
   REJECTED: "destructive",
 }

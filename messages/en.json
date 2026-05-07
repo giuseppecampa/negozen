@@ -506,6 +506,16 @@
       "ItemExciseBadge": {
         "label": "Excise-regulated item ({amount}) only available to authorized"
       },
+      "ItemPriceBreakdown": {
+        "discount": "Discount {percent}%",
+        "excise": "Excise",
+        "packaging": "Pack × {size}",
+        "preTaxUnit": "Pre-tax",
+        "price": "Price",
+        "quantity": "Qty × {quantity}",
+        "total": "Total",
+        "vat": "VAT {percent}%"
+      },
       "ItemPreviewDialog": {
         "close": "Close",
         "trigger": "Preview"

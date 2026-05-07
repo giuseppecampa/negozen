@@ -11,7 +11,7 @@ import { Image } from "@/components/ui/image"
 import { Loader } from "@/components/ui/loader"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
-import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-tag"
+import { ItemPriceBreakdown } from "@/features/items/components/item-price-breakdown"
 import { updateOrderStatus } from "@/features/orders/actions"
 import { Order } from "@/features/orders/types"
 import { OrderStatus } from "@/generated/prisma/enums"
@@ -114,39 +114,44 @@ function OrderAdminCard({ order }: { order: Order }) {
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <ul className="flex flex-col gap-2 pt-3">
+            <ul className="flex flex-col gap-3 pt-3">
               {order.items.map((line) => (
-                <li className="flex gap-3" key={line.id}>
-                  <Image
-                    alt={line.itemName}
-                    classNameContainer="relative size-11 shrink-0 overflow-hidden rounded-md border bg-muted"
-                    classNamePlaceholder="rounded-md border-0"
-                    fill
-                    imageUrl={line.imageUrl}
-                    sizes="44px"
-                  />
-                  <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                    {line.itemId ? (
-                      <TenantLink href={TENANT_ROUTES.ADMIN_ITEM(line.itemId)}>
-                        <Text className="underline-offset-2 hover:underline" variant="body">
-                          {line.itemName}
-                        </Text>
-                      </TenantLink>
-                    ) : (
-                      <Text variant="body">{line.itemName}</Text>
-                    )}
-                    <ItemFinalPriceTag
-                      effectivePrice={line.unitPrice}
-                      quantity={line.quantity}
-                      vat={line.vat}
+                <li className="flex flex-col gap-2 border-b pb-3" key={line.id}>
+                  {line.itemId ? (
+                    <TenantLink href={TENANT_ROUTES.ADMIN_ITEM(line.itemId)}>
+                      <Text className="underline-offset-2 hover:underline" variant="body">
+                        {line.itemName}
+                      </Text>
+                    </TenantLink>
+                  ) : (
+                    <Text variant="body">{line.itemName}</Text>
+                  )}
+                  <div className="flex gap-3">
+                    <Image
+                      alt={line.itemName}
+                      classNameContainer="relative size-20 shrink-0 self-start overflow-hidden rounded-md border bg-muted"
+                      classNamePlaceholder="rounded-md border-0"
+                      fill
+                      imageUrl={line.imageUrl}
+                      sizes="80px"
                     />
+                    <div className="flex-1">
+                      <ItemPriceBreakdown
+                        discount={line.discount}
+                        excise={line.excise}
+                        packagingSize={line.packagingSize}
+                        price={line.price}
+                        quantity={line.quantity}
+                        vat={line.vat}
+                      />
+                    </div>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <Text className="self-end py-2">
+        <Text className="text-highlighted self-end py-2 font-medium">
           {t("orderTotal", { amount: formatAmount(order.total, 2) })}
         </Text>
       </CardContent>

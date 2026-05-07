@@ -5,9 +5,39 @@ import { getTranslations } from "next-intl/server"
 import fs from "node:fs/promises"
 import path from "node:path"
 
+import { LineBreakdown } from "@/features/items/types"
+import { computeLineBreakdown } from "@/features/items/utils"
 import { OrderStatus } from "@/generated/prisma/client"
 import { formats } from "@/i18n/formats"
-import { isValorized } from "@/utils/basic.utils"
+
+type BreakdownTranslator = (key: string, values?: Record<string, number | string>) => string
+
+function buildBreakdownLines(b: LineBreakdown, t: BreakdownTranslator): string[] {
+  const fmt = (n: number) => eurFormatter.format(n)
+  const showPackaging = b.packagingSize > 1
+  const lines: string[] = [`${t("price")}: ${fmt(b.price)}`]
+  if (showPackaging) {
+    lines.push(`× ${t("packaging", { size: b.packagingSize })} = ${fmt(b.packageBasePrice)}`)
+  }
+  if (b.hasDiscount) {
+    lines.push(
+      `− ${t("discount", { percent: b.discount ?? 0 })}: −${fmt(
+        b.packageBasePrice - b.packageEffectivePrice
+      )}`
+    )
+  }
+  if (b.hasExcise) {
+    lines.push(`+ ${t("excise")}: +${fmt(b.packageExciseAmount)}`)
+  }
+  if (b.hasDiscount || b.hasExcise || showPackaging) {
+    lines.push(`= ${t("preTaxUnit")}: ${fmt(b.packagePreTaxPrice)}`)
+  }
+  lines.push(`× ${t("quantity", { quantity: b.quantity })} = ${fmt(b.preTaxLine)}`)
+  if (b.hasVat) {
+    lines.push(`+ ${t("vat", { percent: b.vat ?? 0 })}: +${fmt(b.vatAmount)}`)
+  }
+  return lines
+}
 
 const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
 const orderCardLongDateFormatter = new Intl.DateTimeFormat("it-IT", formats.dateTime.long)
@@ -23,11 +53,15 @@ type OrderForPdf = {
   createdAt: Date
   id: string
   items: {
+    discount: null | number
+    excise: null | number
     itemName: string
+    packagingSize: number
+    price: null | number
     quantity: number
     subtotal: number
     unitPrice: number
-    vat: number | null
+    vat: null | number
   }[]
   status: OrderStatus
   total: number
@@ -87,22 +121,37 @@ export async function renderOrderPdf({
   doc.setTextColor(...COLORS.muted)
   doc.text(t("linesHeading").toUpperCase(), margin, headingY)
 
-  const head: [string, string, string, string][] = [
-    [t("colItem"), t("colQuantity"), t("colUnitPrice"), t("colSubtotal")],
-  ]
-  type Cell = string | { colSpan?: number; content: string }
-  const body: Cell[][] = order.items.map((line) => {
-    const unitPriceFormatted = eurFormatter.format(line.unitPrice)
-    const priceCell =
-      isValorized(line.vat) && line.vat > 0
-        ? `${unitPriceFormatted} + ${line.vat}% iva`
-        : unitPriceFormatted
-    return [line.itemName, String(line.quantity), priceCell, eurFormatter.format(line.subtotal)]
+  const tBreakdown = await getTranslations({
+    locale: "it",
+    namespace: "features.items.ItemPriceBreakdown",
   })
+
+  const head: [string, string][] = [[t("colItem"), t("colSubtotal")]]
+  type Cell = string | { colSpan?: number; content: string; styles?: Record<string, unknown> }
+  const body: Cell[][] = []
+  const breakdownRowIndices: number[] = []
+
+  for (const line of order.items) {
+    const breakdown = computeLineBreakdown({
+      discount: line.discount,
+      excise: line.excise,
+      packagingSize: line.packagingSize,
+      price: line.price,
+      quantity: line.quantity,
+      vat: line.vat,
+    })
+    body.push([line.itemName, eurFormatter.format(line.subtotal)])
+    const lines = buildBreakdownLines(breakdown, tBreakdown)
+    if (lines.length > 0) {
+      breakdownRowIndices.push(body.length)
+      body.push([{ colSpan: 2, content: lines.join("\n") }])
+    }
+  }
+
   const totalRowIndex = body.length
   body.push([
     {
-      colSpan: 4,
+      colSpan: 2,
       content: `${t("pdfTotalLabel")}: ${eurFormatter.format(order.total)}`,
     },
   ])
@@ -111,9 +160,7 @@ export async function renderOrderPdf({
     body,
     columnStyles: {
       0: { cellWidth: "auto" },
-      1: { cellWidth: 18, halign: "right" },
-      2: { cellWidth: 40, halign: "right" },
-      3: { cellWidth: 32, halign: "right" },
+      1: { cellWidth: 32, halign: "right" },
     },
     didDrawPage: () => {
       doc.setFont("helvetica", "normal")
@@ -128,6 +175,11 @@ export async function renderOrderPdf({
     didParseCell: (data) => {
       if (data.section === "head" && data.column.index > 0) {
         data.cell.styles.halign = "right"
+      }
+      if (data.section === "body" && breakdownRowIndices.includes(data.row.index)) {
+        data.cell.styles.fontSize = 8
+        data.cell.styles.textColor = COLORS.muted
+        data.cell.styles.fillColor = [255, 255, 255]
       }
       if (data.section === "body" && data.row.index === totalRowIndex) {
         data.cell.styles.fontStyle = "bold"

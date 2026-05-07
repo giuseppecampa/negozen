@@ -221,17 +221,21 @@ model Order {
 }
 
 model OrderItem {
-  id        String  @id @default(cuid())
-  orderId   String
-  itemId    String?
-  itemName  String
-  unitPrice Float
-  quantity  Int
-  subtotal  Float
-  vat       Float?
-  imageUrl  String?
-  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  item      Item?   @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  id            String  @id @default(cuid())
+  orderId       String
+  itemId        String?
+  itemName      String
+  price         Float?
+  discount      Float?
+  excise        Float?
+  packagingSize Int     @default(1)
+  unitPrice     Float
+  quantity      Int
+  subtotal      Float
+  vat           Float?
+  imageUrl      String?
+  order         Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  item          Item?   @relation(fields: [itemId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
   @@index([itemId])

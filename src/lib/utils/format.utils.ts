@@ -6,3 +6,7 @@ export function formatAmount(amount: number | null, fractionDigits: number) {
     }) || ""
   )
 }
+
+export function formatCurrency(amount: number) {
+  return `${formatAmount(amount, 2)}€`
+}
