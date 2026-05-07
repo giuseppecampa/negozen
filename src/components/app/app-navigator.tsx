@@ -56,8 +56,7 @@ function AppNavigatorLink({
     <TenantLink
       className={cn(
         buttonVariants({ size: "icon", variant: isSelected ? "default" : "ghost" }),
-        "text-background hover:bg-background hover:text-foreground min-w-9 rounded-full duration-300 sm:w-auto sm:px-3 [&_svg:not([class*='size-'])]:size-5",
-        isSelected && "bg-background text-foreground",
+        "min-w-9 rounded-full duration-300 sm:w-auto sm:px-3 [&_svg:not([class*='size-'])]:size-5",
         isPending && "animate-pulse",
         link.classNameLink
       )}
@@ -94,7 +93,7 @@ function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
   }, [pathname, optimisticRoute])
 
   return (
-    <nav className="supports-backdrop-filter:bg-foreground/75! glass fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full p-1 shadow-lg!">
+    <nav className="glass fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 rounded-full border p-1 shadow-lg!">
       {NAVIGATOR_LINKS[personType].map((link) => {
         const baseRoute = link.route.split("?")[0]
         const isPending = optimisticRoute === link.route
