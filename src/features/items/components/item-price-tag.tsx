@@ -44,7 +44,7 @@ function ItemPriceTag({
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
           >{`${formatAmount(packageEffectivePrice, 2)}€`}</Text>
-          {vat && (
+          {!!vat && (
             <Text
               className="text-highlighted leading-none font-medium"
               tone="muted"

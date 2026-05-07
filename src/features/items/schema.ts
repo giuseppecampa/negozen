@@ -25,6 +25,7 @@ export const createItemSchema = z.object({
       .max(100, "zod.invalid.percentage")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
+      .transform((v) => v ?? 0)
   ),
   image: z
     .instanceof(File)
@@ -43,6 +44,7 @@ export const createItemSchema = z.object({
       .int("zod.invalid.integer")
       .min(1, "features.items.schema.packagingSize.min")
       .optional()
+      .transform((v) => v ?? 1)
   ),
   price: z.preprocess(
     znum,
@@ -51,6 +53,7 @@ export const createItemSchema = z.object({
       .min(0, "zod.invalid.price")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
+      .transform((v) => v ?? 0)
   ),
   vat: z.preprocess(
     znum,
@@ -60,6 +63,7 @@ export const createItemSchema = z.object({
       .max(100, "zod.invalid.percentage")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
+      .transform((v) => v ?? 0)
   ),
 })
 
@@ -77,18 +81,15 @@ export const itemAdapter = {
       brand: safeField(shape.brand, values.brand, values.brand),
       category: safeField(shape.category, values.category, values.category),
       description: safeField(shape.description, values.description, values.description),
-      discount: safeField(shape.discount, values.discount, null) ?? null,
+      discount: safeField(shape.discount, values.discount, null),
       name: safeField(shape.name, values.name, values.name),
-      packagingSize: safeField(shape.packagingSize, values.packagingSize, 1) ?? 1,
-      price: safeField(shape.price, values.price, null) ?? null,
-      vat: safeField(shape.vat, values.vat, null) ?? null,
+      packagingSize: safeField(shape.packagingSize, values.packagingSize, 1),
+      price: safeField(shape.price, values.price, null),
+      vat: safeField(shape.vat, values.vat, null),
     }
     return {
       ...parsedValues,
-      effectivePrice: computeEffectivePrice(
-        parsedValues.price ?? null,
-        parsedValues.discount ?? null
-      ),
+      effectivePrice: computeEffectivePrice(parsedValues.price, parsedValues.discount),
     }
   },
   toForm: (item: Item): UpdateItemInput => ({

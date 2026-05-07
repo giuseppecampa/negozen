@@ -293,7 +293,6 @@ function ItemCard(props: ItemCardProps) {
             {item.name}
           </CardTitle>
         </CardHeader>
-        <div className="w-full grow" />
         <CardContent className="flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
           {item.packagingSize > 1 && (
             <Badge className="flex items-center justify-between self-end" variant="highlighted">
@@ -314,6 +313,7 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
+      <div className="w-full grow" />
       <ItemCardFooter {...props} />
     </Card>
   )
