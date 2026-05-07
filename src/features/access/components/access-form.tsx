@@ -21,6 +21,7 @@ import { Text } from "@/components/ui/text"
 import { redirectAfterAccess } from "@/features/access/actions"
 import { OtpOutput, otpSchema, PhoneOutput, phoneSchema } from "@/features/access/schema"
 import { acceptTenantInvite } from "@/features/tenants/actions"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { focusInput, selectInput } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -93,6 +94,7 @@ type AccessFormOtpProps = {
 function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
   const t = useTranslations("features.access.AccessForm")
   const tActions = useTranslations("actions.access")
+  const { run } = useActionTransition()
 
   const form = useForm({
     defaultValues: { otp: "" },
@@ -131,22 +133,15 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
   }
 
   async function handleSubmit({ otp }: OtpOutput) {
-    toast.promise(
-      verifyOtp({ otp }).catch((error) => {
-        if (error.message === "invalid_code") {
-          throw new Error("invalid_code")
-        }
-      }),
-      {
-        error: ({ message }) => {
-          form.reset()
-          focusInput("otp")
-          return message === "invalid_code" ? tActions("otpInvalid") : tActions("otpVerifyError")
-        },
-        loading: tActions("otpVerifyLoading"),
-        success: tActions("signedIn"),
-      }
-    )
+    run(() => verifyOtp({ otp }), {
+      error: ({ message }) => {
+        form.reset()
+        focusInput("otp")
+        return message === "invalid_code" ? tActions("otpInvalid") : tActions("otpVerifyError")
+      },
+      loading: tActions("otpVerifyLoading"),
+      success: tActions("signedIn"),
+    })
   }
 
   return (

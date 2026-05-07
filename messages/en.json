@@ -54,9 +54,11 @@
       "statusUpdated": "Order status updated"
     },
     "tenants": {
+      "activateLoading": "Activating...",
       "activated": "Tenant activated",
       "createLoading": "Creating...",
       "created": "Tenant created",
+      "deactivateLoading": "Deactivating...",
       "deactivated": "Tenant deactivated",
       "invalidInvite": "This invite link is invalid or has expired.",
       "inviteCreateError": "Error while creating the invite",

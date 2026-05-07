@@ -54,9 +54,11 @@
       "statusUpdated": "Stato dell’ordine aggiornato"
     },
     "tenants": {
+      "activateLoading": "Attivazione in corso...",
       "activated": "Tenant attivato",
       "createLoading": "Creazione in corso...",
       "created": "Tenant creato",
+      "deactivateLoading": "Disattivazione in corso...",
       "deactivated": "Tenant disattivato",
       "invalidInvite": "Il link di invito non è valido o è scaduto.",
       "inviteCreateError": "Errore nella creazione dell’invito",

@@ -2,8 +2,7 @@
 
 import { Check, CheckCheck, ChevronDown, Download, Phone, X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
-import { useEffect, useRef, useState, useTransition } from "react"
-import { toast } from "sonner"
+import { useEffect, useRef, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -16,10 +15,10 @@ import { ItemFinalPriceTag } from "@/features/items/components/item-final-price-
 import { updateOrderStatus } from "@/features/orders/actions"
 import { Order } from "@/features/orders/types"
 import { OrderStatus } from "@/generated/prisma/enums"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
-import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -33,7 +32,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   const wasPending = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
   const [itemsOpen, setItemsOpen] = useState(order.status === OrderStatus.OPEN)
-  const [isPending, startTransition] = useTransition()
+  const { isPending, run } = useActionTransition()
 
   useEffect(() => {
     if (wasPending.current && !isPending) {
@@ -54,21 +53,16 @@ function OrderAdminCard({ order }: { order: Order }) {
       })
       if (!confirmed) return
     }
-    toast.promise(
-      updateOrderStatus(order.id, nextStatus).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading,
-        success: (result) => {
-          checkActionResult(result)
-          if (nextStatus === OrderStatus.REJECTED || nextStatus === OrderStatus.CLOSED) {
-            window.scrollTo({ behavior: "smooth", top: 0 })
-          }
-          startTransition(router.refresh)
-          return success
-        },
-      }
-    )
+    run(() => updateOrderStatus(order.id, nextStatus), {
+      loading,
+      onSuccess: () => {
+        if (nextStatus === OrderStatus.REJECTED || nextStatus === OrderStatus.CLOSED) {
+          window.scrollTo({ behavior: "smooth", top: 0 })
+        }
+        router.refresh()
+      },
+      success,
+    })
   }
 
   return (

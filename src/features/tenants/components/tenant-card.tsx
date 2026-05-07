@@ -2,7 +2,6 @@
 
 import { Copy, ExternalLink, RefreshCw, Settings } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { toast } from "sonner"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -10,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/constants/routes.constants"
 import { createTenantInvite } from "@/features/tenants/actions"
 import { Tenant } from "@/generated/prisma/browser"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -24,9 +24,10 @@ function TenantCard(props: TenantCardProps) {
   const { className, tenant } = props
   const t = useTranslations("features.tenants.TenantCard")
   const tActions = useTranslations("actions.tenants")
+  const { run } = useActionTransition()
 
   async function handleInvite() {
-    toast.promise(createTenantInvite(tenant.id), {
+    run(() => createTenantInvite(tenant.id), {
       error: tActions("inviteCreateError"),
       loading: tActions("inviteCreateLoading"),
       success: async (invite) => {

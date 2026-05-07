@@ -40,8 +40,8 @@ export const ordersSearchParamsCache = createSearchParamsCache(ordersParsers)
 export function getNumberOfAppliedOrdersFilters({ states, timeRange }: OrdersSearchParams) {
   const sorted = [...states].sort().join(",")
   const defaultSorted = [...ORDERS_DEFAULT_STATES].sort().join(",")
-  const statesApplied = sorted !== defaultSorted ? 1 : 0
-  const timeRangeApplied = timeRange !== "all" ? 1 : 0
+  const statesApplied = sorted === defaultSorted ? 0 : 1
+  const timeRangeApplied = timeRange === "all" ? 0 : 1
   return statesApplied + timeRangeApplied
 }
 

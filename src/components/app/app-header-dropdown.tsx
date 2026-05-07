@@ -3,7 +3,6 @@
 import { Ellipsis, LogOut, Moon, Sun } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
-import { toast } from "sonner"
 
 import { authClient } from "@/clients/auth.client"
 import { Button } from "@/components/ui/button"
@@ -14,12 +13,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
+import { useActionTransition } from "@/hooks/use-action-transition"
 
 function AppHeaderDropdown({ slug }: { slug?: string }) {
   const locale = useLocale()
   const t = useTranslations("components.AppHeaderDropdown")
   const tActions = useTranslations("actions.access")
   const { resolvedTheme, setTheme } = useTheme()
+  const { run } = useActionTransition()
   const isDark = resolvedTheme === "dark"
 
   function handleToggleTheme() {
@@ -27,9 +28,9 @@ function AppHeaderDropdown({ slug }: { slug?: string }) {
   }
 
   function handleSignOut() {
-    toast.promise(
-      authClient
-        .signOut({
+    run(
+      () =>
+        authClient.signOut({
           fetchOptions: {
             onSuccess: () => {
               window.location.replace(
@@ -37,9 +38,12 @@ function AppHeaderDropdown({ slug }: { slug?: string }) {
               )
             },
           },
-        })
-        .catch(() => {}),
-      { loading: tActions("signOutLoading") }
+        }),
+      {
+        loading: tActions("signOutLoading"),
+        redirect: true,
+        success: "",
+      }
     )
   }
 

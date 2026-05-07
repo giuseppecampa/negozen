@@ -2,20 +2,18 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
-import { useEffect, useTransition } from "react"
+import { useEffect } from "react"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { LoaderOverlay } from "@/components/ui/loader-overlay"
 import { Text } from "@/components/ui/text"
 import { deleteItem, deleteItemImage, updateItem } from "@/features/items/actions"
 import { itemAdapter, UpdateItemOutput, updateItemSchema } from "@/features/items/schema"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { dialog } from "@/services/dialog.service"
-import { checkActionResult } from "@/utils/action.client.utils"
 
 import { ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
@@ -31,7 +29,7 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   const t = useTranslations("features.items.ItemUpdateView")
   const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
-  const [isPending, startTransition] = useTransition()
+  const { run } = useActionTransition()
 
   const form = useForm({
     defaultValues: itemAdapter.toForm(item),
@@ -41,18 +39,11 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   useEffect(form.reset, [])
 
   async function handleUpdate(values: UpdateItemOutput) {
-    toast.promise(
-      updateItem(values).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading: tActions("updateLoading"),
-        success: (result) => {
-          checkActionResult(result)
-          startTransition(router.refresh)
-          return tActions("updated")
-        },
-      }
-    )
+    run(() => updateItem(values), {
+      loading: tActions("updateLoading"),
+      onSuccess: () => router.refresh(),
+      success: tActions("updated"),
+    })
   }
 
   async function handleDeleteItem() {
@@ -62,17 +53,11 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
         title: t("deleteConfirmTitle"),
       })
     ) {
-      toast.promise(
-        deleteItem({ id: item.id }).catch(() => {}),
-        {
-          error: (error) => error.message,
-          loading: tActions("deleteLoading"),
-          success: (result) => {
-            checkActionResult(result)
-            return tActions("deleted")
-          },
-        }
-      )
+      run(() => deleteItem({ id: item.id }), {
+        loading: tActions("deleteLoading"),
+        redirect: true,
+        success: tActions("deleted"),
+      })
     }
   }
 
@@ -83,17 +68,11 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
         title: t("removeImageConfirmTitle"),
       })
     ) {
-      toast.promise(
-        deleteItemImage({ id: item.id }).catch(() => {}),
-        {
-          error: (error) => error.message,
-          loading: tActions("imageRemoveLoading"),
-          success: (result) => {
-            checkActionResult(result)
-            return result?.success
-          },
-        }
-      )
+      run(() => deleteItemImage({ id: item.id }), {
+        loading: tActions("imageRemoveLoading"),
+        onSuccess: () => router.refresh(),
+        success: (result) => result.success,
+      })
     }
   }
 
@@ -140,7 +119,6 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
           </Button>
         </CardContent>
       </Card>
-      <LoaderOverlay isVisible={isPending} />
     </div>
   )
 }

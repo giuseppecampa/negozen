@@ -2,8 +2,6 @@
 
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTransition } from "react"
-import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Heading } from "@/components/ui/heading"
@@ -14,10 +12,10 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { CartItemCard } from "@/features/cart/components/cart-item-card"
 import { createOrderFromCart } from "@/features/orders/actions"
 import { Item } from "@/generated/prisma/browser"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { useCartProvider } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
-import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
 import { safeNumber } from "@/utils/safety.utils"
 
@@ -32,7 +30,7 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
   const tActions = useTranslations("actions.orders")
   const { items: cartItems, pendingItemIds } = useCartProvider()
   const router = useTenantRouter()
-  const [isPending, startTransition] = useTransition()
+  const { isPending, run } = useActionTransition()
 
   const isSubmitDisabled = isPending || pendingItemIds.size > 0
 
@@ -78,18 +76,10 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
       titleConfirm: t("completeOrderConfirm"),
     })
     if (confirmed) {
-      startTransition(() => {
-        toast.promise(
-          createOrderFromCart().catch(() => {}),
-          {
-            error: (error) => error.message,
-            loading: tActions("createLoading"),
-            success: (result) => {
-              checkActionResult(result)
-              return tActions("created")
-            },
-          }
-        )
+      run(() => createOrderFromCart(), {
+        loading: tActions("createLoading"),
+        redirect: true,
+        success: tActions("created"),
       })
     }
   }

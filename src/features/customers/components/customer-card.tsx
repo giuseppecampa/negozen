@@ -2,8 +2,7 @@
 
 import { Ban, Check, Phone, ShoppingBag, X } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useEffect, useRef, useTransition } from "react"
-import { toast } from "sonner"
+import { useEffect, useRef } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,11 +12,11 @@ import { Text } from "@/components/ui/text"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
 import { Customer } from "@/features/customers/types"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { TENANT_ROUTES } from "@/lib/constants/routes.constants"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
-import { checkActionResult } from "@/utils/action.client.utils"
 
 function CustomerCard({ customer }: { customer: Customer }) {
   const t = useTranslations("features.customers.CustomersList")
@@ -25,7 +24,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
   const router = useTenantRouter()
   const wasPending = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
-  const [isPending, startTransition] = useTransition()
+  const { isPending, run } = useActionTransition()
 
   useEffect(() => {
     if (wasPending.current && !isPending) {
@@ -37,18 +36,11 @@ function CustomerCard({ customer }: { customer: Customer }) {
   const title = getUserDisplayName(customer)
 
   function approve() {
-    toast.promise(
-      approveCustomer(customer.id).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading: tActions("approveLoading"),
-        success: (result) => {
-          checkActionResult(result)
-          startTransition(router.refresh)
-          return tActions("approved")
-        },
-      }
-    )
+    run(() => approveCustomer(customer.id), {
+      loading: tActions("approveLoading"),
+      onSuccess: () => router.refresh(),
+      success: tActions("approved"),
+    })
   }
 
   async function reject() {
@@ -59,18 +51,11 @@ function CustomerCard({ customer }: { customer: Customer }) {
       titleConfirm: t("rejectConfirmConfirm"),
     })
     if (!confirmed) return
-    toast.promise(
-      rejectCustomer(customer.id).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading: tActions("rejectLoading"),
-        success: (result) => {
-          checkActionResult(result)
-          startTransition(router.refresh)
-          return tActions("rejected")
-        },
-      }
-    )
+    run(() => rejectCustomer(customer.id), {
+      loading: tActions("rejectLoading"),
+      onSuccess: () => router.refresh(),
+      success: tActions("rejected"),
+    })
   }
 
   return (

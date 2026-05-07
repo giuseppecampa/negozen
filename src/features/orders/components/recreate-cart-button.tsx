@@ -2,17 +2,16 @@
 
 import { RotateCcw } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTransition } from "react"
-import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { resetCartFromOrder } from "@/features/cart/actions"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { useCartProvider } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
 
 function RecreateCartButton({ orderId }: { orderId: string }) {
   const { totalQuantity } = useCartProvider()
-  const [isPending, startTransition] = useTransition()
+  const { isPending, run } = useActionTransition()
   const t = useTranslations("features.orders.RecreateCartButton")
   const tActions = useTranslations("actions.cart")
 
@@ -26,15 +25,10 @@ function RecreateCartButton({ orderId }: { orderId: string }) {
       })
       if (!confirmed) return
     }
-    startTransition(() => {
-      toast.promise(
-        resetCartFromOrder(orderId).catch(() => {}),
-        {
-          error: (error) => error.message,
-          loading: tActions("recreateLoading"),
-          success: tActions("recreated"),
-        }
-      )
+    run(() => resetCartFromOrder(orderId), {
+      loading: tActions("recreateLoading"),
+      redirect: true,
+      success: tActions("recreated"),
     })
   }
 

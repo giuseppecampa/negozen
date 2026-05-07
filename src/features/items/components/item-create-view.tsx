@@ -4,13 +4,12 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 
 import { Text } from "@/components/ui/text"
 import { createItem } from "@/features/items/actions"
 import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/items/schema"
 import { TenantMemberRole } from "@/generated/prisma/browser"
-import { checkActionResult } from "@/utils/action.client.utils"
+import { useActionTransition } from "@/hooks/use-action-transition"
 
 import { ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
@@ -24,6 +23,7 @@ type ItemCreateViewProps = {
 function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
   const t = useTranslations("features.items.ItemCreateView")
   const tActions = useTranslations("actions.items")
+  const { run } = useActionTransition()
 
   const form = useForm({
     defaultValues: {
@@ -44,17 +44,11 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
   useEffect(form.reset, [])
 
   async function handleCreate(values: CreateItemOutput) {
-    toast.promise(
-      createItem(values).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading: tActions("createLoading"),
-        success: (result) => {
-          checkActionResult(result)
-          return tActions("created")
-        },
-      }
-    )
+    run(() => createItem(values), {
+      loading: tActions("createLoading"),
+      redirect: true,
+      success: tActions("created"),
+    })
   }
 
   return (

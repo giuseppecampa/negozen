@@ -4,16 +4,16 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 
 import { createTenant } from "@/features/tenants/actions"
 import { CreateTenantOutput, createTenantSchema } from "@/features/tenants/schema"
-import { checkActionResult } from "@/utils/action.client.utils"
+import { useActionTransition } from "@/hooks/use-action-transition"
 
 import { TenantForm } from "./tenant-form"
 
 function TenantCreateView() {
   const tActions = useTranslations("actions.tenants")
+  const { run } = useActionTransition()
 
   const form = useForm({
     defaultValues: {
@@ -32,17 +32,11 @@ function TenantCreateView() {
   useEffect(form.reset, [])
 
   async function handleCreate(values: CreateTenantOutput) {
-    toast.promise(
-      createTenant(values).catch(() => {}),
-      {
-        error: (error) => error.message,
-        loading: tActions("createLoading"),
-        success: (result) => {
-          checkActionResult(result)
-          return tActions("created")
-        },
-      }
-    )
+    run(() => createTenant(values), {
+      loading: tActions("createLoading"),
+      redirect: true,
+      success: tActions("created"),
+    })
   }
 
   return (

@@ -2,11 +2,10 @@
 
 import { Circle, Power } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTransition } from "react"
-import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { setTenantIsActive } from "@/features/tenants/actions"
+import { useActionTransition } from "@/hooks/use-action-transition"
 import { dialog } from "@/services/dialog.service"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -18,7 +17,7 @@ type TenantActiveToggleProps = {
 export function TenantActiveToggle({ isActive, tenantId }: TenantActiveToggleProps) {
   const t = useTranslations("features.tenants.TenantActiveToggle")
   const tActions = useTranslations("actions.tenants")
-  const [isPending, startTransition] = useTransition()
+  const { isPending, run } = useActionTransition()
 
   async function handleClick() {
     const confirmed = await dialog.confirm({
@@ -26,13 +25,9 @@ export function TenantActiveToggle({ isActive, tenantId }: TenantActiveTogglePro
       title: isActive ? t("confirmDeactivateTitle") : t("confirmActivateTitle"),
     })
     if (confirmed) {
-      startTransition(async () => {
-        const result = await setTenantIsActive(tenantId, !isActive)
-        if (result?.error) {
-          toast.error(result.error)
-        } else {
-          toast.success(isActive ? tActions("deactivated") : tActions("activated"))
-        }
+      run(() => setTenantIsActive(tenantId, !isActive), {
+        loading: isActive ? tActions("deactivateLoading") : tActions("activateLoading"),
+        success: isActive ? tActions("deactivated") : tActions("activated"),
       })
     }
   }
