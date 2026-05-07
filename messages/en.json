@@ -121,6 +121,12 @@
     "InputTextarea": {
       "placeholder": "Digit.."
     },
+    "AppHeaderDropdown": {
+      "triggerLabel": "Options",
+      "themeLight": "Light theme",
+      "themeDark": "Dark theme",
+      "signOut": "Sign out"
+    },
     "RefreshButton": {
       "label": "Refresh"
     },

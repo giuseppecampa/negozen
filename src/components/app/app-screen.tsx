@@ -7,11 +7,10 @@ import { useSearchParams, useSelectedLayoutSegments } from "next/navigation"
 import React from "react"
 
 import { AppHeader } from "@/components/app/app-header"
+import { AppHeaderDropdown } from "@/components/app/app-header-dropdown"
 import { AdminNavigatorBadges, AppNavigator } from "@/components/app/app-navigator"
 import { BackLink } from "@/components/ui/back-link"
-import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
-import { SignOutButton } from "@/features/access/components/sign-out-button"
 import { PersonType } from "@/features/tenants/queries"
 import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
@@ -96,8 +95,7 @@ function AppOwnerScreen({ children }: React.PropsWithChildren) {
             <ArrowLeft className="size-5" />
           </BackLink>
           <Text className="grow">{t("ownerTitle")}</Text>
-          <SignOutButton />
-          <ModeToggle />
+          <AppHeaderDropdown />
         </div>
       </header>
       <div className="mt-header">{children}</div>

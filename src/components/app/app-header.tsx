@@ -4,12 +4,12 @@ import { User } from "better-auth"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 
+import { AppHeaderDropdown } from "@/components/app/app-header-dropdown"
 import { NAVIGATOR_LINKS } from "@/components/app/app-navigator.constants"
 import { AppRefreshButton } from "@/components/app/app-refresh-button"
 import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
-import { SignOutButton } from "@/features/access/components/sign-out-button"
 import { CustomersSearchCommand } from "@/features/customers/components/customers-search-command"
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
@@ -67,8 +67,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
             <Text className="grow">{matchedLink?.label ?? tenant.name}</Text>
           </>
         )}
-        {!!user && <SignOutButton slug={tenant?.slug} />}
-        <ModeToggle />
+        {user ? <AppHeaderDropdown slug={tenant?.slug} /> : <ModeToggle />}
       </div>
       {withSubHeader && (
         <div className="h-header flex items-center justify-between gap-3 p-2 pt-1">
