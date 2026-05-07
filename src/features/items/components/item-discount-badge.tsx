@@ -21,7 +21,7 @@ function ItemDiscountBadge({ className, discount, size = "sm" }: ItemDiscountBad
           className="text-badge-foreground leading-none font-medium"
           variant={size === "lg" ? "lead" : "body"}
         >
-          {`${discount}%`}
+          {`-${discount}%`}
         </Text>
       </div>
     )
