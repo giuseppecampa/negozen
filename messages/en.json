@@ -141,7 +141,7 @@
   },
   "emails": {
     "customerRequest": {
-      "subject": "New activation request · {tenantName}",
+      "subject": "Customer request from {customerName} · {tenantName}",
       "title": "New activation request",
       "intro": "A customer requested to be activated on {tenantName}. Review the request and approve or reject it from the dashboard.",
       "customerLabel": "Customer",
@@ -151,7 +151,7 @@
       "noReply": "Automated email: please do not reply to this message."
     },
     "newOrder": {
-      "subject": "New order · {tenantName}",
+      "subject": "New order from {customerName} · {tenantName}",
       "title": "New order",
       "intro": "{customerName} created a new order on {tenantName}.",
       "pdfTitle": "Order from {customerName} on {orderDate}",

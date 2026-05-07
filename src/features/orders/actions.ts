@@ -116,7 +116,10 @@ export async function createOrderFromCart() {
         }
         await sendEmail({
           attachments: pdfAttachment ? [pdfAttachment] : undefined,
-          subject: tEmails("subject", { tenantName: tenant.name }),
+          subject: tEmails("subject", {
+            customerName,
+            tenantName: tenant.name,
+          }),
           template: NewOrderEmail({
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_ORDERS}`,
             customerName,

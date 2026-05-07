@@ -180,7 +180,10 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
           namespace: "emails.customerRequest",
         })
         await sendEmail({
-          subject: tEmails("subject", { tenantName: tenant.name }),
+          subject: tEmails("subject", {
+            customerName: getUserDisplayName(user),
+            tenantName: tenant.name,
+          }),
           template: CustomerRequestEmail({
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_CUSTOMERS}`,
             customerName: getUserDisplayName(user),

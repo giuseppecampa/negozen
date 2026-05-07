@@ -141,7 +141,7 @@
   },
   "emails": {
     "customerRequest": {
-      "subject": "Nuova richiesta di abilitazione · {tenantName}",
+      "subject": "Richiesta cliente da {customerName} · {tenantName}",
       "title": "Nuova richiesta di abilitazione",
       "intro": "Un cliente ha richiesto di essere abilitato a {tenantName}. Esamina la richiesta e approvala o rifiutala dalla dashboard.",
       "customerLabel": "Cliente",
@@ -151,7 +151,7 @@
       "noReply": "Email automatica: non rispondere a questo messaggio."
     },
     "newOrder": {
-      "subject": "Nuovo ordine · {tenantName}",
+      "subject": "Nuovo ordine da {customerName} · {tenantName}",
       "title": "Nuovo ordine",
       "intro": "{customerName} ha creato un nuovo ordine su {tenantName}.",
       "pdfTitle": "Ordine di {customerName} del {orderDate}",

@@ -158,7 +158,7 @@ function OrderAdminCard({ order }: { order: Order }) {
       </CardContent>
       <CardFooter className="mt-auto justify-end px-3">
         {isPending ? (
-          <Loader className="my-2 size-4" />
+          <Loader className="mx-auto my-2 size-4" />
         ) : (
           <>
             {order.status === OrderStatus.OPEN && (

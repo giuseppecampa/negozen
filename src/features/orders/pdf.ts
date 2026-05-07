@@ -6,9 +6,11 @@ import fs from "node:fs/promises"
 import path from "node:path"
 
 import { OrderStatus } from "@/generated/prisma/client"
+import { formats } from "@/i18n/formats"
 import { isValorized } from "@/utils/basic.utils"
 
 const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
+const orderCardLongDateFormatter = new Intl.DateTimeFormat("it-IT", formats.dateTime.long)
 const dateFormatter = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" })
 
 const COLORS = {
@@ -67,7 +69,7 @@ export async function renderOrderPdf({
   doc.setFontSize(16)
   doc.setTextColor(...COLORS.text)
   const titleLines = doc.splitTextToSize(
-    t("pdfTitle", { customerName, orderDate: dateFormatter.format(order.createdAt) }),
+    t("pdfTitle", { customerName, orderDate: orderCardLongDateFormatter.format(order.createdAt) }),
     pageWidth - margin * 2
   )
   doc.text(titleLines, margin, titleY)
