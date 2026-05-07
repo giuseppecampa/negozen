@@ -1,9 +1,10 @@
 "use client"
 
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, Download } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
@@ -29,7 +30,7 @@ function OrderCustomerCard({ defaultOpen, order }: OrderCustomerCardProps) {
   const [itemsOpen, setItemsOpen] = useState(defaultOpen)
 
   return (
-    <Card className="gap-2 py-3">
+    <Card className="gap-3 py-3">
       <CardHeader className="flex flex-col gap-3 px-3">
         <div className="flex w-full items-start justify-between gap-2">
           <CardTitle className="text-base">{format.dateTime(order.createdAt, "long")}</CardTitle>
@@ -37,22 +38,29 @@ function OrderCustomerCard({ defaultOpen, order }: OrderCustomerCardProps) {
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-2 px-3">
-        <Button
-          aria-expanded={itemsOpen}
-          className="self-end px-0!"
-          onClick={() => setItemsOpen((open) => !open)}
-          size="sm"
-          variant="ghostHighlighted"
-        >
-          {t(itemsOpen ? "hideItems" : "showItems", { count: order.items.length })}
-          <ChevronDown
-            aria-hidden
-            className={cn(
-              "shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
-              { "rotate-180": itemsOpen }
-            )}
-          />
-        </Button>
+        <div className="flex items-center justify-between gap-2">
+          <Badge asChild className="rounded-md" size="sm">
+            <a href={`/api/orders/${order.id}/pdf`} rel="noopener" target="_blank">
+              <Download />
+              {t("downloadPdf")}
+            </a>
+          </Badge>
+          <Button
+            aria-expanded={itemsOpen}
+            className="px-0!"
+            onClick={() => setItemsOpen((open) => !open)}
+            size="sm"
+            variant="ghostHighlighted"
+          >
+            {t(itemsOpen ? "hideItems" : "showItems", { count: order.items.length })}
+            <ChevronDown
+              className={cn(
+                "shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                { "rotate-180": itemsOpen }
+              )}
+            />
+          </Button>
+        </div>
         <div
           className={cn(
             "grid border-t transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
@@ -65,7 +73,6 @@ function OrderCustomerCard({ defaultOpen, order }: OrderCustomerCardProps) {
                 <li className="flex items-start gap-3" key={line.id}>
                   <Image
                     alt={line.itemName}
-                    aria-hidden
                     classNameContainer="relative size-11 shrink-0 overflow-hidden rounded-md border bg-muted"
                     classNamePlaceholder="rounded-md border-0"
                     fill

@@ -5,13 +5,19 @@ import { Resend } from "resend"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+type EmailAttachment = {
+  content: Buffer
+  filename: string
+}
+
 type SendEmailParams = {
+  attachments?: EmailAttachment[]
   subject: string
   template: ReactElement
   to: string | string[]
 }
 
-export async function sendEmail({ subject, template, to }: SendEmailParams) {
+export async function sendEmail({ attachments, subject, template, to }: SendEmailParams) {
   const recipients = Array.isArray(to) ? to : [to]
   if (recipients.length === 0) return
 
@@ -19,6 +25,7 @@ export async function sendEmail({ subject, template, to }: SendEmailParams) {
 
   try {
     await resend.emails.send({
+      attachments: attachments?.map((a) => ({ content: a.content, filename: a.filename })),
       from: `Negozen <info@negozen.it>`,
       html,
       subject,

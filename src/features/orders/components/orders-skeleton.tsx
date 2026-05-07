@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 function OrderCardSkeleton({ variant }: { variant: "admin" | "customer" }) {
   return (
-    <Card className="gap-2 py-3">
+    <Card className="gap-3 py-3">
       <CardHeader className="flex flex-col gap-3 px-3">
         <div className="flex w-full items-start justify-between gap-2">
           <Skeleton className="h-5 w-44" />

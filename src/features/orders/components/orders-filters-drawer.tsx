@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, Search, SlidersHorizontal, X } from "lucide-react"
+import { ArrowRight, RotateCcw, Search, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 
@@ -154,7 +154,7 @@ function OrdersFiltersDrawer() {
                 variant="outline"
               >
                 {t("clearAll")}
-                <SlidersHorizontal />
+                <RotateCcw />
               </Button>
             </DrawerClose>
           )}

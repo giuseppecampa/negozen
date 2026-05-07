@@ -9,6 +9,7 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
 import { NewOrderEmail } from "@/emails/new-order.email"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
+import { renderOrderPdf } from "@/features/orders/pdf"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
 import { sendEmail } from "@/services/email.service"
@@ -80,7 +81,11 @@ export async function createOrderFromCart() {
           total,
           userId: user.id,
         },
-        include: { items: { select: { itemName: true, quantity: true, subtotal: true } } },
+        include: {
+          items: {
+            select: { itemName: true, quantity: true, subtotal: true, unitPrice: true, vat: true },
+          },
+        },
       })
 
       if (cart) {
@@ -98,11 +103,23 @@ export async function createOrderFromCart() {
           locale: emailLocale,
           namespace: "emails.newOrder",
         })
+        const customerName = getUserDisplayName(user)
+        let pdfAttachment: { content: Buffer; filename: string } | undefined
+        try {
+          const pdf = await renderOrderPdf({
+            customerName,
+            order: createdOrder,
+          })
+          pdfAttachment = { content: pdf, filename: `order-${createdOrder.id}.pdf` }
+        } catch (error) {
+          console.error("[pdf] new order render failed", error)
+        }
         await sendEmail({
+          attachments: pdfAttachment ? [pdfAttachment] : undefined,
           subject: tEmails("subject", { tenantName: tenant.name }),
           template: NewOrderEmail({
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_ORDERS}`,
-            customerName: getUserDisplayName(user),
+            customerName,
             lines: createdOrder.items.map((line) => ({
               label: `${line.quantity} × ${line.itemName}`,
               subtotalFormatted: eurFormatter.format(line.subtotal),
