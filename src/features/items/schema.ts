@@ -27,6 +27,15 @@ export const createItemSchema = z.object({
       .optional()
       .transform((v) => v ?? 0)
   ),
+  excise: z.preprocess(
+    znum,
+    z.coerce
+      .number()
+      .min(0, "zod.invalid.price")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+      .transform((v) => v ?? 0)
+  ),
   image: z
     .instanceof(File)
     .refine((f) => f.size > 0, "zod.invalid.imageEmpty")
@@ -82,6 +91,7 @@ export const itemAdapter = {
       category: safeField(shape.category, values.category, values.category),
       description: safeField(shape.description, values.description, values.description),
       discount: safeField(shape.discount, values.discount, null),
+      excise: safeField(shape.excise, values.excise, null),
       name: safeField(shape.name, values.name, values.name),
       packagingSize: safeField(shape.packagingSize, values.packagingSize, 1),
       price: safeField(shape.price, values.price, null),
@@ -98,6 +108,7 @@ export const itemAdapter = {
     category: item.category,
     description: item.description ?? "",
     discount: item.discount?.toString() ?? "",
+    excise: item.excise?.toString() ?? "",
     id: item.id,
     name: item.name,
     packagingSize: item.packagingSize.toString(),

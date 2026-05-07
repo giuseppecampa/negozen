@@ -157,6 +157,7 @@ model Item {
   discount       Float?
   effectivePrice Float?
   vat            Float?
+  excise         Float?
   packagingSize  Int         @default(1)
   category       String      @default("uncategorized")
   brand          String      @default("unbranded")

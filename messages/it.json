@@ -490,6 +490,7 @@
         "createTitle": "Crea articolo",
         "description": "Descrizione",
         "discount": "Sconto",
+        "excise": "Accisa",
         "imageDropTitle": "Trascina qui un’immagine",
         "imageNotSquareWarning": "Si consiglia di caricare un’immagine più squadrata.",
         "imageProcessingError": "Si è verificato un errore nel processamento dell’immagine.",

@@ -72,17 +72,17 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
             <CardDescription>{text[mode].description}</CardDescription>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-12">
+            <FieldGroup className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-30">
               <FormInputText
                 autoFocus
-                className="col-span-full md:col-span-4"
+                className="col-span-full md:col-span-10"
                 control={form.control}
                 label={t("name")}
                 name="name"
                 required
               />
               <FormInputAutocomplete
-                className="col-span-full md:col-span-4"
+                className="col-span-full md:col-span-10"
                 control={form.control}
                 isRequired
                 label={t("category")}
@@ -90,7 +90,7 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
                 suggestions={categories.map((category) => ({ label: category, value: category }))}
               />
               <FormInputAutocomplete
-                className="col-span-full md:col-span-4"
+                className="col-span-full md:col-span-10"
                 control={form.control}
                 isRequired
                 label={t("brand")}
@@ -99,15 +99,23 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
               />
               <FormInputText
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
-                className="md:col-span-3"
+                className="md:col-span-15 xl:col-span-6"
                 control={form.control}
                 label={t("price")}
                 name="price"
                 type="number"
               />
               <FormInputText
+                addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
+                className="md:col-span-15 xl:col-span-6"
+                control={form.control}
+                label={t("excise")}
+                name="excise"
+                type="number"
+              />
+              <FormInputText
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
-                className="md:col-span-3"
+                className="md:col-span-10 xl:col-span-6"
                 control={form.control}
                 label={t("discount")}
                 name="discount"
@@ -115,14 +123,14 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
               />
               <FormInputText
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
-                className="md:col-span-3"
+                className="md:col-span-10 xl:col-span-6"
                 control={form.control}
                 label={t("vat")}
                 name="vat"
                 type="number"
               />
               <FormInputText
-                className="md:col-span-3"
+                className="col-span-full md:col-span-10 xl:col-span-6"
                 control={form.control}
                 label={t("packagingSize")}
                 name="packagingSize"

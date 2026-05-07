@@ -32,6 +32,7 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
       category: "",
       description: "",
       discount: "0",
+      excise: "0",
       image: undefined,
       name: "",
       packagingSize: "1",
