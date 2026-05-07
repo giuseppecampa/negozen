@@ -41,8 +41,8 @@
     "orders": {
       "acceptLoading": "Accettazione in corso...",
       "accepted": "Ordine accettato",
-      "closeLoading": "Completamento in corso...",
-      "closed": "Ordine completato",
+      "closeLoading": "Archiviazione in corso...",
+      "closed": "Ordine archiviato",
       "createLoading": "Invio dell’ordine...",
       "created": "Grazie per il tuo ordine!",
       "invalidStatusTransition": "Transizione di stato non consentita",
@@ -165,7 +165,7 @@
   "enums": {
     "OrderStatus": {
       "ACCEPTED": "Accettato",
-      "CLOSED": "Completato",
+      "CLOSED": "Archiviato",
       "OPEN": "In attesa",
       "REJECTED": "Rifiutato"
     }
@@ -403,7 +403,7 @@
     "orders": {
       "OrderAdminCard": {
         "accept": "Accetta",
-        "complete": "Completa",
+        "complete": "Pagamento concluso",
         "hideItems": "Nascondi {count, plural, one {# articolo} other {# articoli}}",
         "showItems": "Mostra {count, plural, one {# articolo} other {# articoli}}",
         "reject": "Rifiuta",
@@ -416,6 +416,13 @@
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
         "total": "Totale"
+      },
+      "OrdersFiltersDrawer": {
+        "clearAll": "Reimposta i filtri",
+        "showResults": "Mostra risultati",
+        "statusTitle": "Stato",
+        "timeRangeTitle": "Periodo",
+        "title": "Filtra ordini"
       },
       "OrdersList": {
         "noResults": "Nessun ordine trovato"

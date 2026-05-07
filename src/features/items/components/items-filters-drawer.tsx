@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, Ban, ListFilter, X } from "lucide-react"
+import { ArrowRight, Ban, Search, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 
@@ -36,7 +36,7 @@ function ItemsFiltersDrawerTrigger() {
       size="icon"
       variant="outline"
     >
-      <ListFilter />
+      <Search />
       {numberOfAppliedFilters > 0 && (
         <div className="bg-badge absolute -top-2.5 -right-2.5 flex size-5 items-center justify-center rounded-full">
           <Text as="span" className="text-badge-foreground" variant="info">
@@ -53,6 +53,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
   const { areItemsFiltersOpen, setAreItemsFiltersOpen } = useContextProvider()
   const [searchParams, setSearchParams] = useQueryStates(itemsParsers)
   const numberOfAppliedFilters = getNumberOfAppliedFilters(searchParams)
+
   const { data: items, isDataFetching } = useQueryData<PaginatedItems>([
     TAGS.TENANT_ITEMS(tenantId),
     searchParams,

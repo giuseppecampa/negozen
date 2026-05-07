@@ -60,6 +60,9 @@ function OrderAdminCard({ order }: { order: Order }) {
         loading,
         success: (result) => {
           checkActionResult(result)
+          if (nextStatus === OrderStatus.REJECTED || nextStatus === OrderStatus.CLOSED) {
+            window.scrollTo({ behavior: "smooth", top: 0 })
+          }
           startTransition(router.refresh)
           return success
         },

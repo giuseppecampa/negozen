@@ -5,6 +5,7 @@ import getQueryClient from "@/clients/query.client"
 import { PageShell } from "@/components/ui/page-shell"
 import { TAGS } from "@/constants/tag.constants"
 import { requireTenantAdmin } from "@/features/access/dal"
+import { OrdersFiltersDrawer } from "@/features/orders/components/orders-filters-drawer"
 import { OrdersList } from "@/features/orders/components/orders-list"
 import { OrdersSkeleton } from "@/features/orders/components/orders-skeleton"
 import { ordersSearchParamsCache } from "@/features/orders/parsers"
@@ -31,6 +32,7 @@ async function PrefetchOrderSuggestions() {
 export default function (props: PageProps) {
   return (
     <PageShell offset="double-header-footer">
+      <OrdersFiltersDrawer />
       <Suspense fallback={<OrdersSkeleton />} key={JSON.stringify(use(props.searchParams))}>
         <OrdersContainer {...props} />
       </Suspense>

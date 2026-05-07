@@ -14,6 +14,7 @@ import { CustomersSearchCommand } from "@/features/customers/components/customer
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
+import { OrdersFiltersDrawerTrigger } from "@/features/orders/components/orders-filters-drawer"
 import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
 import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
 import { PersonType } from "@/features/tenants/queries"
@@ -87,7 +88,7 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
           )}
           {subHeader === "orders" && (
             <>
-              <OrdersTimeRangeFilter />
+              <OrdersFiltersDrawerTrigger />
               <OrdersSearchCommand tenantId={tenant.id} />
               <AppRefreshButton />
             </>

@@ -41,6 +41,10 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
   const searchFilter = q
     ? Prisma.sql`AND CONCAT_WS(' ', u.name, u.surname, u."businessName") ILIKE ${`%${q}%`}`
     : Prisma.empty
+  const stateFilter =
+    searchParams.states.length > 0
+      ? Prisma.sql`AND o.status::text IN (${Prisma.join(searchParams.states)})`
+      : Prisma.empty
 
   const countResult = await prisma.$queryRaw<{ count: bigint }[]>`
     SELECT COUNT(*)::bigint AS count
@@ -49,6 +53,7 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
     WHERE o."tenantId" = ${tenant.id}
     ${dateFilter}
     ${searchFilter}
+    ${stateFilter}
   `
   const totalCount = countResult.length > 0 ? Number(countResult[0].count) : 0
   const totalPages = Math.max(1, Math.ceil(totalCount / searchParams.pageSize))
@@ -63,6 +68,7 @@ async function cachedOrders(searchParams: OrdersSearchParams, tenant: Tenant) {
     WHERE o."tenantId" = ${tenant.id}
     ${dateFilter}
     ${searchFilter}
+    ${stateFilter}
     ORDER BY
       CASE o.status::text
         WHEN 'OPEN' THEN 0

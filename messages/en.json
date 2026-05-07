@@ -41,8 +41,8 @@
     "orders": {
       "acceptLoading": "Accepting...",
       "accepted": "Order accepted",
-      "closeLoading": "Completing...",
-      "closed": "Order completed",
+      "closeLoading": "Archiving...",
+      "closed": "Order archived",
       "createLoading": "Sending order...",
       "created": "Thank you for your order!",
       "invalidStatusTransition": "Status transition not allowed",
@@ -165,7 +165,7 @@
   "enums": {
     "OrderStatus": {
       "ACCEPTED": "Accepted",
-      "CLOSED": "Completed",
+      "CLOSED": "Archived",
       "OPEN": "Pending",
       "REJECTED": "Rejected"
     }
@@ -403,7 +403,7 @@
     "orders": {
       "OrderAdminCard": {
         "accept": "Accept",
-        "complete": "Complete",
+        "complete": "Payment received",
         "hideItems": "Hide {count, plural, one {# item} other {# items}}",
         "showItems": "Show {count, plural, one {# item} other {# items}}",
         "reject": "Reject",
@@ -416,6 +416,13 @@
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 item} other {# items}}",
         "total": "Total"
+      },
+      "OrdersFiltersDrawer": {
+        "clearAll": "Reset filters",
+        "showResults": "Show results",
+        "statusTitle": "Status",
+        "timeRangeTitle": "Time range",
+        "title": "Filter orders"
       },
       "OrdersList": {
         "noResults": "No orders found"

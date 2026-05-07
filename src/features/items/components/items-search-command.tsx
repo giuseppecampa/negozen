@@ -1,6 +1,5 @@
 "use client"
 
-import { Search } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useQueryStates } from "nuqs"
 import { useEffect, useState } from "react"
@@ -28,7 +27,6 @@ function ItemsSearchCommand({ tenantId }: { tenantId: string }) {
   return (
     <div className="contents">
       <InputAutocomplete
-        addons={[{ align: "inline-start", children: <Search /> }]}
         className={inputGroupToolbarClassName}
         enterKeyHint="search"
         errors={null}
