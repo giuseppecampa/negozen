@@ -58,11 +58,12 @@ export default async function () {
           <Separator className="bg-foreground/20" />
           <Heading as="h2">{t("discountedTitle")}</Heading>
           <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-            {discountedItems.rows.map((item) => (
+            {discountedItems.rows.map((item, index) => (
               <li className="contents" key={item.id}>
                 <ItemCard
                   href={TENANT_ROUTES.ANONYMOUS_ITEM(item.id)}
                   item={item}
+                  priority={index === 0}
                   role={TenantMemberRole.CUSTOMER}
                   sizes={ITEM_CARD_IMAGE_SIZES.HOME_DISCOUNTED}
                 />

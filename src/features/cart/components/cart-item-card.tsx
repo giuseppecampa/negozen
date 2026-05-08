@@ -3,7 +3,7 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
-import { ItemCardFooter } from "@/features/items/components/item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCardFooter } from "@/features/items/components/item-card"
 import { ItemPriceBreakdown } from "@/features/items/components/item-price-breakdown"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink } from "@/i18n/tenant-navigation"
@@ -37,7 +37,7 @@ function CartItemCard({ item }: { item: Item }) {
             classNameContainer={cn("h-full w-full", !item.available && "opacity-50")}
             fill
             imageUrl={item.imageUrl}
-            sizes="112px"
+            sizes={ITEM_CARD_IMAGE_SIZES.CART_ROW_THUMB}
           />
         </TenantLink>
         <div className={cn("flex-1", !item.available && "opacity-50")}>

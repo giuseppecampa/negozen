@@ -8,7 +8,7 @@ import { Heading } from "@/components/ui/heading"
 import { Image } from "@/components/ui/image"
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
-import { ItemCardFooter } from "@/features/items/components/item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCardFooter } from "@/features/items/components/item-card"
 import { ItemDiscountBadge } from "@/features/items/components/item-discount-badge"
 import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
 import { ItemPriceTag } from "@/features/items/components/item-price-tag"
@@ -35,7 +35,8 @@ export default async function ({ params }: PageProps) {
               classNamePlaceholder="border-b sm:border-r sm:border-b-0"
               fill
               imageUrl={item.imageUrl}
-              sizes="(max-width: 768px) 100vw, 50vw"
+              priority
+              sizes={ITEM_CARD_IMAGE_SIZES.DETAIL_PAGE}
             />
             <ItemDiscountBadge discount={item.discount} size="lg" />
           </div>

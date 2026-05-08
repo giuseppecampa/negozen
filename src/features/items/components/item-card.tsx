@@ -38,7 +38,9 @@ import { ItemExciseBadge } from "./item-excise-badge"
 import { ItemPriceTag } from "./item-price-tag"
 
 const ITEM_CARD_IMAGE_SIZES = {
+  CART_ROW_THUMB: "112px",
   DEFAULT: "(max-width: 639px) 50vw, (max-width: 767px) 33vw, (max-width: 1279px) 25vw, 17vw",
+  DETAIL_PAGE: "(max-width: 639px) 100vw, 50vw",
   HOME_DISCOUNTED: "(max-width: 639px) 50vw, 25vw",
   PREVIEW_DIALOG: "240px",
   PREVIEW_SIDEBAR: "280px",
@@ -252,8 +254,8 @@ type ItemCardProps = {
   className?: string
   href?: string
   item: Omit<Item, "createdAt" | "imagePublicId" | "tenantId" | "updatedAt">
+  priority?: boolean
   role: TenantMemberRole
-  /** Usa le costanti `ITEM_CARD_*_IMAGE_SIZES` esportate da questo modulo quando serve. */
   sizes?: string
   uploadedImage?: File
 }
@@ -278,7 +280,7 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
 }
 
 function ItemCard(props: ItemCardProps) {
-  const { href = "", item, sizes = ITEM_CARD_IMAGE_SIZES.DEFAULT, uploadedImage } = props
+  const { href = "", item, priority, sizes = ITEM_CARD_IMAGE_SIZES.DEFAULT, uploadedImage } = props
   const t = useTranslations("features.items.ItemCard")
   const isLinkable = !!href
   return (
@@ -291,6 +293,7 @@ function ItemCard(props: ItemCardProps) {
           fill
           imageFile={uploadedImage}
           imageUrl={item.imageUrl}
+          priority={priority}
           sizes={sizes}
         />
         <ItemDiscountBadge discount={item.discount} />
