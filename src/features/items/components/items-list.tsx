@@ -62,6 +62,7 @@ function ItemsList({ items, role }: ItemsListProps) {
               }
               item={item}
               role={role}
+              sizes="(max-width: 639px) 50vw, (max-width: 767px) 33vw, (max-width: 1279px) 25vw, 17vw"
             />
           </li>
         ))}

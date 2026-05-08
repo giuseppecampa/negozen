@@ -246,6 +246,7 @@ type ItemCardProps = {
   href?: string
   item: Omit<Item, "createdAt" | "imagePublicId" | "tenantId" | "updatedAt">
   role: TenantMemberRole
+  sizes?: string
   uploadedImage?: File
 }
 
@@ -269,7 +270,7 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
 }
 
 function ItemCard(props: ItemCardProps) {
-  const { href = "", item, uploadedImage } = props
+  const { href = "", item, sizes = "(max-width: 768px) 50vw, 25vw", uploadedImage } = props
   const t = useTranslations("features.items.ItemCard")
   const isLinkable = !!href
   return (
@@ -282,7 +283,7 @@ function ItemCard(props: ItemCardProps) {
           fill
           imageFile={uploadedImage}
           imageUrl={item.imageUrl}
-          sizes="(max-width: 768px) 50vw, 25vw"
+          sizes={sizes}
         />
         <ItemDiscountBadge discount={item.discount} />
         <CardHeader className="grid-rows-none p-1.5 lg:p-2">
