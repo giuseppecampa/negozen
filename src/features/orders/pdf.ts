@@ -9,37 +9,49 @@ import { LineBreakdown } from "@/features/items/types"
 import { computeLineBreakdown } from "@/features/items/utils"
 import { OrderStatus } from "@/generated/prisma/client"
 import { formats } from "@/i18n/formats"
+import { formatAmount, formatCurrency } from "@/utils/format.utils"
 
 type BreakdownTranslator = (key: string, values?: Record<string, number | string>) => string
+type BreakdownRow = { label: string; value: string }
 
-function buildBreakdownLines(b: LineBreakdown, t: BreakdownTranslator): string[] {
-  const fmt = (n: number) => eurFormatter.format(n)
+function buildBreakdownRows(b: LineBreakdown, t: BreakdownTranslator): BreakdownRow[] {
   const showPackaging = b.packagingSize > 1
-  const lines: string[] = [`${t("price")}: ${fmt(b.price)}`]
+  const showEffective = b.hasDiscount || b.hasExcise || showPackaging
+  const make = (label: string, sign: string, value: string): BreakdownRow => ({
+    label,
+    value: sign ? `${sign} ${value}` : value,
+  })
+
+  const rows: BreakdownRow[] = [make(t("price"), "", formatCurrency(b.price))]
   if (showPackaging) {
-    lines.push(`× ${t("packaging", { size: b.packagingSize })} = ${fmt(b.packageBasePrice)}`)
+    rows.push(
+      make(t("packaging", { size: b.packagingSize }), "×", formatCurrency(b.packageBasePrice))
+    )
   }
   if (b.hasDiscount) {
-    lines.push(
-      `− ${t("discount", { percent: b.discount ?? 0 })}: −${fmt(
-        b.packageBasePrice - b.packageEffectivePrice
-      )}`
+    rows.push(
+      make(
+        t("discount", { percent: formatAmount(b.discount ?? 0, 0) }),
+        "-",
+        formatCurrency(b.packageBasePrice - b.packageEffectivePrice)
+      )
     )
   }
   if (b.hasExcise) {
-    lines.push(`+ ${t("excise")}: +${fmt(b.packageExciseAmount)}`)
+    rows.push(make(t("excise"), "+", formatCurrency(b.packageExciseAmount)))
   }
-  if (b.hasDiscount || b.hasExcise || showPackaging) {
-    lines.push(`= ${t("preTaxUnit")}: ${fmt(b.packagePreTaxPrice)}`)
+  if (showEffective) {
+    rows.push(make(t("preTaxUnit"), "=", formatCurrency(b.packagePreTaxPrice)))
   }
-  lines.push(`× ${t("quantity", { quantity: b.quantity })} = ${fmt(b.preTaxLine)}`)
+  rows.push(make(t("quantity", { quantity: b.quantity }), "=", formatCurrency(b.preTaxLine)))
   if (b.hasVat) {
-    lines.push(`+ ${t("vat", { percent: b.vat ?? 0 })}: +${fmt(b.vatAmount)}`)
+    rows.push(
+      make(t("vat", { percent: formatAmount(b.vat ?? 0, 0) }), "+", formatCurrency(b.vatAmount))
+    )
   }
-  return lines
+  return rows
 }
 
-const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
 const orderCardLongDateFormatter = new Intl.DateTimeFormat("it-IT", formats.dateTime.long)
 const dateFormatter = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" })
 
@@ -140,11 +152,11 @@ export async function renderOrderPdf({
       quantity: line.quantity,
       vat: line.vat,
     })
-    body.push([line.itemName, eurFormatter.format(line.subtotal)])
-    const lines = buildBreakdownLines(breakdown, tBreakdown)
-    if (lines.length > 0) {
+    body.push([`${line.quantity} × ${line.itemName}`, formatCurrency(line.subtotal)])
+    const breakdownRows = buildBreakdownRows(breakdown, tBreakdown)
+    for (const br of breakdownRows) {
       breakdownRowIndices.push(body.length)
-      body.push([{ colSpan: 2, content: lines.join("\n") }])
+      body.push([br.label, br.value])
     }
   }
 
@@ -152,7 +164,7 @@ export async function renderOrderPdf({
   body.push([
     {
       colSpan: 2,
-      content: `${t("pdfTotalLabel")}: ${eurFormatter.format(order.total)}`,
+      content: `${t("pdfTotalLabel")}: ${formatCurrency(order.total)}`,
     },
   ])
 
@@ -167,7 +179,7 @@ export async function renderOrderPdf({
       doc.setFontSize(8)
       doc.setTextColor(...COLORS.muted)
       doc.text(
-        `negozen.it  ·  ${t("generatedOn", { date: dateFormatter.format(new Date()) })}`,
+        t("generatedOn", { date: dateFormatter.format(new Date()) }),
         margin,
         pageHeight - 12
       )
@@ -180,6 +192,7 @@ export async function renderOrderPdf({
         data.cell.styles.fontSize = 8
         data.cell.styles.textColor = COLORS.muted
         data.cell.styles.fillColor = [255, 255, 255]
+        data.cell.styles.cellPadding = { bottom: 1, left: 3, right: 3, top: 1 }
       }
       if (data.section === "body" && data.row.index === totalRowIndex) {
         data.cell.styles.fontStyle = "bold"
@@ -189,7 +202,7 @@ export async function renderOrderPdf({
     },
     head,
     headStyles: {
-      fillColor: [249, 250, 251],
+      fillColor: [244, 245, 247],
       fontSize: 9,
       fontStyle: "bold",
       textColor: COLORS.muted,
@@ -198,7 +211,7 @@ export async function renderOrderPdf({
     startY: headingY + 4,
     styles: {
       cellPadding: 3,
-      fillColor: [249, 250, 251],
+      fillColor: [244, 245, 247],
       fontSize: 10,
       lineColor: COLORS.border,
       lineWidth: 0.3,

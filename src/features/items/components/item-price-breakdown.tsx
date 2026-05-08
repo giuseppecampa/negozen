@@ -22,7 +22,7 @@ function ItemPriceBreakdownRow({ emphasis, label, sign, tone, value }: ItemPrice
       <Text
         align="right"
         as="span"
-        className={cn("pr-2 leading-tight", emphasis && "mt-1.5 font-medium")}
+        className={cn("pr-2 leading-tight", { "mt-1.5 font-medium": emphasis })}
         tone={tone}
         variant={emphasis ? "body" : "helper"}
       >
@@ -31,8 +31,8 @@ function ItemPriceBreakdownRow({ emphasis, label, sign, tone, value }: ItemPrice
       <Text
         as="span"
         className={cn(
-          "border-border border-l pl-2 leading-tight",
-          emphasis && "mt-1.5 font-medium"
+          "pl-2 leading-tight",
+          emphasis ? "mt-1.5 font-medium" : "border-border border-l"
         )}
         tone={emphasis ? undefined : tone}
         variant={emphasis ? "body" : "helper"}
