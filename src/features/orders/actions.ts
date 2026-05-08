@@ -19,38 +19,7 @@ import { isValorized } from "@/utils/basic.utils"
 import { safeArray } from "@/utils/safety.utils"
 import { getUserDisplayName } from "@/utils/user.utils"
 
-import type { LineBreakdown } from "@/features/items/utils"
-
 const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
-
-type BreakdownTranslator = (key: string, values?: Record<string, number | string>) => string
-
-function buildEmailBreakdownRows(b: LineBreakdown, t: BreakdownTranslator): string[] {
-  const fmt = (n: number) => eurFormatter.format(n)
-  const showPackaging = b.packagingSize > 1
-  const rows: string[] = [`${t("price")}: ${fmt(b.price)}`]
-  if (showPackaging) {
-    rows.push(`× ${t("packaging", { size: b.packagingSize })} = ${fmt(b.packageBasePrice)}`)
-  }
-  if (b.hasDiscount) {
-    rows.push(
-      `− ${t("discount", { percent: b.discount ?? 0 })}: −${fmt(
-        b.packageBasePrice - b.packageEffectivePrice
-      )}`
-    )
-  }
-  if (b.hasExcise) {
-    rows.push(`+ ${t("excise")}: +${fmt(b.packageExciseAmount)}`)
-  }
-  if (b.hasDiscount || b.hasExcise || showPackaging) {
-    rows.push(`= ${t("preTaxUnit")}: ${fmt(b.packagePreTaxPrice)}`)
-  }
-  rows.push(`× ${t("quantity", { quantity: b.quantity })} = ${fmt(b.preTaxLine)}`)
-  if (b.hasVat) {
-    rows.push(`+ ${t("vat", { percent: b.vat ?? 0 })}: +${fmt(b.vatAmount)}`)
-  }
-  return rows
-}
 
 export async function createOrderFromCart() {
   const { tenant, tenantMember, user } = await requireTenantCustomer()
@@ -144,10 +113,6 @@ export async function createOrderFromCart() {
           locale: emailLocale,
           namespace: "emails.newOrder",
         })
-        const tBreakdown = await getTranslations({
-          locale: emailLocale,
-          namespace: "features.items.ItemPriceBreakdown",
-        })
         const customerName = getUserDisplayName(user)
         let pdfAttachment: { content: Buffer; filename: string } | undefined
         try {
@@ -168,21 +133,10 @@ export async function createOrderFromCart() {
           template: NewOrderEmail({
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_ORDERS}`,
             customerName,
-            lines: createdOrder.items.map((line) => {
-              const breakdown = computeLineBreakdown({
-                discount: line.discount,
-                excise: line.excise,
-                packagingSize: line.packagingSize,
-                price: line.price,
-                quantity: line.quantity,
-                vat: line.vat,
-              })
-              return {
-                breakdownRows: buildEmailBreakdownRows(breakdown, tBreakdown),
-                label: `${line.quantity} × ${line.itemName}`,
-                subtotalFormatted: eurFormatter.format(line.subtotal),
-              }
-            }),
+            lines: createdOrder.items.map((line) => ({
+              label: `${line.quantity} × ${line.itemName}`,
+              subtotalFormatted: eurFormatter.format(line.subtotal),
+            })),
             locale: emailLocale,
             t: tEmails,
             tenantName: tenant.name,

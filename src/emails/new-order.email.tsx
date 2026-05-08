@@ -11,7 +11,6 @@ const COLORS = {
 }
 
 type NewOrderEmailLine = {
-  breakdownRows: string[]
   label: string
   subtotalFormatted: string
 }
@@ -124,45 +123,26 @@ export function NewOrderEmail({
                   {lines.map((line, idx) => (
                     <tr key={`${line.label}-${idx}`}>
                       <td
-                        colSpan={2}
                         style={{
                           borderTop: idx === 0 ? undefined : `1px solid ${COLORS.border}`,
+                          fontSize: 14,
                           padding: "10px 16px",
                         }}
                       >
-                        <div
-                          style={{
-                            display: "flex",
-                            fontSize: 14,
-                            justifyContent: "space-between",
-                            marginBottom: line.breakdownRows.length > 0 ? 6 : 0,
-                          }}
-                        >
-                          <span>{line.label}</span>
-                          <span
-                            style={{
-                              fontVariantNumeric: "tabular-nums",
-                              fontWeight: 500,
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            {line.subtotalFormatted}
-                          </span>
-                        </div>
-                        {line.breakdownRows.length > 0 && (
-                          <div
-                            style={{
-                              color: COLORS.muted,
-                              fontSize: 12,
-                              fontVariantNumeric: "tabular-nums",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {line.breakdownRows.map((row, rowIdx) => (
-                              <div key={rowIdx}>{row}</div>
-                            ))}
-                          </div>
-                        )}
+                        {line.label}
+                      </td>
+                      <td
+                        style={{
+                          borderTop: idx === 0 ? undefined : `1px solid ${COLORS.border}`,
+                          fontSize: 14,
+                          fontVariantNumeric: "tabular-nums",
+                          fontWeight: 500,
+                          padding: "10px 16px",
+                          textAlign: "right",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {line.subtotalFormatted}
                       </td>
                     </tr>
                   ))}
