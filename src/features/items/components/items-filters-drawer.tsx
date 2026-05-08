@@ -9,6 +9,7 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
+  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
@@ -92,6 +93,7 @@ function ItemsFiltersDrawer({ tenantId }: { tenantId: string }) {
         <DrawerHeader>
           <div className="flex items-center gap-3">
             <DrawerTitle>{t("title")}</DrawerTitle>
+            <DrawerDescription className="sr-only">{t("title")}</DrawerDescription>
             <DrawerClose
               className={cn("ml-auto", buttonVariants({ size: "icon-lg", variant: "ghost" }))}
             >

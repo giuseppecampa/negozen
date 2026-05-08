@@ -16,6 +16,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -88,6 +89,7 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
         <FieldSet className="contents">
           <DialogHeader className="flex flex-row items-center justify-between">
             <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription className="sr-only">{t("title")}</DialogDescription>
             <DialogClose asChild>
               <Button size="icon-sm" variant="ghost">
                 <X />
