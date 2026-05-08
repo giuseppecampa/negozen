@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog"
 import { TenantMemberRole } from "@/generated/prisma/browser"
 
-import { ItemCard } from "./item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 
 type ItemPreviewDialogProps = Pick<React.ComponentProps<typeof ItemCard>, "item" | "uploadedImage">
 
@@ -39,7 +39,12 @@ function ItemPreviewDialog({ item, uploadedImage }: ItemPreviewDialogProps) {
           <DialogDescription />
         </DialogHeader>
         <div className="mx-auto w-full max-w-60 min-w-60">
-          <ItemCard item={item} role={TenantMemberRole.ADMIN} uploadedImage={uploadedImage} />
+          <ItemCard
+            item={item}
+            role={TenantMemberRole.ADMIN}
+            sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_DIALOG}
+            uploadedImage={uploadedImage}
+          />
         </div>
         <DialogFooter>
           <DialogClose asChild>

@@ -11,7 +11,7 @@ import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/item
 import { TenantMemberRole } from "@/generated/prisma/browser"
 import { useActionTransition } from "@/hooks/use-action-transition"
 
-import { ItemCard } from "./item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
 import { ItemPreviewDialog } from "./item-preview-dialog"
 
@@ -72,6 +72,7 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
         <ItemCard
           item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}
           role={TenantMemberRole.ADMIN}
+          sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
           uploadedImage={form.watch("image")}
         />
       </div>

@@ -15,7 +15,7 @@ import { useActionTransition } from "@/hooks/use-action-transition"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { dialog } from "@/services/dialog.service"
 
-import { ItemCard } from "./item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
 import { ItemPreviewDialog } from "./item-preview-dialog"
 
@@ -97,6 +97,7 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
           <ItemCard
             item={{ ...item, ...itemAdapter.toData(form.watch()) }}
             role={TenantMemberRole.ADMIN}
+            sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
             uploadedImage={form.watch("image")}
           />
         </div>

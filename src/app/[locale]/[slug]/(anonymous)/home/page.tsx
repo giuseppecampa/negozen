@@ -7,7 +7,7 @@ import { Heading } from "@/components/ui/heading"
 import { Separator } from "@/components/ui/separator"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
-import { ItemCard } from "@/features/items/components/item-card"
+import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "@/features/items/components/item-card"
 import { queryItemBrands, queryItemCategories, queryItems } from "@/features/items/queries"
 import { TenantProfile } from "@/features/tenants/components/tenant-profile"
 import { requireTenant } from "@/features/tenants/queries"
@@ -64,6 +64,7 @@ export default async function () {
                   href={TENANT_ROUTES.ANONYMOUS_ITEM(item.id)}
                   item={item}
                   role={TenantMemberRole.CUSTOMER}
+                  sizes={ITEM_CARD_IMAGE_SIZES.HOME_DISCOUNTED}
                 />
               </li>
             ))}

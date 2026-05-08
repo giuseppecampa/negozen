@@ -37,6 +37,13 @@ import { ItemDiscountBadge } from "./item-discount-badge"
 import { ItemExciseBadge } from "./item-excise-badge"
 import { ItemPriceTag } from "./item-price-tag"
 
+const ITEM_CARD_IMAGE_SIZES = {
+  DEFAULT: "(max-width: 639px) 50vw, (max-width: 767px) 33vw, (max-width: 1279px) 25vw, 17vw",
+  HOME_DISCOUNTED: "(max-width: 639px) 50vw, 25vw",
+  PREVIEW_DIALOG: "240px",
+  PREVIEW_SIDEBAR: "280px",
+}
+
 const formSchema = z.object({
   quantity: z.preprocess(
     znum,
@@ -246,6 +253,7 @@ type ItemCardProps = {
   href?: string
   item: Omit<Item, "createdAt" | "imagePublicId" | "tenantId" | "updatedAt">
   role: TenantMemberRole
+  /** Usa le costanti `ITEM_CARD_*_IMAGE_SIZES` esportate da questo modulo quando serve. */
   sizes?: string
   uploadedImage?: File
 }
@@ -270,7 +278,7 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
 }
 
 function ItemCard(props: ItemCardProps) {
-  const { href = "", item, sizes = "(max-width: 768px) 50vw, 25vw", uploadedImage } = props
+  const { href = "", item, sizes = ITEM_CARD_IMAGE_SIZES.DEFAULT, uploadedImage } = props
   const t = useTranslations("features.items.ItemCard")
   const isLinkable = !!href
   return (
@@ -322,4 +330,4 @@ function ItemCard(props: ItemCardProps) {
   )
 }
 
-export { ItemCard, ItemCardFooter }
+export { ITEM_CARD_IMAGE_SIZES, ItemCard, ItemCardFooter }
