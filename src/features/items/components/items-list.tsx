@@ -52,7 +52,7 @@ function ItemsList({ items, role }: ItemsListProps) {
             </TenantLink>
           </li>
         )}
-        {items.rows.map((item) => (
+        {items.rows.map((item, index) => (
           <li className="contents" key={item.id}>
             <ItemCard
               href={
@@ -61,6 +61,7 @@ function ItemsList({ items, role }: ItemsListProps) {
                   : TENANT_ROUTES.ADMIN_ITEM(item.id)
               }
               item={item}
+              priority={index < 6}
               role={role}
             />
           </li>
