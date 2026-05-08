@@ -290,10 +290,11 @@ function ItemCard(props: ItemCardProps) {
           alt={item.name}
           classNameContainer="aspect-square w-full overflow-hidden"
           classNamePlaceholder="border-b"
+          fetchPriority={priority ? "high" : undefined}
           fill
           imageFile={uploadedImage}
           imageUrl={item.imageUrl}
-          priority={priority}
+          loading={priority ? "eager" : undefined}
           sizes={sizes}
         />
         <ItemDiscountBadge discount={item.discount} />

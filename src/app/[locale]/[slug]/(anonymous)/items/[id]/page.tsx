@@ -34,8 +34,9 @@ export default async function ({ params }: PageProps) {
               classNameContainer="aspect-square w-full overflow-hidden"
               classNamePlaceholder="border-b sm:border-r sm:border-b-0"
               fill
+              fetchPriority="high"
               imageUrl={item.imageUrl}
-              priority
+              loading="eager"
               sizes={ITEM_CARD_IMAGE_SIZES.DETAIL_PAGE}
             />
             <ItemDiscountBadge discount={item.discount} size="lg" />

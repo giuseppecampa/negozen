@@ -63,7 +63,7 @@ export default async function () {
                 <ItemCard
                   href={TENANT_ROUTES.ANONYMOUS_ITEM(item.id)}
                   item={item}
-                  priority={index === 0}
+                  priority={index < 4}
                   role={TenantMemberRole.CUSTOMER}
                   sizes={ITEM_CARD_IMAGE_SIZES.HOME_DISCOUNTED}
                 />
