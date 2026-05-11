@@ -313,6 +313,7 @@
         "otpBack": "Change phone number",
         "otpHelper": "Enter the verification code we sent you to {phone}",
         "otpResend": "Resend verification code",
+        "otpResendQuestion": "Didn't receive the code?",
         "otpTitle": "Verify your number",
         "phoneHelper": "We will send you a verification code via SMS",
         "phonePlaceholder": "+39 000 000 0000",

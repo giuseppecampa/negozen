@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { motion, type Transition } from "framer-motion"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
-import { ArrowLeft, ArrowRight, RefreshCcw } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
@@ -195,15 +195,17 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
             )}
           />
         </Field>
-        <Button
-          className="min-w-0 shrink justify-between text-pretty whitespace-normal"
-          onClick={handleResendOtp}
-          type="button"
-          variant="outline"
-        >
-          {t("otpResend")}
-          <RefreshCcw />
-        </Button>
+        <Text className="text-center leading-8" tone="muted" variant="helper">
+          {t("otpResendQuestion")}
+          <Button
+            className="h-auto p-0"
+            onClick={handleResendOtp}
+            type="button"
+            variant="linkHighlighted"
+          >
+            {t("otpResend")}
+          </Button>
+        </Text>
         <Button
           className="min-w-0 shrink text-pretty whitespace-normal"
           onClick={handleBack}
