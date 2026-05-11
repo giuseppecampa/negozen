@@ -150,7 +150,7 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
         <div className="flex w-full max-w-full min-w-0 flex-col gap-2">
           <Heading as="h1">{t("otpTitle")}</Heading>
           <Text tone="muted" variant="helper">
-            {t("otpHelper")}
+            {t("otpHelper", { phone })}
           </Text>
         </div>
         <Field className="w-full min-w-0">

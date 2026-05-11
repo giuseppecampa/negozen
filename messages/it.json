@@ -311,7 +311,7 @@
     "access": {
       "AccessForm": {
         "otpBack": "Cambia numero di telefono",
-        "otpHelper": "Inserisci il codice di verifica che ti è stato inviato",
+        "otpHelper": "Inserisci il codice di verifica che ti è stato inviato al numero {phone}",
         "otpResend": "Rinvia codice di verifica",
         "otpTitle": "Verifica il tuo numero",
         "phoneHelper": "Ti invieremo un codice di verifica via SMS",
