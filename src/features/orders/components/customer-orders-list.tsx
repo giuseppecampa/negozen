@@ -13,12 +13,18 @@ import { useScrollTopOnKeyChange } from "@/lib/hooks/use-scroll-top-on-key-chang
 import { OrderCustomerCard } from "./order-customer-card"
 
 type CustomerOrdersListProps = {
+  customerName: string
   rows: CustomerOrder[]
   totalCount: number
   totalPages: number
 }
 
-function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersListProps) {
+function CustomerOrdersList({
+  customerName,
+  rows,
+  totalCount,
+  totalPages,
+}: CustomerOrdersListProps) {
   const t = useTranslations("features.orders.OrdersList")
   const [query] = useQueryStates(ordersParsers)
   useScrollTopOnKeyChange(JSON.stringify(query))
@@ -31,7 +37,11 @@ function CustomerOrdersList({ rows, totalCount, totalPages }: CustomerOrdersList
           <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {rows.map((order, index) => (
               <li className="contents" key={order.id}>
-                <OrderCustomerCard defaultOpen={index === 0} order={order} />
+                <OrderCustomerCard
+                  customerName={customerName}
+                  defaultOpen={index === 0}
+                  order={order}
+                />
               </li>
             ))}
           </ol>

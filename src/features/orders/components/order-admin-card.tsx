@@ -5,7 +5,6 @@ import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
@@ -13,6 +12,7 @@ import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemPriceBreakdown } from "@/features/items/components/item-price-breakdown"
 import { updateOrderStatus } from "@/features/orders/actions"
+import { openOrderPdf } from "@/features/orders/pdf.client"
 import { Order } from "@/features/orders/types"
 import { OrderStatus } from "@/generated/prisma/enums"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
@@ -28,9 +28,31 @@ import { OrderStatusBadge } from "./order-status-badge"
 function OrderAdminCard({ order }: { order: Order }) {
   const t = useTranslations("features.orders.OrderAdminCard")
   const tActions = useTranslations("actions.orders")
+  const tEmail = useTranslations("emails.newOrder")
+  const tStatus = useTranslations("enums.OrderStatus")
+  const tBreakdown = useTranslations("features.items.ItemPriceBreakdown")
   const format = useFormatter()
   const router = useTenantRouter()
   const [itemsOpen, setItemsOpen] = useState(order.status === OrderStatus.OPEN)
+
+  function handleDownloadPdf() {
+    overlay.run(() =>
+      toast.promise(
+        openOrderPdf({
+          customerName: getUserDisplayName(order.customer),
+          order,
+          t: tEmail,
+          tBreakdown,
+          tStatus,
+        }),
+        {
+          error: t("downloadPdfError"),
+          loading: t("downloadPdfLoading"),
+          success: t("downloadPdfSuccess"),
+        }
+      )
+    )
+  }
 
   async function changeStatus(nextStatus: OrderStatus, loading: string, success: string) {
     if (nextStatus === OrderStatus.REJECTED) {
@@ -83,12 +105,10 @@ function OrderAdminCard({ order }: { order: Order }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-2 px-3">
         <div className="flex items-center justify-between gap-2">
-          <Badge asChild className="rounded-md" size="sm">
-            <a href={`/api/orders/${order.id}/pdf`} rel="noopener" target="_blank">
-              <Download />
-              {t("downloadPdf")}
-            </a>
-          </Badge>
+          <Button onClick={handleDownloadPdf} size="sm" variant="outline">
+            <Download />
+            {t("downloadPdf")}
+          </Button>
           <Button
             aria-expanded={itemsOpen}
             className="px-0!"

@@ -1,20 +1,53 @@
-import "server-only"
 import { jsPDF } from "jspdf"
 import autoTable from "jspdf-autotable"
-import { getTranslations } from "next-intl/server"
-import fs from "node:fs/promises"
-import path from "node:path"
 
 import { LineBreakdown } from "@/features/items/types"
 import { computeLineBreakdown } from "@/features/items/utils"
-import { OrderStatus } from "@/generated/prisma/client"
+import { OrderStatus } from "@/generated/prisma/browser"
 import { formats } from "@/i18n/formats"
 import { formatAmount, formatCurrency } from "@/utils/format.utils"
 
-type BreakdownTranslator = (key: string, values?: Record<string, number | string>) => string
+const orderCardLongDateFormatter = new Intl.DateTimeFormat("it-IT", formats.dateTime.long)
+const dateFormatter = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" })
+
+const COLORS = {
+  border: [229, 231, 235] as [number, number, number],
+  muted: [100, 116, 139] as [number, number, number],
+  text: [11, 11, 11] as [number, number, number],
+}
+
 type BreakdownRow = { label: string; value: string }
 
-function buildBreakdownRows(b: LineBreakdown, t: BreakdownTranslator): BreakdownRow[] {
+export type Translator = (key: string, values?: Record<string, number | string>) => string
+
+export type OrderForPdf = {
+  createdAt: Date
+  id: string
+  items: {
+    discount: null | number
+    excise: null | number
+    itemName: string
+    packagingSize: number
+    price: null | number
+    quantity: number
+    subtotal: number
+    unitPrice: number
+    vat: null | number
+  }[]
+  status: OrderStatus
+  total: number
+}
+
+export type RenderOrderPdfParams = {
+  customerName: string
+  logo: Uint8Array
+  order: OrderForPdf
+  t: Translator
+  tBreakdown: Translator
+  tStatus: Translator
+}
+
+function buildBreakdownRows(b: LineBreakdown, t: Translator): BreakdownRow[] {
   const showPackaging = b.packagingSize > 1
   const showEffective = b.hasDiscount || b.hasExcise || showPackaging
   const make = (label: string, sign: string, value: string): BreakdownRow => ({
@@ -52,59 +85,18 @@ function buildBreakdownRows(b: LineBreakdown, t: BreakdownTranslator): Breakdown
   return rows
 }
 
-const orderCardLongDateFormatter = new Intl.DateTimeFormat("it-IT", formats.dateTime.long)
-const dateFormatter = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" })
-
-const COLORS = {
-  border: [229, 231, 235] as [number, number, number],
-  muted: [100, 116, 139] as [number, number, number],
-  text: [11, 11, 11] as [number, number, number],
-}
-
-type OrderForPdf = {
-  createdAt: Date
-  id: string
-  items: {
-    discount: null | number
-    excise: null | number
-    itemName: string
-    packagingSize: number
-    price: null | number
-    quantity: number
-    subtotal: number
-    unitPrice: number
-    vat: null | number
-  }[]
-  status: OrderStatus
-  total: number
-}
-
-let cachedLogo: Uint8Array | null = null
-
-async function getLogo(): Promise<Uint8Array> {
-  if (!cachedLogo) {
-    const buffer = await fs.readFile(path.join(process.cwd(), "public", "negozen.png"))
-    cachedLogo = new Uint8Array(buffer)
-  }
-  return cachedLogo
-}
-
-export async function renderOrderPdf({
+export function renderOrderPdf({
   customerName,
+  logo,
   order,
-}: {
-  customerName: string
-  order: OrderForPdf
-}) {
-  const t = await getTranslations({ locale: "it", namespace: "emails.newOrder" })
-  const tStatus = await getTranslations({ locale: "it", namespace: "enums.OrderStatus" })
-
+  t,
+  tBreakdown,
+  tStatus,
+}: RenderOrderPdfParams): Uint8Array {
   const doc = new jsPDF({ format: "a4", unit: "mm" })
   const pageWidth = doc.internal.pageSize.getWidth()
   const pageHeight = doc.internal.pageSize.getHeight()
   const margin = 24
-
-  const logo = await getLogo()
   const logoProps = doc.getImageProperties(logo)
   const logoHeight = 12
   const logoWidth = (logoProps.width / logoProps.height) * logoHeight
@@ -133,15 +125,10 @@ export async function renderOrderPdf({
   doc.setTextColor(...COLORS.muted)
   doc.text(t("linesHeading").toUpperCase(), margin, headingY)
 
-  const tBreakdown = await getTranslations({
-    locale: "it",
-    namespace: "features.items.ItemPriceBreakdown",
-  })
-
   const head: [string, string][] = [[t("colItem"), t("colSubtotal")]]
   type Cell = string | { colSpan?: number; content: string; styles?: Record<string, unknown> }
   const body: Cell[][] = []
-  const breakdownRowIndices: number[] = []
+  const breakdownRowIndices = new Set<number>()
 
   for (const line of order.items) {
     const breakdown = computeLineBreakdown({
@@ -155,7 +142,7 @@ export async function renderOrderPdf({
     body.push([`${line.quantity} × ${line.itemName}`, formatCurrency(line.subtotal)])
     const breakdownRows = buildBreakdownRows(breakdown, tBreakdown)
     for (const br of breakdownRows) {
-      breakdownRowIndices.push(body.length)
+      breakdownRowIndices.add(body.length)
       body.push([br.label, br.value])
     }
   }
@@ -188,7 +175,7 @@ export async function renderOrderPdf({
       if (data.section === "head" && data.column.index > 0) {
         data.cell.styles.halign = "right"
       }
-      if (data.section === "body" && breakdownRowIndices.includes(data.row.index)) {
+      if (data.section === "body" && breakdownRowIndices.has(data.row.index)) {
         data.cell.styles.fontSize = 8
         data.cell.styles.textColor = COLORS.muted
         data.cell.styles.fillColor = [255, 255, 255]
@@ -234,5 +221,5 @@ export async function renderOrderPdf({
     )
   }
 
-  return Buffer.from(doc.output("arraybuffer"))
+  return new Uint8Array(doc.output("arraybuffer"))
 }

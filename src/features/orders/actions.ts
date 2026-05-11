@@ -10,7 +10,7 @@ import { TAGS } from "@/constants/tag.constants"
 import { NewOrderEmail } from "@/emails/new-order.email"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
 import { computeLineBreakdown } from "@/features/items/utils"
-import { renderOrderPdf } from "@/features/orders/pdf"
+import { renderOrderPdfServer } from "@/features/orders/pdf.server"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
 import { sendEmail } from "@/services/email.service"
@@ -116,7 +116,7 @@ export async function createOrderFromCart() {
         const customerName = getUserDisplayName(user)
         let pdfAttachment: { content: Buffer; filename: string } | undefined
         try {
-          const pdf = await renderOrderPdf({
+          const pdf = await renderOrderPdfServer({
             customerName,
             order: createdOrder,
           })
