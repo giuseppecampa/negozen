@@ -1,6 +1,7 @@
 export const TENANT_ROUTES = {
   ACCESS: "/access",
   ACCESS_INVITATION: (token: string) => `/access/${token}?welcome=1`,
+  ADMIN_CUSTOMER_ORDERS: "/admin/orders",
   ADMIN_CUSTOMERS: "/admin/customers",
   ADMIN_ITEM: (id: string) => `/admin/items/${id}`,
   ADMIN_ITEMS: "/admin/items?pageSize=23",

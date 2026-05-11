@@ -107,7 +107,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
             </Button>
             <Button asChild className="grow" variant="outline">
               <TenantLink
-                href={`${TENANT_ROUTES.ADMIN_ORDERS}?${new URLSearchParams({ q: title }).toString()}`}
+                href={`${TENANT_ROUTES.ADMIN_CUSTOMER_ORDERS}?${new URLSearchParams({ q: title }).toString()}`}
               >
                 <ShoppingBag />
                 {t("viewOrders")}
