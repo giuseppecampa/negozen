@@ -18,6 +18,7 @@ import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { useCartProvider } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
 import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
 
 type Props = {
@@ -86,7 +87,10 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
           {
             error: (error) => error.message,
             loading: tActions("createLoading"),
-            success: tActions("created"),
+            success: (result) => {
+              checkActionResult(result)
+              return tActions("created")
+            },
           }
         )
       })

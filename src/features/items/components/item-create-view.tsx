@@ -11,6 +11,7 @@ import { createItem } from "@/features/items/actions"
 import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/items/schema"
 import { TenantMemberRole } from "@/generated/prisma/browser"
 import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 
 import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
@@ -51,7 +52,10 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
         {
           error: (error) => error.message,
           loading: tActions("createLoading"),
-          success: tActions("created"),
+          success: (result) => {
+            checkActionResult(result)
+            return tActions("created")
+          },
         }
       )
     })

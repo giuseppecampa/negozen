@@ -75,35 +75,29 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
   async function handleSubmit(values: CustomerProfileOutput) {
     if (isApproved) {
       overlay.run(() => {
-        toast.promise(
-          updateCustomerProfile(values).catch(() => {}),
-          {
-            error: (error) => error.message,
-            loading: tAccessActions("profileUpdateLoading"),
-            success: (result) => {
-              checkActionResult(result)
-              form.reset(values)
-              router.refresh()
-              return result?.success
-            },
-          }
-        )
+        toast.promise(() => updateCustomerProfile(values), {
+          error: (error) => error.message,
+          loading: tAccessActions("profileUpdateLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            form.reset(values)
+            router.refresh()
+            return result.success
+          },
+        })
       })
     } else {
       overlay.run(() => {
-        toast.promise(
-          requestTenantMembership(values).catch(() => {}),
-          {
-            error: (error) => error.message,
-            loading: tTenantsActions("membershipRequestLoading"),
-            success: (result) => {
-              checkActionResult(result)
-              form.reset(values)
-              router.refresh()
-              return result?.success
-            },
-          }
-        )
+        toast.promise(() => requestTenantMembership(values), {
+          error: (error) => error.message,
+          loading: tTenantsActions("membershipRequestLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            form.reset(values)
+            router.refresh()
+            return result.success
+          },
+        })
       })
     }
   }

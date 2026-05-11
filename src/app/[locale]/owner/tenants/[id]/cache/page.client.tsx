@@ -11,6 +11,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Heading } from "@/components/ui/heading"
 import { revalidateTenantTag, RevalidateTenantTagInput } from "@/features/cache/actions"
 import { Tenant } from "@/generated/prisma/browser"
+import { overlay } from "@/services/overlay.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 
 type TagSpec = {
@@ -104,18 +105,22 @@ function TagCard({ spec, tenant }: { spec: TagSpec; tenant: Tenant }) {
     : { activeField: null, isSubmitDisabled: false }
 
   function handleClick() {
-    const run = async function () {
-      return await revalidateTenantTag(
-        spec.buildInput(tenant, { itemId: itemId.trim(), userId: userId.trim() })
+    overlay.run(() => {
+      toast.promise(
+        async function () {
+          return await revalidateTenantTag(
+            spec.buildInput(tenant, { itemId: itemId.trim(), userId: userId.trim() })
+          )
+        },
+        {
+          error: (error: Error) => error.message,
+          loading: tActions("tagInvalidateLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            return result.success
+          },
+        }
       )
-    }
-    toast.promise(run(), {
-      error: (error: Error) => error.message,
-      loading: tActions("tagInvalidateLoading"),
-      success: (result) => {
-        checkActionResult(result)
-        return result.success
-      },
     })
   }
 

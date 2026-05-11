@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { createTenant } from "@/features/tenants/actions"
 import { CreateTenantOutput, createTenantSchema } from "@/features/tenants/schema"
 import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 
 import { TenantForm } from "./tenant-form"
 
@@ -38,7 +39,10 @@ function TenantCreateView() {
         {
           error: (error) => error.message,
           loading: tActions("createLoading"),
-          success: tActions("created"),
+          success: (result) => {
+            checkActionResult(result)
+            return tActions("created")
+          },
         }
       )
     })

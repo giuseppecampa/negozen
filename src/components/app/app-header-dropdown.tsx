@@ -41,11 +41,7 @@ function AppHeaderDropdown({ slug }: { slug?: string }) {
             },
           })
           .catch(() => {}),
-        {
-          error: (error) => error.message,
-          loading: tActions("signOutLoading"),
-          success: "",
-        }
+        { loading: tActions("signOutLoading") }
       )
     })
   }

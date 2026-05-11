@@ -28,21 +28,18 @@ function TenantCard(props: TenantCardProps) {
 
   async function handleInvite() {
     overlay.run(() => {
-      toast.promise(
-        createTenantInvite(tenant.id).catch(() => {}),
-        {
-          error: tActions("inviteCreateError"),
-          loading: tActions("inviteCreateLoading"),
-          success: async (invite) => {
-            if (invite?.inviteUrl) {
-              const fullUrl = `${window.location.origin}${invite.inviteUrl}`
-              await navigator.clipboard.writeText(fullUrl)
-              return tActions("inviteCreated")
-            }
-            return tActions("inviteCreateError")
-          },
-        }
-      )
+      toast.promise(createTenantInvite(tenant.id), {
+        error: tActions("inviteCreateError"),
+        loading: tActions("inviteCreateLoading"),
+        success: async (invite) => {
+          if (invite.inviteUrl) {
+            const fullUrl = `${window.location.origin}${invite.inviteUrl}`
+            await navigator.clipboard.writeText(fullUrl)
+            return tActions("inviteCreated")
+          }
+          return tActions("inviteCreateError")
+        },
+      })
     })
   }
 

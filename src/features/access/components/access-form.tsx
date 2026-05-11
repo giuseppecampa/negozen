@@ -45,13 +45,15 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
   })
 
   async function handleSubmit({ phone }: PhoneOutput) {
-    toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
-      error: tActions("otpSendError"),
-      loading: tActions("otpSendLoading"),
-      success: () => {
-        onSuccess(phone)
-        return tActions("otpSent")
-      },
+    overlay.run(() => {
+      toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
+        error: tActions("otpSendError"),
+        loading: tActions("otpSendLoading"),
+        success: () => {
+          onSuccess(phone)
+          return tActions("otpSent")
+        },
+      })
     })
   }
 
@@ -108,10 +110,12 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
   function handleResendOtp() {
     form.reset()
     focusInput("otp")
-    toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
-      error: tActions("otpSendError"),
-      loading: tActions("otpSendLoading"),
-      success: tActions("otpResent"),
+    overlay.run(() => {
+      toast.promise(() => authClient.phoneNumber.sendOtp({ phoneNumber: phone }), {
+        error: tActions("otpSendError"),
+        loading: tActions("otpSendLoading"),
+        success: tActions("otpResent"),
+      })
     })
   }
 
@@ -134,9 +138,10 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
   async function handleSubmit({ otp }: OtpOutput) {
     overlay.run(() => {
       toast.promise(
-        verifyOtp({ otp }).catch((error: { digest?: string } & Error) => {
-          if (error?.digest?.startsWith("NEXT_REDIRECT")) return
-          throw error
+        verifyOtp({ otp }).catch((error) => {
+          if (error.message === "invalid_code") {
+            throw new Error("invalid_code")
+          }
         }),
         {
           error: ({ message }) => {

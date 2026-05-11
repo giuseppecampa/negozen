@@ -10,6 +10,7 @@ import { updateTenant } from "@/features/tenants/actions"
 import { tenantAdapter, UpdateTenantOutput, updateTenantSchema } from "@/features/tenants/schema"
 import { Tenant } from "@/generated/prisma/browser"
 import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 
 import { TenantForm } from "./tenant-form"
 
@@ -30,7 +31,10 @@ function TenantUpdateView({ tenant }: { tenant: Tenant }) {
         {
           error: (error) => error.message,
           loading: tActions("updateLoading"),
-          success: tActions("updated"),
+          success: (result) => {
+            checkActionResult(result)
+            return tActions("updated")
+          },
         }
       )
     })
