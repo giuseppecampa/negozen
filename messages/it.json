@@ -280,8 +280,7 @@
       "notFound": "Articolo non trovato"
     },
     "AnonymousItem": {
-      "notFound": "Nessun articolo trovato",
-      "vatPercent": "{percent}% IVA"
+      "notFound": "Nessun articolo trovato"
     },
     "AdminOrders": {
       "title": "Ordini"

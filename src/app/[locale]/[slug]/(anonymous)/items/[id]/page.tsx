@@ -16,7 +16,6 @@ import { ItemShareButton } from "@/features/items/components/item-share-button"
 import { queryItem } from "@/features/items/queries"
 import { TenantMemberRole } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
-import { formatAmount } from "@/utils/format.utils"
 
 const ParamsSchema = z.object({ id: z.string().default("") })
 
@@ -33,8 +32,8 @@ export default async function ({ params }: PageProps) {
               alt={item.name}
               classNameContainer="aspect-square w-full overflow-hidden"
               classNamePlaceholder="border-b sm:border-r sm:border-b-0"
-              fill
               fetchPriority="high"
+              fill
               imageUrl={item.imageUrl}
               loading="eager"
               sizes={ITEM_CARD_IMAGE_SIZES.DETAIL_PAGE}
@@ -46,9 +45,6 @@ export default async function ({ params }: PageProps) {
             <div className="flex flex-wrap gap-3">
               <Badge size="sm">{item.category}</Badge>
               <Badge size="sm">{item.brand}</Badge>
-              {item.vat && (
-                <Badge size="sm">{t("vatPercent", { percent: formatAmount(item.vat, 0) })}</Badge>
-              )}
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemExciseBadge excise={item.excise} />
