@@ -304,7 +304,7 @@
       "pendingApprovalConfirm": "Ok, grazie",
       "pendingApprovalDescription": "La tua richiesta di accesso è in attesa di approvazione. Potrai inviare l’ordine non appena verrai approvato.",
       "pendingApprovalTitle": "In attesa di approvazione",
-      "total": "Totale del carrello: {amount}€"
+      "total": "Totale del carrello: {amount}"
     }
   },
   "features": {
@@ -590,6 +590,7 @@
     "invalid": {
       "date": "Data non valida",
       "dateRange": "Data fuori dall’intervallo consentito",
+      "constrainedText": "Massimo 20 caratteri; sono ammessi solo lettere A–Z e a–z, numeri e i segni . , : ; ! ?",
       "decimal": "Massimo 2 cifre decimali",
       "integer": "Intero non valido",
       "email": "E-mail non valida",

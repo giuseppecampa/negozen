@@ -111,7 +111,9 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
   return (
     <div className="mx-auto flex w-2xl max-w-full flex-col gap-6 p-3">
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-        <Heading as="h1">{t("total", { amount: formatAmount(total, 2) })}</Heading>
+        <Heading as="h1">
+          {t("total", { amount: isTenantMember ? `${formatAmount(total, 2)}€` : "--" })}
+        </Heading>
         <Button
           className="w-full justify-between sm:w-fit"
           disabled={isSubmitDisabled}

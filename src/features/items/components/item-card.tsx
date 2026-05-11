@@ -201,7 +201,7 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
 function UnavailableBadge({ isPending }: { isPending: boolean }) {
   const t = useTranslations("features.items.ItemCard")
   return (
-    <Badge className="h-full grow" size="md" variant="outline">
+    <Badge className="grow self-stretch" size="md" variant="outline">
       {isPending ? (
         <Loader2 className="size-5 animate-spin" />
       ) : (
@@ -290,7 +290,10 @@ function ItemCard(props: ItemCardProps) {
       <TenantLink className={cn("contents", { "pointer-events-none": !isLinkable })} href={href}>
         <Image
           alt={item.name}
-          classNameContainer="aspect-square w-full overflow-hidden"
+          classNameContainer={cn(
+            "aspect-square w-full overflow-hidden",
+            !item.available && "opacity-50"
+          )}
           classNamePlaceholder="border-b"
           fetchPriority={priority ? "high" : undefined}
           fill

@@ -304,7 +304,7 @@
       "pendingApprovalConfirm": "Ok, thank you",
       "pendingApprovalDescription": "Your access request is awaiting approval. You will be able to send the order as soon as you are approved.",
       "pendingApprovalTitle": "Awaiting approval",
-      "total": "Cart total: {amount}€"
+      "total": "Cart total: {amount}"
     }
   },
   "features": {
@@ -590,6 +590,7 @@
     "invalid": {
       "date": "Invalid date",
       "dateRange": "Date out of the allowed range",
+      "constrainedText": "At most 20 characters; only A–Z, a–z, digits, and . , : ; ! ? are allowed",
       "decimal": "Maximum 2 decimal places",
       "integer": "Invalid integer",
       "email": "Invalid email",
