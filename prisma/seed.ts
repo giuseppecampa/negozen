@@ -20,7 +20,6 @@ export async function main() {
       update: tenant.data,
       where: { slug: tenant.data.slug },
     })
-
     if (tenant.seedItems) {
       for (const i of tenant.items) {
         await prisma.item.upsert({
