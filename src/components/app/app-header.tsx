@@ -14,12 +14,60 @@ import { CustomersSearchCommand } from "@/features/customers/components/customer
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
-import { OrdersFiltersDrawerTrigger } from "@/features/orders/components/orders-filters-drawer"
 import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
+import { OrdersStatusChips } from "@/features/orders/components/orders-status-chips"
+import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
 import { PersonType } from "@/features/tenants/queries"
 import { Tenant } from "@/generated/prisma/browser"
 import { TenantLink, useTenantPathname } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
+
+type DoubleHeaderRowProps = {
+  showPrices: boolean
+  subHeader: NonNullable<AppHeaderProps["subHeader"]>
+  tenant: Tenant
+}
+
+function DoubleHeaderRow({ showPrices, subHeader, tenant }: DoubleHeaderRowProps) {
+  return (
+    <div className="h-header flex items-center justify-between gap-3 px-2 pb-2">
+      {subHeader === "items" && (
+        <>
+          <ItemsFiltersDrawerTrigger />
+          <ItemsSearchCommand tenantId={tenant.id} />
+          <ItemsSortingDropdown showPrices={showPrices} />
+        </>
+      )}
+      {subHeader === "customers" && (
+        <>
+          <CustomersSearchCommand />
+          <AppRefreshButton />
+        </>
+      )}
+      {subHeader === "orders" && (
+        <>
+          <OrdersTimeRangeFilter />
+          <OrdersSearchCommand tenantId={tenant.id} />
+          <AppRefreshButton />
+        </>
+      )}
+      {subHeader === "customerOrders" && (
+        <>
+          <OrdersTimeRangeFilter withLabel />
+          <AppRefreshButton withLabel />
+        </>
+      )}
+    </div>
+  )
+}
+
+function TripleHeaderRow() {
+  return (
+    <div className="h-header flex items-center gap-3 px-2 pb-2">
+      <OrdersStatusChips />
+    </div>
+  )
+}
 
 type AppHeaderProps = {
   personType: PersonType
@@ -34,7 +82,9 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
   const pathname = useTenantPathname()
   const personLinks = NAVIGATOR_LINKS[personType]
   const matchedLink = personLinks.find((link) => pathname.startsWith(link.route))
-  const withSubHeader = !!subHeader && !!tenant
+  const withDoubleHeader = !!subHeader && !!tenant
+  const withTripleHeader =
+    withDoubleHeader && (subHeader === "orders" || subHeader === "customerOrders")
   return (
     <header className="glass fixed top-0 z-40 w-full">
       <div className="h-header flex items-center justify-between gap-3 p-2">
@@ -64,36 +114,10 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
         )}
         {user ? <AppHeaderDropdown slug={tenant?.slug} /> : <ModeToggle />}
       </div>
-      {withSubHeader && (
-        <div className="h-header flex items-center justify-between gap-3 px-2 pb-2">
-          {subHeader === "items" && (
-            <>
-              <ItemsFiltersDrawerTrigger />
-              <ItemsSearchCommand tenantId={tenant.id} />
-              <ItemsSortingDropdown showPrices={showPrices} />
-            </>
-          )}
-          {subHeader === "customers" && (
-            <>
-              <CustomersSearchCommand />
-              <AppRefreshButton />
-            </>
-          )}
-          {subHeader === "orders" && (
-            <>
-              <OrdersFiltersDrawerTrigger />
-              <OrdersSearchCommand tenantId={tenant.id} />
-              <AppRefreshButton />
-            </>
-          )}
-          {subHeader === "customerOrders" && (
-            <>
-              <OrdersFiltersDrawerTrigger withLabel />
-              <AppRefreshButton withLabel />
-            </>
-          )}
-        </div>
+      {withDoubleHeader && (
+        <DoubleHeaderRow showPrices={showPrices} subHeader={subHeader} tenant={tenant} />
       )}
+      {withTripleHeader && <TripleHeaderRow />}
     </header>
   )
 }

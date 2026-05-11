@@ -2,7 +2,6 @@ import { Suspense, use } from "react"
 
 import { PageShell } from "@/components/ui/page-shell"
 import { CustomerOrdersList } from "@/features/orders/components/customer-orders-list"
-import { OrdersFiltersDrawer } from "@/features/orders/components/orders-filters-drawer"
 import { OrdersSkeleton } from "@/features/orders/components/orders-skeleton"
 import { ordersSearchParamsCache } from "@/features/orders/parsers"
 import { queryCustomerOrders } from "@/features/orders/queries"
@@ -16,8 +15,7 @@ async function CustomerOrdersContainer({ searchParams }: PageProps) {
 
 export default function (props: PageProps) {
   return (
-    <PageShell offset="double-header-footer">
-      <OrdersFiltersDrawer />
+    <PageShell offset="triple-header-footer">
       <Suspense
         fallback={<OrdersSkeleton variant="customer" />}
         key={JSON.stringify(use(props.searchParams))}

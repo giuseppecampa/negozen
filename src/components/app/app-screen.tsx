@@ -45,9 +45,12 @@ function AppScreen({
           ? "customerOrders"
           : undefined
 
-  const withSubHeader = !!subHeader && !!tenant
+  const withDoubleHeader = !!subHeader && !!tenant
+  const withTripleHeader =
+    withDoubleHeader && (subHeader === "orders" || subHeader === "customerOrders")
   const withBack = l2Segment !== "invite" && searchParams.get("welcome") !== "1"
   const withNavigator = l2Segment !== "invite"
+
   return (
     <>
       <AppHeader
@@ -61,8 +64,9 @@ function AppScreen({
       <main
         className={cn({
           "mb-footer": withNavigator,
-          "mt-[calc(2*var(--header-height))]": withSubHeader,
-          "mt-header": !withSubHeader,
+          "mt-[calc(2*var(--header-height))]": withDoubleHeader && !withTripleHeader,
+          "mt-[calc(3*var(--header-height))]": withTripleHeader,
+          "mt-header": !withDoubleHeader,
         })}
       >
         {children}

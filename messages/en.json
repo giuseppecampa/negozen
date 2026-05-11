@@ -447,13 +447,6 @@
         "itemsCount": "{count, plural, one {1 item} other {# items}}",
         "total": "Total"
       },
-      "OrdersFiltersDrawer": {
-        "clearAll": "Reset filters",
-        "showResults": "Show results",
-        "statusTitle": "Status",
-        "timeRangeTitle": "Time range",
-        "title": "Filter"
-      },
       "OrdersList": {
         "noResults": "No orders found"
       },

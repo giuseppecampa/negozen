@@ -4,25 +4,15 @@ import { createContext, useContext, useState } from "react"
 
 type ContextProviderValue = {
   areItemsFiltersOpen: boolean
-  areOrdersFiltersOpen: boolean
   setAreItemsFiltersOpen: React.Dispatch<React.SetStateAction<boolean>>
-  setAreOrdersFiltersOpen: React.Dispatch<React.SetStateAction<boolean>>
 } | null
 
 const Context = createContext<ContextProviderValue>(null)
 
 function ContextProvider({ children }: { children: React.ReactNode }) {
   const [areItemsFiltersOpen, setAreItemsFiltersOpen] = useState(false)
-  const [areOrdersFiltersOpen, setAreOrdersFiltersOpen] = useState(false)
   return (
-    <Context.Provider
-      value={{
-        areItemsFiltersOpen,
-        areOrdersFiltersOpen,
-        setAreItemsFiltersOpen,
-        setAreOrdersFiltersOpen,
-      }}
-    >
+    <Context.Provider value={{ areItemsFiltersOpen, setAreItemsFiltersOpen }}>
       {children}
     </Context.Provider>
   )

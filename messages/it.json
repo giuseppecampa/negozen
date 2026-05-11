@@ -447,13 +447,6 @@
         "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",
         "total": "Totale"
       },
-      "OrdersFiltersDrawer": {
-        "clearAll": "Reimposta i filtri",
-        "showResults": "Mostra risultati",
-        "statusTitle": "Stato",
-        "timeRangeTitle": "Periodo",
-        "title": "Filtra"
-      },
       "OrdersList": {
         "noResults": "Nessun ordine trovato"
       },

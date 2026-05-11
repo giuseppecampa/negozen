@@ -19,6 +19,7 @@ const pageShellVariants = cva("flex flex-col", {
       header: "min-h-[calc(100dvh-var(--header-height))]",
       "header-footer": "min-h-[calc(100dvh-var(--header-height)-var(--footer-height))]",
       none: "min-h-svh",
+      "triple-header-footer": "min-h-[calc(100dvh-3*var(--header-height)-var(--footer-height))]",
     },
   },
 })

@@ -25,25 +25,15 @@ export const ORDER_STATES = [
   OrderStatus.REJECTED,
 ] as const
 
-export const ORDERS_DEFAULT_STATES: OrderStatus[] = [OrderStatus.OPEN, OrderStatus.ACCEPTED]
-
 export const ordersParsers = {
   pageIndex: parseAsInteger.withDefault(0),
   pageSize: parseAsInteger.withDefault(24),
   q: parseAsString.withDefault(""),
-  states: parseAsArrayOf(parseAsStringLiteral(ORDER_STATES)).withDefault(ORDERS_DEFAULT_STATES),
+  states: parseAsArrayOf(parseAsStringLiteral(ORDER_STATES)).withDefault([]),
   timeRange: parseAsStringLiteral(ORDERS_TIME_RANGES).withDefault("all"),
 }
 
 export const ordersSearchParamsCache = createSearchParamsCache(ordersParsers)
-
-export function getNumberOfAppliedOrdersFilters({ states, timeRange }: OrdersSearchParams) {
-  const sorted = [...states].sort().join(",")
-  const defaultSorted = [...ORDERS_DEFAULT_STATES].sort().join(",")
-  const statesApplied = sorted === defaultSorted ? 0 : 1
-  const timeRangeApplied = timeRange === "all" ? 0 : 1
-  return statesApplied + timeRangeApplied
-}
 
 export type OrdersTimeRange = (typeof ORDERS_TIME_RANGES)[number]
 export type OrdersSearchParams = inferParserType<typeof ordersParsers>
