@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { routing } from "@/i18n/routing"
 import DialogProvider from "@/providers/dialog.provider"
+import OverlayProvider from "@/providers/overlay.provider"
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   const { locale } = await params
@@ -33,6 +34,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <NextIntlClientProvider locale={locale}>
       {children}
       <DialogProvider />
+      <OverlayProvider />
     </NextIntlClientProvider>
   )
 }

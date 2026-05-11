@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,11 +12,12 @@ import { Text } from "@/components/ui/text"
 import { deleteItem, deleteItemImage, updateItem } from "@/features/items/actions"
 import { itemAdapter, UpdateItemOutput, updateItemSchema } from "@/features/items/schema"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
-import { useActionTransition } from "@/hooks/use-action-transition"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { dialog } from "@/services/dialog.service"
+import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 
-import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
+import { ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
 import { ItemPreviewDialog } from "./item-preview-dialog"
 
@@ -29,7 +31,6 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   const t = useTranslations("features.items.ItemUpdateView")
   const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
-  const { run } = useActionTransition()
 
   const form = useForm({
     defaultValues: itemAdapter.toForm(item),
@@ -39,10 +40,19 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
   useEffect(form.reset, [])
 
   async function handleUpdate(values: UpdateItemOutput) {
-    run(() => updateItem(values), {
-      loading: tActions("updateLoading"),
-      onSuccess: () => router.refresh(),
-      success: tActions("updated"),
+    overlay.run(() => {
+      toast.promise(
+        updateItem(values).catch(() => {}),
+        {
+          error: (error) => error.message,
+          loading: tActions("updateLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            router.refresh()
+            return tActions("updated")
+          },
+        }
+      )
     })
   }
 
@@ -53,10 +63,18 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
         title: t("deleteConfirmTitle"),
       })
     ) {
-      run(() => deleteItem({ id: item.id }), {
-        loading: tActions("deleteLoading"),
-        redirect: true,
-        success: tActions("deleted"),
+      overlay.run(() => {
+        toast.promise(
+          deleteItem({ id: item.id }).catch(() => {}),
+          {
+            error: (error) => error.message,
+            loading: tActions("deleteLoading"),
+            success: (result) => {
+              checkActionResult(result)
+              return tActions("deleted")
+            },
+          }
+        )
       })
     }
   }
@@ -68,10 +86,18 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
         title: t("removeImageConfirmTitle"),
       })
     ) {
-      run(() => deleteItemImage({ id: item.id }), {
-        loading: tActions("imageRemoveLoading"),
-        onSuccess: () => router.refresh(),
-        success: (result) => result.success,
+      overlay.run(() => {
+        toast.promise(
+          deleteItemImage({ id: item.id }).catch(() => {}),
+          {
+            error: (error) => error.message,
+            loading: tActions("imageRemoveLoading"),
+            success: (result) => {
+              checkActionResult(result)
+              return result?.success
+            },
+          }
+        )
       })
     }
   }
@@ -97,7 +123,6 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
           <ItemCard
             item={{ ...item, ...itemAdapter.toData(form.watch()) }}
             role={TenantMemberRole.ADMIN}
-            sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
             uploadedImage={form.watch("image")}
           />
         </div>
