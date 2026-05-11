@@ -377,5 +377,5 @@ export const gustando = {
     slug: "gustando",
   },
   items,
-  seedItems: true,
+  seedItems: false,
 }
