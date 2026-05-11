@@ -334,7 +334,18 @@
       },
       "schema": {
         "customerProfile": {
-          "atLeastOneField": "Compila almeno un campo con almeno 3 caratteri"
+          "atLeastOneField": "Compila almeno un campo con almeno 3 caratteri",
+          "businessName": {
+            "maxLength": "La ragione sociale può contenere massimo 30 caratteri"
+          },
+          "name": {
+            "maxLength": "Il nome può contenere massimo 20 caratteri",
+            "invalid": "Il nome può contenere solo lettere, spazi, apostrofo o trattino"
+          },
+          "surname": {
+            "maxLength": "Il cognome può contenere massimo 20 caratteri",
+            "invalid": "Il cognome può contenere solo lettere, spazi, apostrofo o trattino"
+          }
         },
         "otp": {
           "length": "Il codice deve essere di 4 cifre"
@@ -564,12 +575,18 @@
       },
       "schema": {
         "brand": {
+          "maxLength": "Massimo 30 caratteri",
           "required": "Digita la marca dell’articolo"
         },
         "category": {
+          "maxLength": "Massimo 30 caratteri",
           "required": "Digita la categoria dell’articolo"
         },
+        "description": {
+          "maxLength": "Massimo 500 caratteri"
+        },
         "name": {
+          "maxLength": "Massimo 30 caratteri",
           "required": "Digita il nome dell’articolo"
         },
         "packagingSize": {
@@ -591,7 +608,6 @@
     "invalid": {
       "date": "Data non valida",
       "dateRange": "Data fuori dall’intervallo consentito",
-      "constrainedText": "Massimo 20 caratteri; sono ammessi solo lettere A–Z e a–z, numeri e i segni . , : ; ! ?",
       "decimal": "Massimo 2 cifre decimali",
       "integer": "Intero non valido",
       "email": "E-mail non valida",

@@ -334,7 +334,18 @@
       },
       "schema": {
         "customerProfile": {
-          "atLeastOneField": "Fill at least one field with at least 3 characters"
+          "atLeastOneField": "Fill at least one field with at least 3 characters",
+          "businessName": {
+            "maxLength": "Business name can contain a maximum of 30 characters"
+          },
+          "name": {
+            "maxLength": "First name can contain a maximum of 20 characters",
+            "invalid": "First name can only include letters, spaces, apostrophe, or hyphen"
+          },
+          "surname": {
+            "maxLength": "Last name can contain a maximum of 20 characters",
+            "invalid": "Last name can only include letters, spaces, apostrophe, or hyphen"
+          }
         },
         "otp": {
           "length": "The code must be 4 digits"
@@ -564,12 +575,18 @@
       },
       "schema": {
         "brand": {
+          "maxLength": "At most 30 characters",
           "required": "Enter the brand of the item"
         },
         "category": {
+          "maxLength": "At most 30 characters",
           "required": "Enter the category of the item"
         },
+        "description": {
+          "maxLength": "At most 500 characters"
+        },
         "name": {
+          "maxLength": "At most 30 characters",
           "required": "Enter the name of the item"
         },
         "packagingSize": {
@@ -591,7 +608,6 @@
     "invalid": {
       "date": "Invalid date",
       "dateRange": "Date out of the allowed range",
-      "constrainedText": "At most 20 characters; only A–Z, a–z, digits, and . , : ; ! ? are allowed",
       "decimal": "Maximum 2 decimal places",
       "integer": "Invalid integer",
       "email": "Invalid email",

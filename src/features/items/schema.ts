@@ -14,9 +14,17 @@ export type UpdateItemOutput = z.output<typeof updateItemSchema>
 
 export const createItemSchema = z.object({
   available: z.boolean(),
-  brand: z.string().trim().min(1, "features.items.schema.brand.required"),
-  category: z.string().trim().min(1, "features.items.schema.category.required"),
-  description: z.string(),
+  brand: z
+    .string()
+    .trim()
+    .min(1, "features.items.schema.brand.required")
+    .max(30, "features.items.schema.brand.maxLength"),
+  category: z
+    .string()
+    .trim()
+    .min(1, "features.items.schema.category.required")
+    .max(30, "features.items.schema.category.maxLength"),
+  description: z.string().trim().max(500, "features.items.schema.description.maxLength"),
   discount: z.preprocess(
     znum,
     z.coerce
@@ -45,7 +53,11 @@ export const createItemSchema = z.object({
       "zod.invalid.imageType"
     )
     .optional(),
-  name: z.string().trim().min(1, "features.items.schema.name.required"),
+  name: z
+    .string()
+    .trim()
+    .min(1, "features.items.schema.name.required")
+    .max(30, "features.items.schema.name.maxLength"),
   packagingSize: z.preprocess(
     znum,
     z.coerce

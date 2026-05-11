@@ -17,7 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Field, FieldError, FieldGroup, FieldSet } from "@/components/ui/field"
+import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { updateCustomerProfile } from "@/features/access/actions"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
 import { requestTenantMembership } from "@/features/tenants/actions"
@@ -123,21 +123,10 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
             </Badge>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="grid gap-5">
-              <FormInputText control={form.control} errors={null} label={t("name")} name="name" />
-              <FormInputText
-                control={form.control}
-                errors={null}
-                label={t("surname")}
-                name="surname"
-              />
-              <FormInputText
-                control={form.control}
-                errors={null}
-                label={t("businessName")}
-                name="businessName"
-              />
-              <FieldError errors={[form.formState.errors.name]} />
+            <FieldGroup className="grid gap-1">
+              <FormInputText control={form.control} label={t("name")} name="name" />
+              <FormInputText control={form.control} label={t("surname")} name="surname" />
+              <FormInputText control={form.control} label={t("businessName")} name="businessName" />
             </FieldGroup>
           </CardContent>
           <CardFooter>

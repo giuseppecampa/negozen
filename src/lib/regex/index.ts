@@ -19,3 +19,5 @@ export const REGEX_TAXCODE =
 export const REGEX_VATCODE = /^[0-9]{11}$/
 
 export const REGEX_SLUG = /^[a-z0-9-]+$/
+
+export const REGEX_PERSON_NAME = /^[\p{L}\s'\-]*$/u

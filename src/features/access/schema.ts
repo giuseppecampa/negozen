@@ -1,5 +1,7 @@
 import z from "zod"
 
+import { REGEX_PERSON_NAME } from "@/regex"
+
 export type PhoneInput = z.input<typeof phoneSchema>
 export type PhoneOutput = z.output<typeof phoneSchema>
 export type OtpInput = z.input<typeof otpSchema>
@@ -23,9 +25,23 @@ export const otpSchema = z.object({
 
 export const customerProfileSchema = z
   .object({
-    businessName: z.string().optional(),
-    name: z.string().optional(),
-    surname: z.string().optional(),
+    businessName: z
+      .string()
+      .trim()
+      .max(30, "features.access.schema.customerProfile.businessName.maxLength")
+      .optional(),
+    name: z
+      .string()
+      .trim()
+      .max(20, "features.access.schema.customerProfile.name.maxLength")
+      .regex(REGEX_PERSON_NAME, "features.access.schema.customerProfile.name.invalid")
+      .optional(),
+    surname: z
+      .string()
+      .trim()
+      .max(20, "features.access.schema.customerProfile.surname.maxLength")
+      .regex(REGEX_PERSON_NAME, "features.access.schema.customerProfile.surname.invalid")
+      .optional(),
   })
   .refine((data) => [data.businessName, data.name, data.surname].some((v) => v && v.length >= 3), {
     message: "features.access.schema.customerProfile.atLeastOneField",
