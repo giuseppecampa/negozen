@@ -4,7 +4,7 @@ export const TENANT_ROUTES = {
   ADMIN_CUSTOMER_ORDERS: "/admin/orders",
   ADMIN_CUSTOMERS: "/admin/customers",
   ADMIN_ITEM: (id: string) => `/admin/items/${id}`,
-  ADMIN_ITEMS: "/admin/items?pageSize=23",
+  ADMIN_ITEMS: "/admin/items?pageSize=47",
   ADMIN_ITEMS_CREATE: "/admin/items/create",
   ADMIN_ORDERS: "/admin/orders?states=OPEN,ACCEPTED",
   ANONYMOUS_HOME: "/home",

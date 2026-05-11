@@ -12,7 +12,7 @@ export const itemsParsers = {
     z.array(z.object({ id: z.string(), value: z.array(z.string()) }))
   ).withDefault([]),
   pageIndex: parseAsInteger.withDefault(0),
-  pageSize: parseAsInteger.withDefault(24),
+  pageSize: parseAsInteger.withDefault(48),
   q: parseAsString.withDefault(""),
   sorting: parseAsJson(z.array(z.object({ desc: z.boolean(), id: z.string() }))).withDefault([]),
 }
