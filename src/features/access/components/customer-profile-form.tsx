@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 import { FormInputText } from "@/components/input/input-text"
 import { Badge } from "@/components/ui/badge"
@@ -21,8 +22,9 @@ import { updateCustomerProfile } from "@/features/access/actions"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
 import { requestTenantMembership } from "@/features/tenants/actions"
 import { TenantMember, TenantMemberStatus, User } from "@/generated/prisma/browser"
-import { useActionTransition } from "@/hooks/use-action-transition"
 import { useTenantRouter } from "@/i18n/tenant-navigation"
+import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 import { hasKeys } from "@/utils/basic.utils"
 import { safeString } from "@/utils/safety.utils"
 
@@ -36,7 +38,6 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
   const tAccessActions = useTranslations("actions.access")
   const tTenantsActions = useTranslations("actions.tenants")
   const router = useTenantRouter()
-  const { isPending, run } = useActionTransition()
 
   const defaultValues = {
     businessName: safeString(user.businessName),
@@ -52,10 +53,7 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
   const isApproved = tenantMember?.status === TenantMemberStatus.APPROVED
   const isRequesting = tenantMember?.status === TenantMemberStatus.REQUESTING
   const isSubmitDisabled =
-    hasKeys(form.formState.errors) ||
-    (isApproved && !form.formState.isDirty) ||
-    isRequesting ||
-    isPending
+    hasKeys(form.formState.errors) || (isApproved && !form.formState.isDirty) || isRequesting
 
   const statusBadges = {
     default: {
@@ -76,22 +74,36 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
 
   async function handleSubmit(values: CustomerProfileOutput) {
     if (isApproved) {
-      run(() => updateCustomerProfile(values), {
-        loading: tAccessActions("profileUpdateLoading"),
-        onSuccess: () => {
-          form.reset(values)
-          router.refresh()
-        },
-        success: (result) => result.success,
+      overlay.run(() => {
+        toast.promise(
+          updateCustomerProfile(values).catch(() => {}),
+          {
+            error: (error) => error.message,
+            loading: tAccessActions("profileUpdateLoading"),
+            success: (result) => {
+              checkActionResult(result)
+              form.reset(values)
+              router.refresh()
+              return result?.success
+            },
+          }
+        )
       })
     } else {
-      run(() => requestTenantMembership(values), {
-        loading: tTenantsActions("membershipRequestLoading"),
-        onSuccess: () => {
-          form.reset(values)
-          router.refresh()
-        },
-        success: (result) => result.success,
+      overlay.run(() => {
+        toast.promise(
+          requestTenantMembership(values).catch(() => {}),
+          {
+            error: (error) => error.message,
+            loading: tTenantsActions("membershipRequestLoading"),
+            success: (result) => {
+              checkActionResult(result)
+              form.reset(values)
+              router.refresh()
+              return result?.success
+            },
+          }
+        )
       })
     }
   }

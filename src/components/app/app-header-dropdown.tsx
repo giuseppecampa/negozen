@@ -3,6 +3,7 @@
 import { Ellipsis, LogOut, Moon, Sun } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
+import { toast } from "sonner"
 
 import { authClient } from "@/clients/auth.client"
 import { Button } from "@/components/ui/button"
@@ -13,14 +14,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ROUTES, TENANT_ROUTES } from "@/constants/routes.constants"
-import { useActionTransition } from "@/hooks/use-action-transition"
+import { overlay } from "@/services/overlay.service"
 
 function AppHeaderDropdown({ slug }: { slug?: string }) {
   const locale = useLocale()
   const t = useTranslations("components.AppHeaderDropdown")
   const tActions = useTranslations("actions.access")
   const { resolvedTheme, setTheme } = useTheme()
-  const { run } = useActionTransition()
   const isDark = resolvedTheme === "dark"
 
   function handleToggleTheme() {
@@ -28,23 +28,26 @@ function AppHeaderDropdown({ slug }: { slug?: string }) {
   }
 
   function handleSignOut() {
-    run(
-      () =>
-        authClient.signOut({
-          fetchOptions: {
-            onSuccess: () => {
-              window.location.replace(
-                slug ? `/${locale}/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}` : ROUTES.HOME
-              )
+    overlay.run(() => {
+      toast.promise(
+        authClient
+          .signOut({
+            fetchOptions: {
+              onSuccess: () => {
+                window.location.replace(
+                  slug ? `/${locale}/${slug}${TENANT_ROUTES.ANONYMOUS_HOME}` : ROUTES.HOME
+                )
+              },
             },
-          },
-        }),
-      {
-        loading: tActions("signOutLoading"),
-        redirect: true,
-        success: "",
-      }
-    )
+          })
+          .catch(() => {}),
+        {
+          error: (error) => error.message,
+          loading: tActions("signOutLoading"),
+          success: "",
+        }
+      )
+    })
   }
 
   return (

@@ -2,44 +2,43 @@
 
 import { Ban, Check, Phone, ShoppingBag, X } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useEffect, useRef } from "react"
+import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Loader } from "@/components/ui/loader"
 import { Text } from "@/components/ui/text"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
 import { Customer } from "@/features/customers/types"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
-import { useActionTransition } from "@/hooks/use-action-transition"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { TENANT_ROUTES } from "@/lib/constants/routes.constants"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
+import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 
 function CustomerCard({ customer }: { customer: Customer }) {
   const t = useTranslations("features.customers.CustomersList")
   const tActions = useTranslations("actions.customers")
   const router = useTenantRouter()
-  const wasPending = useRef(false)
-  const cardRef = useRef<HTMLDivElement>(null)
-  const { isPending, run } = useActionTransition()
-
-  useEffect(() => {
-    if (wasPending.current && !isPending) {
-      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
-    }
-    wasPending.current = isPending
-  }, [isPending])
 
   const title = getUserDisplayName(customer)
 
   function approve() {
-    run(() => approveCustomer(customer.id), {
-      loading: tActions("approveLoading"),
-      onSuccess: () => router.refresh(),
-      success: tActions("approved"),
+    overlay.run(() => {
+      toast.promise(
+        approveCustomer(customer.id).catch(() => {}),
+        {
+          error: (error) => error.message,
+          loading: tActions("approveLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            router.refresh()
+            return tActions("approved")
+          },
+        }
+      )
     })
   }
 
@@ -51,15 +50,24 @@ function CustomerCard({ customer }: { customer: Customer }) {
       titleConfirm: t("rejectConfirmConfirm"),
     })
     if (!confirmed) return
-    run(() => rejectCustomer(customer.id), {
-      loading: tActions("rejectLoading"),
-      onSuccess: () => router.refresh(),
-      success: tActions("rejected"),
+    overlay.run(() => {
+      toast.promise(
+        rejectCustomer(customer.id).catch(() => {}),
+        {
+          error: (error) => error.message,
+          loading: tActions("rejectLoading"),
+          success: (result) => {
+            checkActionResult(result)
+            router.refresh()
+            return tActions("rejected")
+          },
+        }
+      )
     })
   }
 
   return (
-    <Card className="gap-3 py-3" ref={cardRef}>
+    <Card className="gap-3 py-3">
       <CardHeader className="flex justify-between px-3">
         <div className="flex flex-col gap-2">
           <CardTitle className="text-base font-normal">{title}</CardTitle>
@@ -81,9 +89,7 @@ function CustomerCard({ customer }: { customer: Customer }) {
         </CardContent>
       )}
       <CardFooter className="mt-auto justify-between gap-2 px-3">
-        {isPending ? (
-          <Loader className="mx-auto my-2 size-4" />
-        ) : customer.status === TenantMemberStatus.REQUESTING ? (
+        {customer.status === TenantMemberStatus.REQUESTING ? (
           <>
             <Button className="grow" onClick={reject} variant="outline">
               <X className="text-destructive" />

@@ -2,23 +2,24 @@
 
 import { Check, CheckCheck, ChevronDown, Download, Phone, X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
+import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
-import { Loader } from "@/components/ui/loader"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemPriceBreakdown } from "@/features/items/components/item-price-breakdown"
 import { updateOrderStatus } from "@/features/orders/actions"
 import { Order } from "@/features/orders/types"
 import { OrderStatus } from "@/generated/prisma/enums"
-import { useActionTransition } from "@/hooks/use-action-transition"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { getUserDisplayName } from "@/lib/utils/user.utils"
 import { dialog } from "@/services/dialog.service"
+import { overlay } from "@/services/overlay.service"
+import { checkActionResult } from "@/utils/action.client.utils"
 import { formatAmount } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -29,17 +30,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   const tActions = useTranslations("actions.orders")
   const format = useFormatter()
   const router = useTenantRouter()
-  const wasPending = useRef(false)
-  const cardRef = useRef<HTMLDivElement>(null)
   const [itemsOpen, setItemsOpen] = useState(order.status === OrderStatus.OPEN)
-  const { isPending, run } = useActionTransition()
-
-  useEffect(() => {
-    if (wasPending.current && !isPending) {
-      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
-    }
-    wasPending.current = isPending
-  }, [isPending])
 
   async function changeStatus(nextStatus: OrderStatus, loading: string, success: string) {
     if (nextStatus === OrderStatus.REJECTED) {
@@ -53,20 +44,27 @@ function OrderAdminCard({ order }: { order: Order }) {
       })
       if (!confirmed) return
     }
-    run(() => updateOrderStatus(order.id, nextStatus), {
-      loading,
-      onSuccess: () => {
-        if (nextStatus === OrderStatus.REJECTED || nextStatus === OrderStatus.CLOSED) {
-          window.scrollTo({ behavior: "smooth", top: 0 })
+    overlay.run(() => {
+      toast.promise(
+        updateOrderStatus(order.id, nextStatus).catch(() => {}),
+        {
+          error: (error) => error.message,
+          loading,
+          success: (result) => {
+            checkActionResult(result)
+            if (nextStatus === OrderStatus.REJECTED || nextStatus === OrderStatus.CLOSED) {
+              window.scrollTo({ behavior: "smooth", top: 0 })
+            }
+            router.refresh()
+            return success
+          },
         }
-        router.refresh()
-      },
-      success,
+      )
     })
   }
 
   return (
-    <Card className="gap-3 py-3" ref={cardRef}>
+    <Card className="gap-3 py-3">
       <CardHeader className="flex flex-col gap-3 px-3">
         <div className="flex w-full items-start justify-between gap-2">
           <CardTitle className="text-base">{format.dateTime(order.createdAt, "long")}</CardTitle>
@@ -156,58 +154,44 @@ function OrderAdminCard({ order }: { order: Order }) {
         </Text>
       </CardContent>
       <CardFooter className="mt-auto justify-end px-3">
-        {isPending ? (
-          <Loader className="mx-auto my-2 size-4" />
-        ) : (
-          <>
-            {order.status === OrderStatus.OPEN && (
-              <div className="flex grow justify-between gap-2">
-                <Button
-                  className="grow"
-                  onClick={() => {
-                    changeStatus(
-                      OrderStatus.REJECTED,
-                      tActions("rejectLoading"),
-                      tActions("rejected")
-                    )
-                  }}
-                  size="sm"
-                  variant="outline"
-                >
-                  <X className="text-destructive" />
-                  {t("reject")}
-                </Button>
-                <Button
-                  className="grow"
-                  onClick={() => {
-                    changeStatus(
-                      OrderStatus.ACCEPTED,
-                      tActions("acceptLoading"),
-                      tActions("accepted")
-                    )
-                  }}
-                  size="sm"
-                  variant="outline"
-                >
-                  <Check className="text-success" />
-                  {t("accept")}
-                </Button>
-              </div>
-            )}
-            {order.status === OrderStatus.ACCEPTED && (
-              <Button
-                className="grow"
-                onClick={() => {
-                  changeStatus(OrderStatus.CLOSED, tActions("closeLoading"), tActions("closed"))
-                }}
-                size="sm"
-                variant="outline"
-              >
-                <CheckCheck className="text-highlighted" />
-                {t("complete")}
-              </Button>
-            )}
-          </>
+        {order.status === OrderStatus.OPEN && (
+          <div className="flex grow justify-between gap-2">
+            <Button
+              className="grow"
+              onClick={() => {
+                changeStatus(OrderStatus.REJECTED, tActions("rejectLoading"), tActions("rejected"))
+              }}
+              size="sm"
+              variant="outline"
+            >
+              <X className="text-destructive" />
+              {t("reject")}
+            </Button>
+            <Button
+              className="grow"
+              onClick={() => {
+                changeStatus(OrderStatus.ACCEPTED, tActions("acceptLoading"), tActions("accepted"))
+              }}
+              size="sm"
+              variant="outline"
+            >
+              <Check className="text-success" />
+              {t("accept")}
+            </Button>
+          </div>
+        )}
+        {order.status === OrderStatus.ACCEPTED && (
+          <Button
+            className="grow"
+            onClick={() => {
+              changeStatus(OrderStatus.CLOSED, tActions("closeLoading"), tActions("closed"))
+            }}
+            size="sm"
+            variant="outline"
+          >
+            <CheckCheck className="text-highlighted" />
+            {t("complete")}
+          </Button>
         )}
       </CardFooter>
     </Card>
