@@ -3,6 +3,7 @@
 import { User } from "better-auth"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
+import { useQueryStates } from "nuqs"
 
 import { AppHeaderDropdown } from "@/components/app/app-header-dropdown"
 import { NAVIGATOR_LINKS } from "@/components/app/app-navigator.constants"
@@ -11,9 +12,11 @@ import { BackLink } from "@/components/ui/back-link"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { Text } from "@/components/ui/text"
 import { CustomersSearchCommand } from "@/features/customers/components/customers-search-command"
+import { ItemsFiltersChips } from "@/features/items/components/items-filters-chips"
 import { ItemsFiltersDrawerTrigger } from "@/features/items/components/items-filters-drawer"
 import { ItemsSearchCommand } from "@/features/items/components/items-search-command"
 import { ItemsSortingDropdown } from "@/features/items/components/items-sorting-dropdown"
+import { getNumberOfAppliedFilters, itemsParsers } from "@/features/items/parsers"
 import { OrdersSearchCommand } from "@/features/orders/components/orders-search-command"
 import { OrdersStatusChips } from "@/features/orders/components/orders-status-chips"
 import { OrdersTimeRangeFilter } from "@/features/orders/components/orders-time-range-filter"
@@ -61,10 +64,15 @@ function DoubleHeaderRow({ showPrices, subHeader, tenant }: DoubleHeaderRowProps
   )
 }
 
-function TripleHeaderRow() {
+type TripleHeaderRowProps = {
+  subHeader: NonNullable<AppHeaderProps["subHeader"]>
+}
+
+function TripleHeaderRow({ subHeader }: TripleHeaderRowProps) {
   return (
     <div className="h-header flex items-center gap-3 px-2 pb-2">
-      <OrdersStatusChips />
+      {(subHeader === "orders" || subHeader === "customerOrders") && <OrdersStatusChips />}
+      {subHeader === "items" && <ItemsFiltersChips />}
     </div>
   )
 }
@@ -82,9 +90,13 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
   const pathname = useTenantPathname()
   const personLinks = NAVIGATOR_LINKS[personType]
   const matchedLink = personLinks.find((link) => pathname.startsWith(link.route))
+  const [itemsSearchParams] = useQueryStates(itemsParsers)
   const withDoubleHeader = !!subHeader && !!tenant
   const withTripleHeader =
-    withDoubleHeader && (subHeader === "orders" || subHeader === "customerOrders")
+    withDoubleHeader &&
+    (subHeader === "orders" ||
+      subHeader === "customerOrders" ||
+      (subHeader === "items" && getNumberOfAppliedFilters(itemsSearchParams) > 0))
   return (
     <header className="glass fixed top-0 z-40 w-full">
       <div className="h-header flex items-center justify-between gap-3 p-2">
@@ -115,9 +127,18 @@ function AppHeader({ personType, showPrices, subHeader, tenant, user, withBack }
         {user ? <AppHeaderDropdown slug={tenant?.slug} /> : <ModeToggle />}
       </div>
       {withDoubleHeader && (
-        <DoubleHeaderRow showPrices={showPrices} subHeader={subHeader} tenant={tenant} />
+        <>
+          <DoubleHeaderRow showPrices={showPrices} subHeader={subHeader} tenant={tenant} />
+          <div
+            className={cn(
+              "overflow-hidden transition-[height] duration-300 ease-in-out",
+              withTripleHeader ? "h-header" : "h-0"
+            )}
+          >
+            <TripleHeaderRow subHeader={subHeader} />
+          </div>
+        </>
       )}
-      {withTripleHeader && <TripleHeaderRow />}
     </header>
   )
 }
