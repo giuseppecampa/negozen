@@ -280,7 +280,8 @@
       "notFound": "Articolo non trovato"
     },
     "AnonymousItem": {
-      "notFound": "Nessun articolo trovato"
+      "notFound": "Nessun articolo trovato",
+      "priceHiddenNotApproved": "Il tuo account non è ancora approvato: i prezzi saranno visibili dopo l’approvazione."
     },
     "AdminOrders": {
       "title": "Ordini"

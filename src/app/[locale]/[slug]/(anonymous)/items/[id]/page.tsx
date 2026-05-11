@@ -1,4 +1,4 @@
-import { SearchX } from "lucide-react"
+import { Info, SearchX } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import z from "zod"
 
@@ -14,14 +14,21 @@ import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
 import { ItemPriceTag } from "@/features/items/components/item-price-tag"
 import { ItemShareButton } from "@/features/items/components/item-share-button"
 import { queryItem } from "@/features/items/queries"
-import { TenantMemberRole } from "@/generated/prisma/client"
+import { queryTenantMember } from "@/features/tenants/queries"
+import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
 
 const ParamsSchema = z.object({ id: z.string().default("") })
 
 export default async function ({ params }: PageProps) {
   const { id } = ParamsSchema.parse(await params)
-  const [t, item] = await Promise.all([getTranslations("pages.AnonymousItem"), await queryItem(id)])
+  const [t, item, tenantMember] = await Promise.all([
+    getTranslations("pages.AnonymousItem"),
+    queryItem(id),
+    queryTenantMember(),
+  ])
+
+  const isPendingApproval = tenantMember?.status !== TenantMemberStatus.APPROVED
 
   if (item) {
     return (
@@ -49,6 +56,16 @@ export default async function ({ params }: PageProps) {
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemExciseBadge excise={item.excise} />
             <ItemShareButton />
+            {isPendingApproval && (
+              <Badge
+                className="mt-auto gap-2 rounded-md p-1 whitespace-normal sm:p-2"
+                size="sm"
+                variant="highlighted"
+              >
+                <Info className="shrink-0" />
+                <Text>{t("priceHiddenNotApproved")}</Text>
+              </Badge>
+            )}
             <ItemPriceTag
               className="mt-auto p-1.5"
               discount={item.discount}
