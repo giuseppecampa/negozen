@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { motion, type Transition } from "framer-motion"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, RefreshCcw } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
@@ -68,7 +68,7 @@ function AccessFormPhone({ defaultPhone, onSuccess }: AccessFormPhoneProps) {
         </div>
         <FormInputText
           autoFocus
-          className="w-full"
+          className="**:data-[slot=input-group]:bg-card w-full"
           control={form.control}
           inputMode="tel"
           name="phone"
@@ -195,26 +195,22 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
             )}
           />
         </Field>
-        <Text className="text-center leading-8" tone="muted" variant="helper">
-          {t("otpResendQuestion")}
-          <Button
-            className="h-auto p-0"
-            onClick={handleResendOtp}
-            type="button"
-            variant="linkHighlighted"
-          >
+        <div className="flex flex-col items-stretch gap-6">
+          <Text className="text-center" tone="muted" variant="helper">
+            {t("otpResendQuestion")}
+          </Text>
+          <Button className="bg-card" onClick={handleResendOtp} type="button" variant="outline">
+            <RefreshCcw />
             {t("otpResend")}
           </Button>
-        </Text>
-        <Button
-          className="min-w-0 shrink text-pretty whitespace-normal"
-          onClick={handleBack}
-          type="button"
-          variant="ghostHighlighted"
-        >
-          <ArrowLeft />
-          {t("otpBack")}
-        </Button>
+          <Text className="text-center" tone="muted" variant="helper">
+            {"oppure"}
+          </Text>
+          <Button className="bg-card" onClick={handleBack} type="button" variant="outline">
+            <ArrowLeft />
+            {t("otpBack")}
+          </Button>
+        </div>
       </form>
     </FieldSet>
   )
