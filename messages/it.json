@@ -312,6 +312,7 @@
       "AccessForm": {
         "otpBack": "Cambia numero di telefono",
         "otpHelper": "Inserisci il codice di verifica che ti è stato inviato al numero {phone}",
+        "otpOr": "oppure",
         "otpResend": "Rinvia codice di verifica",
         "otpResendQuestion": "Non hai ricevuto il codice?",
         "otpTitle": "Verifica il tuo numero",

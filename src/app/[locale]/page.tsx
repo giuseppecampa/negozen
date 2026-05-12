@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import Image from "next/image"
 import { Suspense } from "react"
@@ -21,8 +21,6 @@ async function Tenants() {
           className={cn(buttonVariants({ size: "sm" }), "gap-2 rounded-full")}
           href={`${ROUTES.ANONYMOUS_HOME(tenant.slug)}?welcome=1`}
           key={tenant.id}
-          rel="noopener noreferrer"
-          target="_blank"
         >
           <Image
             alt={tenant.name}
@@ -32,7 +30,7 @@ async function Tenants() {
             width={24}
           />
           {tenant.name}
-          <ExternalLink />
+          <ArrowRight />
         </Link>
       ))}
     </ul>

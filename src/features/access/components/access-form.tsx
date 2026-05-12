@@ -204,7 +204,7 @@ function AccessFormOtp({ invitationToken, onBack, phone }: AccessFormOtpProps) {
             {t("otpResend")}
           </Button>
           <Text className="text-center" tone="muted" variant="helper">
-            {"oppure"}
+            {t("otpOr")}
           </Text>
           <Button className="bg-card" onClick={handleBack} type="button" variant="outline">
             <ArrowLeft />
