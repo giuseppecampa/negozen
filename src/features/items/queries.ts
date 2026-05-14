@@ -61,7 +61,7 @@ async function cachedRelatedItems(
     tenantId: tenant.id,
   }
   const [rows, totalCount] = await Promise.all([
-    prisma.item.findMany({ orderBy: { name: "asc" }, take, where }),
+    prisma.item.findMany({ orderBy: [{ available: "desc" }, { name: "asc" }], take, where }),
     prisma.item.count({ where }),
   ])
   return { rows, totalCount }
