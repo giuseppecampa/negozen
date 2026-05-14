@@ -40,7 +40,7 @@
     },
     "orders": {
       "acceptLoading": "Accettazione in corso...",
-      "accepted": "Ordine accettato",
+      "accepted": "Ordine in allestimento",
       "closeLoading": "Archiviazione in corso...",
       "closed": "Ordine archiviato",
       "createLoading": "Invio dell’ordine...",
@@ -181,7 +181,7 @@
   },
   "enums": {
     "OrderStatus": {
-      "ACCEPTED": "Accettato",
+      "ACCEPTED": "In allestimento",
       "CLOSED": "Archiviato",
       "OPEN": "In attesa",
       "REJECTED": "Rifiutato"
@@ -432,8 +432,8 @@
     },
     "orders": {
       "OrderAdminCard": {
-        "accept": "Accetta",
-        "complete": "Pagamento concluso",
+        "accept": "Prendi in carico",
+        "complete": "Registra incasso",
         "downloadPdf": "Scarica PDF",
         "downloadPdfError": "Impossibile generare il PDF",
         "downloadPdfLoading": "Generazione PDF in corso…",

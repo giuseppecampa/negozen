@@ -1,6 +1,6 @@
 "use client"
 
-import { Check, CheckCheck, ChevronDown, Download, Phone, X } from "lucide-react"
+import { ChevronDown, CircleCheck, CircleX, Download, Phone } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -184,7 +184,7 @@ function OrderAdminCard({ order }: { order: Order }) {
               size="sm"
               variant="outline"
             >
-              <X className="text-destructive" />
+              <CircleX className="text-destructive size-4.5" />
               {t("reject")}
             </Button>
             <Button
@@ -195,7 +195,7 @@ function OrderAdminCard({ order }: { order: Order }) {
               size="sm"
               variant="outline"
             >
-              <Check className="text-success" />
+              <CircleCheck className="text-success size-4.5" />
               {t("accept")}
             </Button>
           </div>
@@ -209,7 +209,7 @@ function OrderAdminCard({ order }: { order: Order }) {
             size="sm"
             variant="outline"
           >
-            <CheckCheck className="text-highlighted" />
+            <CircleCheck className="text-highlighted size-4.5" />
             {t("complete")}
           </Button>
         )}

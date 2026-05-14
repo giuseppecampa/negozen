@@ -40,7 +40,7 @@
     },
     "orders": {
       "acceptLoading": "Accepting...",
-      "accepted": "Order accepted",
+      "accepted": "Order in preparation",
       "closeLoading": "Archiving...",
       "closed": "Order archived",
       "createLoading": "Sending order...",
@@ -181,7 +181,7 @@
   },
   "enums": {
     "OrderStatus": {
-      "ACCEPTED": "Accepted",
+      "ACCEPTED": "In preparation",
       "CLOSED": "Archived",
       "OPEN": "Pending",
       "REJECTED": "Rejected"
@@ -432,8 +432,8 @@
     },
     "orders": {
       "OrderAdminCard": {
-        "accept": "Accept",
-        "complete": "Payment received",
+        "accept": "Take in charge",
+        "complete": "Register payment",
         "downloadPdf": "Download PDF",
         "downloadPdfError": "Failed to generate the PDF",
         "downloadPdfLoading": "Generating PDF…",
