@@ -13,12 +13,15 @@ import { ItemDiscountBadge } from "@/features/items/components/item-discount-bad
 import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
 import { ItemPriceTag } from "@/features/items/components/item-price-tag"
 import { ItemShareButton } from "@/features/items/components/item-share-button"
-import { queryItem } from "@/features/items/queries"
+import { RelatedItems } from "@/features/items/components/related-items"
+import { queryItem, queryRelatedItems } from "@/features/items/queries"
 import { queryTenantMember } from "@/features/tenants/queries"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
 
 const ParamsSchema = z.object({ id: z.string().default("") })
+
+const RELATED_ITEMS_TAKE = 4
 
 export default async function ({ params }: PageProps) {
   const { id } = ParamsSchema.parse(await params)
@@ -30,10 +33,25 @@ export default async function ({ params }: PageProps) {
 
   const isPendingApproval = tenantMember?.status !== TenantMemberStatus.APPROVED
 
-  if (item) {
+  if (!item) {
     return (
-      <PageShell centered className="p-2" offset="header-footer">
-        <Card className="relative mx-auto grid w-4xl max-w-full grid-cols-1 gap-0 overflow-hidden rounded-4xl p-0 sm:grid-cols-2">
+      <PageShell centered className="gap-2 p-4" offset="header-footer">
+        <SearchX className="text-muted-foreground size-10" />
+        <Text tone="muted" variant="lead">
+          {t("notFound")}
+        </Text>
+      </PageShell>
+    )
+  }
+
+  const [sameCategoryItems, sameBrandItems] = await Promise.all([
+    queryRelatedItems("category", item.category, item.id, RELATED_ITEMS_TAKE),
+    queryRelatedItems("brand", item.brand, item.id, RELATED_ITEMS_TAKE),
+  ])
+  return (
+    <PageShell className="items-center p-2" offset="header-footer">
+      <div className="mx-auto flex w-4xl max-w-full flex-col gap-16 md:gap-24">
+        <Card className="relative grid grid-cols-1 gap-0 overflow-hidden rounded-4xl p-0 sm:grid-cols-2">
           <div className="relative">
             <Image
               alt={item.name}
@@ -78,16 +96,27 @@ export default async function ({ params }: PageProps) {
             <ItemCardFooter item={item} role={TenantMemberRole.CUSTOMER} />
           </div>
         </Card>
-      </PageShell>
-    )
-  }
-
-  return (
-    <PageShell centered className="gap-2 p-4" offset="header-footer">
-      <SearchX className="text-muted-foreground size-10" />
-      <Text tone="muted" variant="lead">
-        {t("notFound")}
-      </Text>
+        {item.category && (
+          <RelatedItems
+            ctaLabel={t("viewAllCategory", { category: item.category })}
+            filterId="category"
+            filterValue={item.category}
+            items={sameCategoryItems.rows}
+            showCta={sameCategoryItems.totalCount > sameCategoryItems.rows.length}
+            title={t("sameCategory", { category: item.category })}
+          />
+        )}
+        {item.brand && (
+          <RelatedItems
+            ctaLabel={t("viewAllBrand", { brand: item.brand })}
+            filterId="brand"
+            filterValue={item.brand}
+            items={sameBrandItems.rows}
+            showCta={sameBrandItems.totalCount > sameBrandItems.rows.length}
+            title={t("sameBrand", { brand: item.brand })}
+          />
+        )}
+      </div>
     </PageShell>
   )
 }

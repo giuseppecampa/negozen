@@ -46,6 +46,27 @@ async function cachedItems(searchParams: ItemsSearchParams, tenant: Tenant) {
   }
 }
 
+async function cachedRelatedItems(
+  field: "brand" | "category",
+  value: string,
+  excludeId: string,
+  take: number,
+  tenant: Tenant
+) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEMS(tenant.id))
+  const where: Prisma.ItemWhereInput = {
+    [field]: value,
+    id: { not: excludeId },
+    tenantId: tenant.id,
+  }
+  const [rows, totalCount] = await Promise.all([
+    prisma.item.findMany({ orderBy: { name: "asc" }, take, where }),
+    prisma.item.count({ where }),
+  ])
+  return { rows, totalCount }
+}
+
 async function cachedItem(id: string, tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM(tenant.id, id))
@@ -136,6 +157,18 @@ export function stripPrices<
 
 export async function queryItems(searchParams: ItemsSearchParams) {
   const result = await cachedItems(searchParams, await requireTenant())
+  if (await canSeePrices()) return result
+  return { ...result, rows: result.rows.map(stripPrices) }
+}
+
+export async function queryRelatedItems(
+  field: "brand" | "category",
+  value: string,
+  excludeId: string,
+  take: number
+) {
+  if (!value) return { rows: [], totalCount: 0 }
+  const result = await cachedRelatedItems(field, value, excludeId, take, await requireTenant())
   if (await canSeePrices()) return result
   return { ...result, rows: result.rows.map(stripPrices) }
 }

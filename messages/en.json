@@ -194,9 +194,9 @@
     "AnonymousHome": {
       "welcome": "Welcome to {name}",
       "tagline": "Browse the catalog, the latest deals and everything you need in one place.",
-      "viewAllItems": "View all items",
+      "viewAllItems": "Discover all items",
       "discountedTitle": "Items on sale",
-      "viewAllDiscounted": "View all items on sale",
+      "viewAllDiscounted": "Discover all items on sale",
       "allCategories": "All categories",
       "allBrands": "All brands",
       "info": "Information"
@@ -281,7 +281,11 @@
     },
     "AnonymousItem": {
       "notFound": "No items found",
-      "priceHiddenNotApproved": "Your account is not yet approved: prices will be visible once approved."
+      "priceHiddenNotApproved": "Your account is not yet approved: prices will be visible once approved.",
+      "sameBrand": "More items by {brand}",
+      "sameCategory": "More items in {category}",
+      "viewAllBrand": "Discover more {brand}",
+      "viewAllCategory": "Discover more in {category}"
     },
     "AdminOrders": {
       "title": "Orders"

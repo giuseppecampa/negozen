@@ -194,9 +194,9 @@
     "AnonymousHome": {
       "welcome": "Benvenuti in {name}",
       "tagline": "Scopri il catalogo, le promozioni e tutto ciò che ti serve in un unico posto.",
-      "viewAllItems": "Visualizza tutti gli articoli",
+      "viewAllItems": "Scopri tutti gli articoli",
       "discountedTitle": "Articoli in promozione",
-      "viewAllDiscounted": "Visualizza tutti gli articoli in promozione",
+      "viewAllDiscounted": "Scopri tutti gli articoli in promozione",
       "allCategories": "Tutte le categorie",
       "allBrands": "Tutti i brand",
       "info": "Informazioni"
@@ -281,7 +281,11 @@
     },
     "AnonymousItem": {
       "notFound": "Nessun articolo trovato",
-      "priceHiddenNotApproved": "Il tuo account non è ancora approvato: i prezzi saranno visibili dopo l’approvazione."
+      "priceHiddenNotApproved": "Il tuo account non è ancora approvato: i prezzi saranno visibili dopo l’approvazione.",
+      "sameBrand": "Altri articoli {brand}",
+      "sameCategory": "Altri articoli in {category}",
+      "viewAllBrand": "Scopri altri {brand}",
+      "viewAllCategory": "Scopri altri in {category}"
     },
     "AdminOrders": {
       "title": "Ordini"

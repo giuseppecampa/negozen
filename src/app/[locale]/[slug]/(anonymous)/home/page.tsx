@@ -15,6 +15,8 @@ import { TenantMemberRole } from "@/generated/prisma/client"
 import { TenantLink } from "@/i18n/tenant-navigation"
 import { cn } from "@/utils/tailwind.utils"
 
+const DISCOUNTED_ITEMS_TAKE = 4
+
 const DISCOUNTED_FILTER = [
   { id: "onlyAvailable", value: ["Solo disponibili"] },
   { id: "onlyDiscounted", value: ["Solo scontati"] },
@@ -29,7 +31,7 @@ export default async function () {
     queryItems({
       filters: DISCOUNTED_FILTER,
       pageIndex: 0,
-      pageSize: 4,
+      pageSize: DISCOUNTED_ITEMS_TAKE,
       q: "",
       sorting: [],
     }),
@@ -63,7 +65,7 @@ export default async function () {
                 <ItemCard
                   href={TENANT_ROUTES.ANONYMOUS_ITEM(item.id)}
                   item={item}
-                  priority={index < 4}
+                  priority={index < DISCOUNTED_ITEMS_TAKE}
                   role={TenantMemberRole.CUSTOMER}
                   sizes={ITEM_CARD_IMAGE_SIZES.HOME_DISCOUNTED}
                 />
