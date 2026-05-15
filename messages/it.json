@@ -287,6 +287,9 @@
       "viewAllBrand": "Scopri altri {brand}",
       "viewAllCategory": "Scopri altri in {category}"
     },
+    "AdminAnalytics": {
+      "title": "Analytics"
+    },
     "AdminOrders": {
       "title": "Ordini"
     },
@@ -416,6 +419,47 @@
           "invalid": "Lo slug può contenere solo lettere minuscole, numeri e trattini",
           "required": "Inserisci lo slug del tenant"
         }
+      }
+    },
+    "analytics": {
+      "AnalyticsDashboard": {
+        "subtitle": "Panoramica su vendite, ordini e clienti per capire come sta andando il tuo business."
+      },
+      "AnalyticsCustomersChart": {
+        "description": "Clienti approvati nel tempo: utile per misurare la crescita della base clienti.",
+        "title": "Crescita clienti",
+        "tooltipValue": "Clienti"
+      },
+      "AnalyticsKpiCards": {
+        "customers": {
+          "label": "Clienti attivi"
+        },
+        "items": {
+          "label": "Articoli in catalogo"
+        },
+        "orders": {
+          "label": "Ordini totali"
+        },
+        "revenue": {
+          "label": "Vendite"
+        },
+        "revenueTrend": "{percent}% vs periodo precedente"
+      },
+      "AnalyticsOrdersStatusChart": {
+        "description": "Distribuzione degli ordini per stato negli ultimi 30 giorni.",
+        "empty": "Nessun ordine negli ultimi 30 giorni",
+        "title": "Ordini per stato"
+      },
+      "AnalyticsRevenueChart": {
+        "description": "Andamento delle vendite (ordini accettati e archiviati) negli ultimi 30 giorni.",
+        "title": "Vendite nel tempo",
+        "tooltipValue": "Importo"
+      },
+      "AnalyticsTopProductsChart": {
+        "description": "I prodotti che generano più vendite: aiuta a capire cosa spingere e cosa rifornire.",
+        "empty": "Nessuna vendita negli ultimi 30 giorni",
+        "title": "Top prodotti per vendite",
+        "tooltipValue": "Importo"
       }
     },
     "customers": {

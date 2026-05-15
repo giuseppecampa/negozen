@@ -287,6 +287,9 @@
       "viewAllBrand": "Discover more {brand}",
       "viewAllCategory": "Discover more in {category}"
     },
+    "AdminAnalytics": {
+      "title": "Analytics"
+    },
     "AdminOrders": {
       "title": "Orders"
     },
@@ -416,6 +419,47 @@
           "invalid": "The slug can only contain lowercase letters, numbers and dashes",
           "required": "Enter the tenant slug"
         }
+      }
+    },
+    "analytics": {
+      "AnalyticsDashboard": {
+        "subtitle": "Overview of sales, orders and customers to understand how your business is performing."
+      },
+      "AnalyticsCustomersChart": {
+        "description": "Approved customers over time: useful to track customer base growth.",
+        "title": "Customer growth",
+        "tooltipValue": "Customers"
+      },
+      "AnalyticsKpiCards": {
+        "customers": {
+          "label": "Active customers"
+        },
+        "items": {
+          "label": "Catalog items"
+        },
+        "orders": {
+          "label": "Total orders"
+        },
+        "revenue": {
+          "label": "Sales"
+        },
+        "revenueTrend": "{percent}% vs previous period"
+      },
+      "AnalyticsOrdersStatusChart": {
+        "description": "Order distribution by status over the last 30 days.",
+        "empty": "No orders in the last 30 days",
+        "title": "Orders by status"
+      },
+      "AnalyticsRevenueChart": {
+        "description": "Sales trend (accepted and archived orders) over the last 30 days.",
+        "title": "Sales over time",
+        "tooltipValue": "Amount"
+      },
+      "AnalyticsTopProductsChart": {
+        "description": "Products generating the most sales: helps decide what to promote and restock.",
+        "empty": "No sales in the last 30 days",
+        "title": "Top products by sales",
+        "tooltipValue": "Amount"
       }
     },
     "customers": {

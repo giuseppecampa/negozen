@@ -10,3 +10,14 @@ export function formatAmount(amount: number | null, fractionDigits: number) {
 export function formatCurrency(amount: number) {
   return `${formatAmount(amount, 2)}€`
 }
+
+export function formatChartAxisCurrency(amount: number) {
+  const abs = Math.abs(amount)
+  if (abs >= 1_000_000) {
+    return `${formatAmount(amount / 1_000_000, 1)}M€`
+  }
+  if (abs >= 1_000) {
+    return `${formatAmount(amount / 1_000, abs >= 10_000 ? 0 : 1)}k€`
+  }
+  return `${formatAmount(amount, 0)}€`
+}

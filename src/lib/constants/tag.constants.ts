@@ -1,5 +1,6 @@
 export const TAGS = {
   TENANT: (slug: string) => `tenants/${slug}`,
+  TENANT_ANALYTICS: (tenantId: string) => `analytics/${tenantId}`,
   TENANT_CUSTOMER_ORDERS: (tenantId: string, userId: string) => `orders/${tenantId}/${userId}`,
   TENANT_CUSTOMERS: (tenantId: string) => `tenant-customers/${tenantId}`,
   TENANT_ITEM: (tenantId: string, id: string) => `items/${tenantId}/${id}`,

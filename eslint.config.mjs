@@ -123,7 +123,7 @@ export default [
     },
   },
 	{
-		files: ["**/*.types.{js,jsx,ts,tsx}"],
+		files: ["**/types.{js,jsx,ts,tsx}"],
     rules: { "perfectionist/sort-modules": 1 },
   },
 	{

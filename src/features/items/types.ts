@@ -1,24 +1,9 @@
 import { Item } from "@/generated/prisma/browser"
 
-export type PaginatedItems = {
-  rows: Item[]
-  totalCount: number
-  totalPages: number
-}
-
 export type ItemFilter = {
   filters: string[]
   id: string
   title?: string
-}
-
-export type LineBreakdownInput = {
-  discount: null | number
-  excise: null | number
-  packagingSize: null | number
-  price: null | number
-  quantity: number
-  vat: null | number
 }
 
 export type LineBreakdown = {
@@ -41,4 +26,19 @@ export type LineBreakdown = {
   quantity: number
   vat: null | number
   vatAmount: number
+}
+
+export type LineBreakdownInput = {
+  discount: null | number
+  excise: null | number
+  packagingSize: null | number
+  price: null | number
+  quantity: number
+  vat: null | number
+}
+
+export type PaginatedItems = {
+  rows: Item[]
+  totalCount: number
+  totalPages: number
 }
