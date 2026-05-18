@@ -23,7 +23,6 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { InputGroupText } from "@/components/ui/input-group"
-import { ItemAiSuggestion } from "@/features/items/actions.ai"
 import {
   CreateItemInput,
   CreateItemOutput,
@@ -34,7 +33,7 @@ import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
 import { getImageSize, resizeImageToWebp } from "@/utils/input.utils"
 
-import { ItemAiSuggestButton } from "./item-ai-suggest-button"
+import { ItemAiSuggestButton, ItemAiSuggestion } from "./item-ai-suggest-button"
 import { ItemAiSuggestionChip } from "./item-ai-suggestion-chip"
 
 const AI_FIELDS = ["name", "category", "brand", "description"] as const
@@ -83,6 +82,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
         return acc
       }, {})
     )
+    form.setValue("image", suggestion.image, { shouldDirty: true, shouldValidate: true })
   }
 
   function acceptAiSuggestionField(key: AiField) {

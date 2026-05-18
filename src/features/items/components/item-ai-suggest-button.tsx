@@ -6,15 +6,33 @@ import { useRef } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { ItemAiSuggestion, suggestItemFields } from "@/features/items/actions.ai"
+import { suggestItemFields } from "@/features/items/actions.ai"
 import { overlay } from "@/services/overlay.service"
-import { resizeImage } from "@/utils/input.utils"
+import { resizeImage, resizeImageToWebp } from "@/utils/input.utils"
 
-type ItemAiSuggestButtonProps = {
-  onSuggestion: (suggestion: ItemAiSuggestion) => void
+export type ItemAiSuggestion = {
+  brand?: string
+  category?: string
+  description?: string
+  image: File
+  name?: string
 }
 
-function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
+async function dataUrlToFile(dataUrl: string) {
+  const match = dataUrl.match(/^data:(image\/(jpeg|png|webp));base64,(.+)$/)
+  if (!match) return undefined
+  const [, mime, ext, base64] = match
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return new File([bytes], `ai-image.${ext === "jpeg" ? "jpg" : ext}`, { type: mime })
+}
+
+function ItemAiSuggestButton({
+  onSuggestion,
+}: {
+  onSuggestion: (suggestion: ItemAiSuggestion) => void
+}) {
   const t = useTranslations("features.items.ItemAiSuggestButton")
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -35,11 +53,14 @@ function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
       toast.promise(suggestItemFields(formData), {
         error: (error: Error) => error.message,
         loading: t("loading"),
-        success: (result) => {
+        success: async (result) => {
           if (result.error || !result.suggestion) {
             throw new Error(result.error || t("loading"))
           }
-          onSuggestion(result.suggestion)
+          const { imageDataUrl, ...fields } = result.suggestion
+          const aiImage = imageDataUrl ? await dataUrlToFile(imageDataUrl) : undefined
+          const image = await resizeImageToWebp(aiImage ?? file)
+          onSuggestion({ ...fields, image })
           return t("ready")
         },
       })
