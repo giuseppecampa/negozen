@@ -31,7 +31,7 @@ import {
 } from "@/features/items/schema"
 import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
-import { convertImageToWebp, getImageSize } from "@/utils/input.utils"
+import { resizeImageToWebp, getImageSize } from "@/utils/input.utils"
 
 import { ItemAiSuggestButton } from "./item-ai-suggest-button"
 
@@ -184,7 +184,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                     if (Math.max(width, height) > 1.3 * Math.min(width, height)) {
                       toast.info(t("imageNotSquareWarning"))
                     }
-                    form.setValue("image", await convertImageToWebp(file))
+                    form.setValue("image", await resizeImageToWebp(file))
                   } catch {
                     toast.error(t("imageProcessingError"))
                   }

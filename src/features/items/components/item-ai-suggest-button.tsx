@@ -8,7 +8,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { AiItemSuggestion, suggestItemFields } from "@/features/items/actions.ai"
 import { overlay } from "@/services/overlay.service"
-import { convertImageToWebp } from "@/utils/input.utils"
+import { resizeImage } from "@/utils/input.utils"
 
 type ItemAiSuggestButtonProps = {
   onSuggestion: (suggestion: AiItemSuggestion) => void
@@ -27,7 +27,7 @@ function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
     event.target.value = ""
     if (!file) return
 
-    const resized = await convertImageToWebp(file, 768)
+    const resized = await resizeImage(file, 768)
     const formData = new FormData()
     formData.append("image", resized)
 
