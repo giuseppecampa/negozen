@@ -5,6 +5,8 @@ import { computeEffectivePrice } from "@/utils/basic.utils"
 import { znum } from "@/utils/input.utils"
 import { safeField } from "@/utils/safety.utils"
 
+import { normalizeName, normalizeTitleCase } from "./utils"
+
 export type CreateItemInput = z.input<typeof createItemSchema>
 export type CreateItemOutput = z.output<typeof createItemSchema>
 export type DeleteItemInput = z.input<typeof deleteItemSchema>
@@ -18,12 +20,14 @@ export const createItemSchema = z.object({
     .string()
     .trim()
     .min(1, "features.items.schema.brand.required")
-    .max(30, "features.items.schema.brand.maxLength"),
+    .max(30, "features.items.schema.brand.maxLength")
+    .transform(normalizeTitleCase),
   category: z
     .string()
     .trim()
     .min(1, "features.items.schema.category.required")
-    .max(30, "features.items.schema.category.maxLength"),
+    .max(30, "features.items.schema.category.maxLength")
+    .transform(normalizeTitleCase),
   description: z.string().trim().max(500, "features.items.schema.description.maxLength"),
   discount: z.preprocess(
     znum,
@@ -57,7 +61,8 @@ export const createItemSchema = z.object({
     .string()
     .trim()
     .min(1, "features.items.schema.name.required")
-    .max(30, "features.items.schema.name.maxLength"),
+    .max(30, "features.items.schema.name.maxLength")
+    .transform(normalizeName),
   packagingSize: z.preprocess(
     znum,
     z.coerce

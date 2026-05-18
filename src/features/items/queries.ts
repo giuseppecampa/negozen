@@ -194,3 +194,16 @@ export async function queryItemFilters(searchParams: ItemsSearchParams) {
 export async function queryItemSuggestions() {
   return cachedItemSuggestions(await requireTenant())
 }
+
+export async function queryExistingField(
+  field: "brand" | "category",
+  value: string,
+  tenantId: string
+): Promise<string> {
+  if (!value) return value
+  const existing = await prisma.item.findFirst({
+    select: { brand: true, category: true },
+    where: { [field]: { equals: value, mode: "insensitive" }, tenantId },
+  })
+  return existing ? existing[field] : value
+}

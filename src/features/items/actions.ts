@@ -13,7 +13,7 @@ import { cloudinaryDelete, cloudinaryUpload } from "@/services/cloudinary.servic
 import { createActionError, parseValues } from "@/utils/action.utils"
 import { computeEffectivePrice } from "@/utils/basic.utils"
 
-import { queryItem } from "./queries"
+import { queryExistingField, queryItem } from "./queries"
 import {
   CreateItemOutput,
   createItemSchema,
@@ -39,7 +39,13 @@ export async function createItem(values: CreateItemOutput) {
   const [{ tenant }, locale] = await Promise.all([requireTenantAdmin(), getLocale()])
 
   const { image, ...data } = parsed.data
-  const effectivePrice = computeEffectivePrice(data.price, data.discount)
+
+  const [brand, category] = await Promise.all([
+    queryExistingField("brand", data.brand, tenant.id),
+    queryExistingField("category", data.category, tenant.id),
+  ])
+  const cleanedData = { ...data, brand, category }
+  const effectivePrice = computeEffectivePrice(cleanedData.price, cleanedData.discount)
 
   let uploadedImagePublicId = ""
   try {
@@ -51,7 +57,7 @@ export async function createItem(values: CreateItemOutput) {
       uploadedImagePublicId = public_id
       await prisma.item.create({
         data: {
-          ...data,
+          ...cleanedData,
           effectivePrice,
           imagePublicId: public_id,
           imageUrl: secure_url,
@@ -61,7 +67,7 @@ export async function createItem(values: CreateItemOutput) {
     } else {
       await prisma.item.create({
         data: {
-          ...data,
+          ...cleanedData,
           effectivePrice,
           tenant: { connect: { id: tenant.id } },
         },
@@ -85,6 +91,12 @@ export async function updateItem(values: UpdateItemOutput) {
   const { tenant } = await requireTenantAdmin()
 
   const { image, ...data } = parsed.data
+  const [brand, category] = await Promise.all([
+    queryExistingField("brand", data.brand, tenant.id),
+    queryExistingField("category", data.category, tenant.id),
+  ])
+  data.brand = brand
+  data.category = category
   const effectivePrice = computeEffectivePrice(data.price, data.discount)
 
   let uploadedImagePublicId = ""

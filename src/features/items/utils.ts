@@ -2,6 +2,23 @@ import { safeNumber } from "@/utils/safety.utils"
 
 import { LineBreakdown, LineBreakdownInput } from "./types"
 
+const LOCALE = "it-IT"
+
+export function normalizeName(value: string): string {
+  return value.trim().replace(/\s+/g, " ")
+}
+
+export function normalizeTitleCase(value: string): string {
+  const cleaned = normalizeName(value).toLocaleLowerCase(LOCALE)
+  if (cleaned) {
+    return cleaned
+      .split(" ")
+      .map((word) => (word ? word[0].toLocaleUpperCase(LOCALE) + word.slice(1) : word))
+      .join(" ")
+  }
+  return cleaned
+}
+
 export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
   const price = safeNumber(input.price)
   const discount = input.discount ?? null
