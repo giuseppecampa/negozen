@@ -13,6 +13,7 @@ import { FormInputTextarea } from "@/components/input/input-textarea"
 import { Button } from "@/components/ui/button"
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -21,6 +22,7 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { InputGroupText } from "@/components/ui/input-group"
+import { AiItemSuggestion } from "@/features/items/actions.ai"
 import {
   CreateItemInput,
   CreateItemOutput,
@@ -31,6 +33,8 @@ import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
 import { convertImageToWebp, getImageSize } from "@/utils/input.utils"
 
+import { ItemAiSuggestButton } from "./item-ai-suggest-button"
+
 type ItemFormProps = {
   brands: string[]
   categories: string[]
@@ -39,11 +43,12 @@ type ItemFormProps = {
     unknown,
     CreateItemOutput | UpdateItemOutput
   >
+  isPlatformOwner: boolean
   mode: "create" | "update"
   onSubmit: (values: CreateItemOutput | UpdateItemOutput) => Promise<void>
 }
 
-function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
+function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }: ItemFormProps) {
   const t = useTranslations("features.items.ItemForm")
 
   const text = {
@@ -63,6 +68,17 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
   const currentValues = useWatch({ control: form.control })
   const isDirty = useIsFormDirty(form)
 
+  function applyAiSuggestion(suggestion: AiItemSuggestion) {
+    const fields = ["name", "description", "category", "brand"] as const
+    const current = form.getValues()
+    fields.forEach((field) => {
+      const value = suggestion[field]
+      if (!value) return
+      if (mode === "update" && current[field].toString().trim()) return
+      form.setValue(field, value, { shouldDirty: true, shouldValidate: true })
+    })
+  }
+
   return (
     <FieldSet className="contents">
       <form className="contents" onSubmit={form.handleSubmit(onSubmit)}>
@@ -70,6 +86,11 @@ function ItemForm({ brands, categories, form, mode, onSubmit }: ItemFormProps) {
           <CardHeader>
             <CardTitle>{text[mode].title}</CardTitle>
             <CardDescription>{text[mode].description}</CardDescription>
+            {isPlatformOwner && (
+              <CardAction>
+                <ItemAiSuggestButton onSuggestion={applyAiSuggestion} />
+              </CardAction>
+            )}
           </CardHeader>
           <CardContent>
             <FieldGroup className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-30">

@@ -3,8 +3,10 @@ import z from "zod"
 
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
+import { requireTenantAdmin } from "@/features/access/dal"
 import { ItemUpdateView } from "@/features/items/components/item-update-view"
 import { queryItem, queryItemBrands, queryItemCategories } from "@/features/items/queries"
+import { UserRole } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
 
 const ParamsSchema = z.object({ id: z.string().default("") })
@@ -12,7 +14,8 @@ const ParamsSchema = z.object({ id: z.string().default("") })
 export default async function ({ params }: PageProps) {
   const { id } = ParamsSchema.parse(await params)
 
-  const [item, categories, brands] = await Promise.all([
+  const [{ user }, item, categories, brands] = await Promise.all([
+    requireTenantAdmin(),
     queryItem(id),
     queryItemCategories(),
     queryItemBrands(),
@@ -23,6 +26,7 @@ export default async function ({ params }: PageProps) {
       <ItemUpdateView
         brands={brands}
         categories={categories}
+        isPlatformOwner={user.role === UserRole.PLATFORM_OWNER}
         item={item}
         key={`${item.id}-${item.updatedAt}`}
       />

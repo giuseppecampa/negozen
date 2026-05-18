@@ -20,9 +20,10 @@ import { ItemPreviewDialog } from "./item-preview-dialog"
 type ItemCreateViewProps = {
   brands: string[]
   categories: string[]
+  isPlatformOwner: boolean
 }
 
-function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
+function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewProps) {
   const t = useTranslations("features.items.ItemCreateView")
   const tActions = useTranslations("actions.items")
 
@@ -71,6 +72,7 @@ function ItemCreateView({ brands, categories }: ItemCreateViewProps) {
         brands={brands}
         categories={categories}
         form={form as never}
+        isPlatformOwner={isPlatformOwner}
         mode="create"
         onSubmit={handleCreate as never}
       />

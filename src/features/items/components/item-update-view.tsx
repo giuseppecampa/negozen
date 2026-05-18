@@ -24,10 +24,11 @@ import { ItemPreviewDialog } from "./item-preview-dialog"
 type ItemUpdateViewProps = {
   brands: string[]
   categories: string[]
+  isPlatformOwner: boolean
   item: Item
 }
 
-function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
+function ItemUpdateView({ brands, categories, isPlatformOwner, item }: ItemUpdateViewProps) {
   const t = useTranslations("features.items.ItemUpdateView")
   const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
@@ -113,6 +114,7 @@ function ItemUpdateView({ brands, categories, item }: ItemUpdateViewProps) {
           brands={brands}
           categories={categories}
           form={form as never}
+          isPlatformOwner={isPlatformOwner}
           mode="update"
           onSubmit={handleUpdate as never}
         />

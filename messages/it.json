@@ -72,6 +72,13 @@
       "updated": "Tenant aggiornato"
     },
     "items": {
+      "ai": {
+        "generic": "Errore nell'analisi dell'immagine.",
+        "imageMissing": "Seleziona un'immagine.",
+        "imageTooLarge": "Immagine troppo grande.",
+        "imageType": "Formato immagine non supportato.",
+        "noSuggestion": "Non sono riuscito a riconoscere il prodotto."
+      },
       "createLoading": "Creazione in corso...",
       "created": "Articolo creato",
       "deleteLoading": "Eliminazione in corso...",
@@ -533,6 +540,11 @@
         "loginRequiredTitle": "Accesso richiesto",
         "packagingHint": "{priced, select, yes {{count, plural, one {1 pezzo} other {# pezzi}} <unit>x {unitPrice}€/pz</unit>} other {contiene {count, plural, one {1 pezzo} other {# pezzi}}}}",
         "unavailable": "Non disponibile"
+      },
+      "ItemAiSuggestButton": {
+        "loading": "Analisi immagine in corso...",
+        "success": "Campi precompilati con AI",
+        "trigger": "Compila con AI"
       },
       "ItemCreateView": {
         "preview": "ANTEPRIMA"

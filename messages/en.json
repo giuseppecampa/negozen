@@ -72,6 +72,13 @@
       "updated": "Tenant updated"
     },
     "items": {
+      "ai": {
+        "generic": "Error analyzing the image.",
+        "imageMissing": "Select an image.",
+        "imageTooLarge": "Image is too large.",
+        "imageType": "Unsupported image format.",
+        "noSuggestion": "I couldn't recognize the product."
+      },
       "createLoading": "Creating...",
       "created": "Item created",
       "deleteLoading": "Deleting...",
@@ -533,6 +540,11 @@
         "loginRequiredTitle": "Sign in required",
         "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>x {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
         "unavailable": "Not available"
+      },
+      "ItemAiSuggestButton": {
+        "loading": "Analyzing image...",
+        "success": "Fields prefilled by AI",
+        "trigger": "Fill with AI"
       },
       "ItemCreateView": {
         "preview": "PREVIEW"
