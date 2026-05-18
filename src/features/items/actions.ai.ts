@@ -4,13 +4,14 @@ import "server-only"
 import { getTranslations } from "next-intl/server"
 
 import { requirePlatformOwner } from "@/features/access/dal"
+import { normalizeName, normalizeTitleCase } from "@/features/items/utils"
 import anthropic from "@/services/anthropic.service"
 
 const MODEL = "claude-haiku-4-5"
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp"] as const
 
-export type AiItemSuggestion = {
+export type ItemAiSuggestion = {
   brand?: string
   category?: string
   description?: string
@@ -19,7 +20,7 @@ export type AiItemSuggestion = {
 
 type AiResult =
   | { error: string; suggestion?: never }
-  | { error?: never; suggestion: AiItemSuggestion }
+  | { error?: never; suggestion: ItemAiSuggestion }
 
 const SYSTEM_PROMPT = `You help an Italian e-commerce admin precompile a product (Item) from a photo.
 Identify the product in the image, then use web_search to verify brand, official name, category, and a concise public description.
@@ -28,6 +29,13 @@ When confident, call the submit_item_fields tool exactly once with your best gue
 Leave a field undefined when you are not confident — do NOT invent data.
 All strings must be in Italian. Respect the max lengths declared in the tool schema.
 For "category" prefer a single common noun (e.g. "vino rosso", "smartphone", "detersivo").`
+
+function normalize(value: string | undefined, max: number, fn?: (v: string) => string) {
+  if (!value) return undefined
+  const cleaned = (fn ?? ((v) => v.trim()))(value)
+  if (!cleaned) return undefined
+  return cleaned.length > max ? cleaned.slice(0, max) : cleaned
+}
 
 export async function suggestItemFields(formData: FormData): Promise<AiResult> {
   await requirePlatformOwner()
@@ -110,12 +118,12 @@ export async function suggestItemFields(formData: FormData): Promise<AiResult> {
       return { error: t("noSuggestion") }
     }
 
-    const input = toolUse.input as AiItemSuggestion
-    const suggestion: AiItemSuggestion = {
-      brand: trim(input.brand, 30),
-      category: trim(input.category, 30),
-      description: trim(input.description, 500),
-      name: trim(input.name, 30),
+    const input = toolUse.input as ItemAiSuggestion
+    const suggestion: ItemAiSuggestion = {
+      brand: normalize(input.brand, 30, normalizeTitleCase),
+      category: normalize(input.category, 30, normalizeTitleCase),
+      description: normalize(input.description, 500),
+      name: normalize(input.name, 30, normalizeName),
     }
 
     if (!suggestion.name && !suggestion.brand && !suggestion.category && !suggestion.description) {
@@ -127,11 +135,4 @@ export async function suggestItemFields(formData: FormData): Promise<AiResult> {
     console.error("[ai.suggestItemFields] failed", error)
     return { error: t("generic") }
   }
-}
-
-function trim(value: string | undefined, max: number) {
-  if (!value) return undefined
-  const trimmed = value.trim()
-  if (!trimmed) return undefined
-  return trimmed.length > max ? trimmed.slice(0, max) : trimmed
 }

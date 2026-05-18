@@ -2,6 +2,7 @@
 
 import { ArrowLeft } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { useState } from "react"
 import { UseFormReturn, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 
@@ -22,7 +23,7 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { InputGroupText } from "@/components/ui/input-group"
-import { AiItemSuggestion } from "@/features/items/actions.ai"
+import { ItemAiSuggestion } from "@/features/items/actions.ai"
 import {
   CreateItemInput,
   CreateItemOutput,
@@ -31,9 +32,13 @@ import {
 } from "@/features/items/schema"
 import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
-import { resizeImageToWebp, getImageSize } from "@/utils/input.utils"
+import { getImageSize, resizeImageToWebp } from "@/utils/input.utils"
 
 import { ItemAiSuggestButton } from "./item-ai-suggest-button"
+import { ItemAiSuggestionChip } from "./item-ai-suggestion-chip"
+
+const AI_FIELDS = ["name", "category", "brand", "description"] as const
+type AiField = (typeof AI_FIELDS)[number]
 
 type ItemFormProps = {
   brands: string[]
@@ -68,15 +73,44 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
   const currentValues = useWatch({ control: form.control })
   const isDirty = useIsFormDirty(form)
 
-  function applyAiSuggestion(suggestion: AiItemSuggestion) {
-    const fields = ["name", "description", "category", "brand"] as const
-    const current = form.getValues()
-    fields.forEach((field) => {
-      const value = suggestion[field]
-      if (!value) return
-      if (mode === "update" && current[field].toString().trim()) return
-      form.setValue(field, value, { shouldDirty: true, shouldValidate: true })
+  const [aiSuggestionFields, setAiSuggestionFields] = useState<Partial<Record<AiField, string>>>({})
+
+  function handleAiSuggestion(suggestion: ItemAiSuggestion) {
+    setAiSuggestionFields(
+      AI_FIELDS.reduce<Partial<Record<AiField, string>>>((acc, key) => {
+        const value = suggestion[key]?.trim()
+        if (value) acc[key] = value
+        return acc
+      }, {})
+    )
+  }
+
+  function acceptAiSuggestionField(key: AiField) {
+    const value = aiSuggestionFields[key]
+    if (value) form.setValue(key, value, { shouldDirty: true, shouldValidate: true })
+    dismissAiSuggestionField(key)
+  }
+
+  function dismissAiSuggestionField(key: AiField) {
+    setAiSuggestionFields((prev) => {
+      const { [key]: _removed, ...rest } = prev
+      return rest
     })
+  }
+
+  function chipFor(key: AiField) {
+    const suggested = aiSuggestionFields[key]
+    if (!suggested) return null
+    const current = (currentValues[key] ?? "").toString().trim()
+    if (current === suggested) return null
+    return (
+      <ItemAiSuggestionChip
+        className="mb-8"
+        onAccept={() => acceptAiSuggestionField(key)}
+        onDismiss={() => dismissAiSuggestionField(key)}
+        value={suggested}
+      />
+    )
   }
 
   return (
@@ -88,36 +122,45 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
             <CardDescription>{text[mode].description}</CardDescription>
             {isPlatformOwner && (
               <CardAction>
-                <ItemAiSuggestButton onSuggestion={applyAiSuggestion} />
+                <ItemAiSuggestButton onSuggestion={handleAiSuggestion} />
               </CardAction>
             )}
           </CardHeader>
           <CardContent>
             <FieldGroup className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-30">
-              <FormInputText
-                autoFocus
-                className="col-span-full md:col-span-10"
-                control={form.control}
-                label={t("name")}
-                name="name"
-                required
-              />
-              <FormInputAutocomplete
-                className="col-span-full md:col-span-10"
-                control={form.control}
-                isRequired
-                label={t("category")}
-                name="category"
-                suggestions={categories.map((category) => ({ label: category, value: category }))}
-              />
-              <FormInputAutocomplete
-                className="col-span-full md:col-span-10"
-                control={form.control}
-                isRequired
-                label={t("brand")}
-                name="brand"
-                suggestions={brands.map((brand) => ({ label: brand, value: brand }))}
-              />
+              <div className="col-span-full flex flex-col gap-1 md:col-span-10">
+                <FormInputText
+                  autoFocus
+                  control={form.control}
+                  label={t("name")}
+                  name="name"
+                  required
+                />
+                {chipFor("name")}
+              </div>
+              <div className="col-span-full flex flex-col gap-1 md:col-span-10">
+                <FormInputAutocomplete
+                  control={form.control}
+                  isRequired
+                  label={t("category")}
+                  name="category"
+                  suggestions={categories.map((category) => ({
+                    label: category,
+                    value: category,
+                  }))}
+                />
+                {chipFor("category")}
+              </div>
+              <div className="col-span-full flex flex-col gap-1 md:col-span-10">
+                <FormInputAutocomplete
+                  control={form.control}
+                  isRequired
+                  label={t("brand")}
+                  name="brand"
+                  suggestions={brands.map((brand) => ({ label: brand, value: brand }))}
+                />
+                {chipFor("brand")}
+              </div>
               <FormInputText
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
                 className="md:col-span-15 xl:col-span-6"
@@ -157,12 +200,14 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 name="packagingSize"
                 type="number"
               />
-              <FormInputTextarea
-                className="col-span-full"
-                control={form.control}
-                label={t("description")}
-                name="description"
-              />
+              <div className="col-span-full flex flex-col gap-1">
+                <FormInputTextarea
+                  control={form.control}
+                  label={t("description")}
+                  name="description"
+                />
+                {chipFor("description")}
+              </div>
               <FormInputSwitch
                 className="col-span-full"
                 control={form.control}

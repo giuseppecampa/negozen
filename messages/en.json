@@ -541,9 +541,14 @@
         "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>x {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
         "unavailable": "Not available"
       },
+      "ItemAiSuggestionChip": {
+        "accept": "Accept",
+        "dismiss": "Dismiss",
+        "label": "AI suggestion"
+      },
       "ItemAiSuggestButton": {
         "loading": "Analyzing image...",
-        "success": "Fields prefilled by AI",
+        "ready": "Suggestions ready",
         "trigger": "Fill with AI"
       },
       "ItemCreateView": {

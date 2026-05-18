@@ -541,9 +541,14 @@
         "packagingHint": "{priced, select, yes {{count, plural, one {1 pezzo} other {# pezzi}} <unit>x {unitPrice}€/pz</unit>} other {contiene {count, plural, one {1 pezzo} other {# pezzi}}}}",
         "unavailable": "Non disponibile"
       },
+      "ItemAiSuggestionChip": {
+        "accept": "Accetta",
+        "dismiss": "Ignora",
+        "label": "Suggerimento AI"
+      },
       "ItemAiSuggestButton": {
         "loading": "Analisi immagine in corso...",
-        "success": "Campi precompilati con AI",
+        "ready": "Suggerimenti pronti",
         "trigger": "Compila con AI"
       },
       "ItemCreateView": {

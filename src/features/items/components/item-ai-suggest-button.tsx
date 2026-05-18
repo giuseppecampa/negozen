@@ -6,12 +6,12 @@ import { useRef } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { AiItemSuggestion, suggestItemFields } from "@/features/items/actions.ai"
+import { ItemAiSuggestion, suggestItemFields } from "@/features/items/actions.ai"
 import { overlay } from "@/services/overlay.service"
 import { resizeImage } from "@/utils/input.utils"
 
 type ItemAiSuggestButtonProps = {
-  onSuggestion: (suggestion: AiItemSuggestion) => void
+  onSuggestion: (suggestion: ItemAiSuggestion) => void
 }
 
 function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
@@ -40,7 +40,7 @@ function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
             throw new Error(result.error || t("loading"))
           }
           onSuggestion(result.suggestion)
-          return t("success")
+          return t("ready")
         },
       })
     })
@@ -55,7 +55,7 @@ function ItemAiSuggestButton({ onSuggestion }: ItemAiSuggestButtonProps) {
         ref={inputRef}
         type="file"
       />
-      <Button onClick={handleClick} type="button" variant="outline">
+      <Button onClick={handleClick} type="button">
         <Sparkles />
         {t("trigger")}
       </Button>
