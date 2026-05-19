@@ -28,7 +28,7 @@ export const customerProfileSchema = z
     businessName: z
       .string()
       .trim()
-      .max(30, "features.access.schema.customerProfile.businessName.maxLength")
+      .max(50, "features.access.schema.customerProfile.businessName.maxLength")
       .optional(),
     name: z
       .string()

@@ -351,7 +351,7 @@
         "customerProfile": {
           "atLeastOneField": "Fill at least one field with at least 3 characters",
           "businessName": {
-            "maxLength": "Business name can contain a maximum of 30 characters"
+            "maxLength": "Business name can contain a maximum of 50 characters"
           },
           "name": {
             "maxLength": "First name can contain a maximum of 20 characters",
@@ -637,18 +637,18 @@
       },
       "schema": {
         "brand": {
-          "maxLength": "At most 30 characters",
+          "maxLength": "At most 50 characters",
           "required": "Enter the brand of the item"
         },
         "category": {
-          "maxLength": "At most 30 characters",
+          "maxLength": "At most 50 characters",
           "required": "Enter the category of the item"
         },
         "description": {
           "maxLength": "At most 500 characters"
         },
         "name": {
-          "maxLength": "At most 30 characters",
+          "maxLength": "At most 50 characters",
           "required": "Enter the name of the item"
         },
         "packagingSize": {

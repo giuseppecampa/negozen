@@ -148,10 +148,10 @@ export async function suggestItemFields(formData: FormData): Promise<AiResult> {
           input_schema: {
             additionalProperties: false,
             properties: {
-              brand: { description: "Brand name, max 30 chars.", maxLength: 30, type: "string" },
+              brand: { description: "Brand name, max 50 chars.", maxLength: 50, type: "string" },
               category: {
-                description: "Short product category, max 30 chars.",
-                maxLength: 30,
+                description: "Short product category, max 50 chars.",
+                maxLength: 50,
                 type: "string",
               },
               description: {
@@ -166,8 +166,8 @@ export async function suggestItemFields(formData: FormData): Promise<AiResult> {
                 type: "string",
               },
               name: {
-                description: "Official product name, max 30 chars.",
-                maxLength: 30,
+                description: "Official product name, max 50 chars.",
+                maxLength: 50,
                 type: "string",
               },
             },
@@ -188,11 +188,11 @@ export async function suggestItemFields(formData: FormData): Promise<AiResult> {
     const input = toolUse.input as { image_url?: string } & AiSuggestionPayload
     const imageDataUrl = input.image_url ? await fetchImageAsDataUrl(input.image_url) : undefined
     const suggestion: AiSuggestionPayload = {
-      brand: normalize(input.brand, 30, normalizeTitleCase),
-      category: normalize(input.category, 30, normalizeTitleCase),
+      brand: normalize(input.brand, 50, normalizeTitleCase),
+      category: normalize(input.category, 50, normalizeTitleCase),
       description: normalize(input.description, 500),
       imageDataUrl,
-      name: normalize(input.name, 30, normalizeName),
+      name: normalize(input.name, 50, normalizeName),
     }
 
     if (
