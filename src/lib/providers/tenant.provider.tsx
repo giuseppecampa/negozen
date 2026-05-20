@@ -2,10 +2,10 @@
 
 import { createContext, useContext } from "react"
 
-import { ItemAttributeKey } from "@/features/items/utils"
+import { ItemOptionalAttributeKey } from "@/features/items/utils"
 
 type TenantContextValue = {
-  enabledAttributes: ItemAttributeKey[]
+  enabledAttributes: ItemOptionalAttributeKey[]
   slug: string
 }
 
@@ -17,7 +17,7 @@ function TenantProvider({
   tenantSlug,
 }: {
   children: React.ReactNode
-  enabledAttributes: ItemAttributeKey[]
+  enabledAttributes: ItemOptionalAttributeKey[]
   tenantSlug: string
 }) {
   return (
