@@ -110,6 +110,8 @@ export async function setTenantEnabledAttribute(
 
   updateTag(TAGS.TENANTS)
   updateTag(TAGS.TENANT(slug))
+  updateTag(TAGS.TENANT_ITEMS(tenantId))
+  updateTag(TAGS.TENANT_ITEM_FILTERS(tenantId))
 }
 
 export async function createTenantInvite(tenantId: string) {

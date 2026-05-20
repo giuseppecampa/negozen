@@ -9,7 +9,7 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
 import { NewOrderEmail } from "@/emails/new-order.email"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
-import { computeLineBreakdown } from "@/features/items/utils"
+import { computeLineBreakdown, normalizeItemForAttributes } from "@/features/items/utils"
 import { renderOrderPdfServer } from "@/features/orders/pdf.server"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
@@ -35,9 +35,9 @@ export async function createOrderFromCart() {
   })
 
   const orderableItems = safeArray(
-    cart?.items.filter(
-      (i) => isValorized(i.item.effectivePrice) && i.item.available && i.quantity > 0
-    )
+    cart?.items
+      .map((i) => ({ ...i, item: normalizeItemForAttributes(i.item, tenant.enabledAttributes) }))
+      .filter((i) => isValorized(i.item.effectivePrice) && i.item.available && i.quantity > 0)
   )
 
   if (orderableItems.length === 0) {

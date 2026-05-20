@@ -1,11 +1,26 @@
+import { Item } from "@/generated/prisma/client"
 import { safeNumber } from "@/utils/safety.utils"
 
 import { LineBreakdown, LineBreakdownInput } from "./types"
 
 const LOCALE = "it-IT"
 
-export const ITEM_ATTRIBUTE_KEYS = ["excise", "minOrderWeight", "maxOrderWeight"] as const
+export const ITEM_ATTRIBUTE_KEYS = [
+  "excise",
+  "maxOrderWeight",
+  "minOrderWeight",
+  "packagingSize",
+  "vat",
+] as const
 export type ItemAttributeKey = (typeof ITEM_ATTRIBUTE_KEYS)[number]
+
+const ITEM_ATTRIBUTE_NEUTRAL: Record<ItemAttributeKey, null | number> = {
+  excise: null,
+  maxOrderWeight: null,
+  minOrderWeight: null,
+  packagingSize: 1,
+  vat: null,
+}
 
 export function normalizeName(value: string): string {
   return value.trim().replace(/\s+/g, " ")
@@ -86,8 +101,22 @@ export function stripDisabledItemAttributes<T extends Partial<Record<ItemAttribu
   const next = { ...data }
   for (const key of ITEM_ATTRIBUTE_KEYS) {
     if (!enabled.has(key) && key in next) {
-      if (mode === "create") next[key] = null as T[ItemAttributeKey]
+      if (mode === "create") next[key] = ITEM_ATTRIBUTE_NEUTRAL[key] as T[ItemAttributeKey]
       else delete next[key]
+    }
+  }
+  return next
+}
+
+export function normalizeItemForAttributes<T extends Item>(
+  item: T,
+  enabledAttributes: string[]
+): T {
+  const enabled = new Set(enabledAttributes.filter(isItemAttributeKey))
+  const next = { ...item }
+  for (const key of ITEM_ATTRIBUTE_KEYS) {
+    if (!enabled.has(key)) {
+      ;(next as Record<string, unknown>)[key] = ITEM_ATTRIBUTE_NEUTRAL[key]
     }
   }
   return next

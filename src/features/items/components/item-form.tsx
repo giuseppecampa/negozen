@@ -191,6 +191,25 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 name="discount"
                 type="number"
               />
+              {isItemAttributeEnabled(enabledAttributes, "vat") && (
+                <FormInputText
+                  addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
+                  className="md:col-span-10 xl:col-span-6"
+                  control={form.control}
+                  label={t("vat")}
+                  name="vat"
+                  type="number"
+                />
+              )}
+              {isItemAttributeEnabled(enabledAttributes, "packagingSize") && (
+                <FormInputText
+                  className="md:col-span-10 xl:col-span-6"
+                  control={form.control}
+                  label={t("packagingSize")}
+                  name="packagingSize"
+                  type="number"
+                />
+              )}
               {isItemAttributeEnabled(enabledAttributes, "minOrderWeight") && (
                 <FormInputText
                   addons={[{ align: "inline-end", children: <InputGroupText>kg</InputGroupText> }]}
@@ -211,21 +230,6 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                   type="number"
                 />
               )}
-              <FormInputText
-                addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
-                className="md:col-span-10 xl:col-span-6"
-                control={form.control}
-                label={t("vat")}
-                name="vat"
-                type="number"
-              />
-              <FormInputText
-                className="md:col-span-10 xl:col-span-6"
-                control={form.control}
-                label={t("packagingSize")}
-                name="packagingSize"
-                type="number"
-              />
               <div className="col-span-full flex flex-col gap-1">
                 <FormInputTextarea
                   control={form.control}

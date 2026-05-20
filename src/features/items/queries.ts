@@ -7,6 +7,7 @@ import { canSeePrices, requireTenant } from "@/features/tenants/queries"
 import { Prisma, Tenant } from "@/generated/prisma/client"
 
 import { getFilterValues, getSortingValues, ItemsSearchParams } from "./parsers"
+import { normalizeItemForAttributes } from "./utils"
 
 async function cachedItems(searchParams: ItemsSearchParams, tenant: Tenant) {
   "use cache"
@@ -156,9 +157,13 @@ export function stripPrices<
 }
 
 export async function queryItems(searchParams: ItemsSearchParams) {
-  const result = await cachedItems(searchParams, await requireTenant())
-  if (await canSeePrices()) return result
-  return { ...result, rows: result.rows.map(stripPrices) }
+  const tenant = await requireTenant()
+  const result = await cachedItems(searchParams, tenant)
+  const normalized = result.rows.map((row) =>
+    normalizeItemForAttributes(row, tenant.enabledAttributes)
+  )
+  const rows = (await canSeePrices()) ? normalized : normalized.map(stripPrices)
+  return { ...result, rows }
 }
 
 export async function queryRelatedItems(
@@ -168,15 +173,21 @@ export async function queryRelatedItems(
   take: number
 ) {
   if (!value) return { rows: [], totalCount: 0 }
-  const result = await cachedRelatedItems(field, value, excludeId, take, await requireTenant())
-  if (await canSeePrices()) return result
-  return { ...result, rows: result.rows.map(stripPrices) }
+  const tenant = await requireTenant()
+  const result = await cachedRelatedItems(field, value, excludeId, take, tenant)
+  const normalized = result.rows.map((row) =>
+    normalizeItemForAttributes(row, tenant.enabledAttributes)
+  )
+  const rows = (await canSeePrices()) ? normalized : normalized.map(stripPrices)
+  return { ...result, rows }
 }
 
 export async function queryItem(id: string) {
-  const item = await cachedItem(id, await requireTenant())
-  if (!item || (await canSeePrices())) return item
-  return stripPrices(item)
+  const tenant = await requireTenant()
+  const item = await cachedItem(id, tenant)
+  if (!item) return item
+  const normalized = normalizeItemForAttributes(item, tenant.enabledAttributes)
+  return (await canSeePrices()) ? normalized : stripPrices(normalized)
 }
 
 export async function queryItemCategories() {
