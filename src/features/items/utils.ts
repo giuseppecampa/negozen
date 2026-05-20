@@ -5,6 +5,18 @@ import { LineBreakdown, LineBreakdownInput } from "./types"
 
 const LOCALE = "it-IT"
 
+export const ITEM_CORE_ATTRIBUTE_KEYS = [
+  "name",
+  "description",
+  "price",
+  "discount",
+  "category",
+  "brand",
+  "available",
+  "image",
+] as const
+export type ItemCoreAttributeKey = (typeof ITEM_CORE_ATTRIBUTE_KEYS)[number]
+
 export const ITEM_ATTRIBUTE_KEYS = [
   "excise",
   "maxOrderWeight",

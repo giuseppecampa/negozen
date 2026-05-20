@@ -570,6 +570,7 @@
         "description": "Description",
         "discount": "Discount",
         "excise": "Excise",
+        "image": "Image",
         "imageDropTitle": "Drag and drop an image here",
         "imageNotSquareWarning": "We recommend uploading a more square image.",
         "imageProcessingError": "An error occurred while processing the image.",
