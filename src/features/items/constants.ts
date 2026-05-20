@@ -1,14 +1,3 @@
-export const ITEM_CORE_ATTRIBUTE_KEYS = [
-  "name",
-  "description",
-  "price",
-  "discount",
-  "category",
-  "brand",
-  "available",
-  "image",
-] as const
-
 export const ITEM_OPTIONAL_ATTRIBUTE_KEYS = [
   "excise",
   "maxOrderWeight",
