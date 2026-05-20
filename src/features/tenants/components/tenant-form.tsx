@@ -22,6 +22,7 @@ import {
   UpdateTenantInput,
   UpdateTenantOutput,
 } from "@/features/tenants/schema"
+import useIsFormDirty from "@/hooks/use-is-form-dirty"
 
 type TenantFormProps = {
   form: UseFormReturn<
@@ -50,6 +51,7 @@ function TenantForm({ form, mode, onSubmit }: TenantFormProps) {
   }
 
   const { isSubmitted, isValid } = form.formState
+  const isDirty = useIsFormDirty(form)
 
   return (
     <FieldSet className="contents">
@@ -127,7 +129,7 @@ function TenantForm({ form, mode, onSubmit }: TenantFormProps) {
           </CardContent>
           <CardFooter className="flex justify-end gap-3">
             <BackLink variant="outline">{t("cancel")}</BackLink>
-            <Button disabled={isSubmitted && !isValid} type="submit">
+            <Button disabled={isSubmitted ? !isValid : mode === "update" && !isDirty} type="submit">
               {text[mode].submit}
             </Button>
           </CardFooter>

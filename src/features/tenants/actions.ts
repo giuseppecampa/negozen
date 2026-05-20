@@ -61,7 +61,6 @@ export async function updateTenant(values: UpdateTenantOutput) {
 
   updateTag(TAGS.TENANTS)
   updateTag(TAGS.TENANT(parsed.data.slug))
-  redirect({ href: `${ROUTES.OWNER_TENANTS}?welcome=1`, locale: await getLocale() })
 }
 
 export async function setTenantIsActive(tenantId: string, isActive: boolean) {
