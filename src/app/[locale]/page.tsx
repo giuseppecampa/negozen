@@ -51,7 +51,7 @@ function AuroraBackground() {
       <div className="absolute -bottom-32 left-1/4 size-[560px] rounded-full bg-[oklch(0.84_0.13_220/0.4)] blur-3xl dark:bg-[oklch(0.5_0.18_220/0.32)]" />
       <div className="bg-background/40 absolute inset-0 backdrop-blur-[80px]" />
       <div
-        className="absolute inset-0 opacity-[0.015] dark:opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.09] dark:opacity-[0.1]"
         style={{
           backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
           backgroundSize: "24px 24px",
