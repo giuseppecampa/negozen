@@ -28,11 +28,14 @@ export const createItemSchema = z.object({
     .min(1, "features.items.schema.category.required")
     .max(50, "features.items.schema.category.maxLength")
     .transform(normalizeTitleCase),
-  description: z
-    .string()
-    .trim()
-    .max(500, "features.items.schema.description.maxLength")
-    .transform((v) => v || null),
+  description: z.preprocess(
+    (v) => v ?? "",
+    z
+      .string()
+      .trim()
+      .max(500, "features.items.schema.description.maxLength")
+      .transform((v) => v || null)
+  ),
   discount: z.preprocess(
     znum,
     z.coerce
