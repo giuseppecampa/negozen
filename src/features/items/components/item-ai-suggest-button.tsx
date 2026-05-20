@@ -6,32 +6,14 @@ import { useRef } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { suggestItemFields } from "@/features/items/actions.ai"
+import { ItemAiSuggestion, suggestItemFields } from "@/features/items/actions.ai"
 import { overlay } from "@/services/overlay.service"
 import { resizeImage, resizeImageToWebp } from "@/utils/input.utils"
-
-export type ItemAiSuggestion = {
-  brand?: string
-  category?: string
-  description?: string
-  image: File
-  name?: string
-}
-
-async function dataUrlToFile(dataUrl: string) {
-  const match = dataUrl.match(/^data:(image\/(jpeg|png|webp));base64,(.+)$/)
-  if (!match) return undefined
-  const [, mime, ext, base64] = match
-  const binary = atob(base64)
-  const bytes = new Uint8Array(binary.length)
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
-  return new File([bytes], `ai-image.${ext === "jpeg" ? "jpg" : ext}`, { type: mime })
-}
 
 function ItemAiSuggestButton({
   onSuggestion,
 }: {
-  onSuggestion: (suggestion: ItemAiSuggestion) => void
+  onSuggestion: (suggestion: ItemAiSuggestion, image: File) => void
 }) {
   const t = useTranslations("features.items.ItemAiSuggestButton")
   const inputRef = useRef<HTMLInputElement>(null)
@@ -57,10 +39,8 @@ function ItemAiSuggestButton({
           if (result.error || !result.suggestion) {
             throw new Error(result.error || t("loading"))
           }
-          const { imageDataUrl, ...fields } = result.suggestion
-          const aiImage = imageDataUrl ? await dataUrlToFile(imageDataUrl) : undefined
-          const image = await resizeImageToWebp(aiImage ?? file)
-          onSuggestion({ ...fields, image })
+          const image = await resizeImageToWebp(file)
+          onSuggestion(result.suggestion, image)
           return t("ready")
         },
       })
