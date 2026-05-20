@@ -33,11 +33,7 @@ export function deleteKey<T extends Record<string, unknown>>(record: T, key = ""
 }
 
 export function deleteNullValues<T extends Record<string, unknown>>(record: T) {
-  const recordCopy = deepCopy(record)
-  Object.keys(record)
-    .filter((key) => recordCopy[key] === null)
-    .forEach((key) => delete recordCopy[key])
-  return recordCopy
+  return Object.fromEntries(Object.entries(record).filter(([, v]) => v !== null)) as T
 }
 
 export function removeDuplicates<T>(arr: T[], idProp: keyof T) {

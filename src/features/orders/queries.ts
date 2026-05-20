@@ -22,11 +22,7 @@ async function cachedOrderSuggestions(tenant: Tenant) {
     where: { tenantId: tenant.id },
   })
 
-  const labels = new Set<string>()
-  for (const row of rows) {
-    const display = getUserDisplayName(row.user)
-    if (display) labels.add(display)
-  }
+  const labels = new Set(rows.map((row) => getUserDisplayName(row.user)).filter(Boolean))
 
   return [...labels].sort((a, b) => a.localeCompare(b)).map((label) => ({ label, value: label }))
 }
