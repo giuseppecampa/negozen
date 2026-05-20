@@ -552,7 +552,8 @@
         "trigger": "Fill with AI"
       },
       "ItemCreateView": {
-        "preview": "PREVIEW"
+        "edit": "Edit",
+        "preview": "Preview"
       },
       "ItemForm": {
         "available": "Available",
@@ -590,10 +591,6 @@
         "total": "Total",
         "vat": "VAT {percent}%"
       },
-      "ItemPreviewDialog": {
-        "close": "Close",
-        "trigger": "Preview"
-      },
       "ItemShareButton": {
         "copyLink": "Copy link"
       },
@@ -603,7 +600,8 @@
         "deleteConfirmDescription": "Do you confirm the deletion of this item?",
         "deleteConfirmTitle": "Delete item",
         "deleteItem": "Delete item",
-        "preview": "PREVIEW",
+        "edit": "Edit",
+        "preview": "Preview",
         "removeImage": "Remove image",
         "removeImageConfirmDescription": "Do you confirm the removal of the image of this item?",
         "removeImageConfirmTitle": "Remove item image"

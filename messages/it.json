@@ -552,7 +552,8 @@
         "trigger": "Compila con AI"
       },
       "ItemCreateView": {
-        "preview": "ANTEPRIMA"
+        "edit": "Modifica",
+        "preview": "Anteprima"
       },
       "ItemForm": {
         "available": "Disponibile",
@@ -590,10 +591,6 @@
         "total": "Totale",
         "vat": "IVA {percent}%"
       },
-      "ItemPreviewDialog": {
-        "close": "Chiudi",
-        "trigger": "Anteprima"
-      },
       "ItemShareButton": {
         "copyLink": "Copia link"
       },
@@ -603,7 +600,8 @@
         "deleteConfirmDescription": "Confermi di voler eliminare questo articolo?",
         "deleteConfirmTitle": "Eliminazione articolo",
         "deleteItem": "Elimina articolo",
-        "preview": "ANTEPRIMA",
+        "edit": "Modifica",
+        "preview": "Anteprima",
         "removeImage": "Rimuovi immagine",
         "removeImageConfirmDescription": "Confermi di voler rimuovere l’immagine di questo articolo?",
         "removeImageConfirmTitle": "Rimozione immagine articolo"

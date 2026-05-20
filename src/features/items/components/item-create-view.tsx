@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { useMediaQuery } from "usehooks-ts"
 
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Text } from "@/components/ui/text"
 import { createItem } from "@/features/items/actions"
 import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/items/schema"
@@ -15,7 +17,6 @@ import { checkActionResult } from "@/utils/action.client.utils"
 
 import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
-import { ItemPreviewDialog } from "./item-preview-dialog"
 
 type ItemCreateViewProps = {
   brands: string[]
@@ -26,6 +27,7 @@ type ItemCreateViewProps = {
 function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewProps) {
   const t = useTranslations("features.items.ItemCreateView")
   const tActions = useTranslations("actions.items")
+  const isLg = useMediaQuery("(min-width: 1024px)")
 
   const form = useForm({
     defaultValues: {
@@ -62,32 +64,60 @@ function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewP
     })
   }
 
-  return (
-    <div className="flex flex-col justify-center gap-4 p-2 md:flex-row">
-      <ItemPreviewDialog
-        item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}
-        uploadedImage={form.watch("image")}
-      />
-      <ItemForm
-        brands={brands}
-        categories={categories}
-        form={form as never}
-        isPlatformOwner={isPlatformOwner}
-        mode="create"
-        onSubmit={handleCreate as never}
-      />
-      <div className="bg-card hidden h-fit w-full max-w-70 flex-col rounded-2xl border p-1 lg:flex">
-        <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
-          {t("preview")}
-        </Text>
-        <ItemCard
-          item={{ ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }}
-          role={TenantMemberRole.ADMIN}
-          sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
-          uploadedImage={form.watch("image")}
-        />
+  const itemForm = (
+    <ItemForm
+      brands={brands}
+      categories={categories}
+      form={form as never}
+      isPlatformOwner={isPlatformOwner}
+      mode="create"
+      onSubmit={handleCreate as never}
+    />
+  )
+
+  const previewItem = { ...itemAdapter.toData(form.watch()), id: "", imageUrl: "" }
+  const uploadedImage = form.watch("image")
+
+  if (isLg) {
+    return (
+      <div className="flex flex-row justify-center gap-4 p-2">
+        {itemForm}
+        <div className="bg-card flex h-fit w-full max-w-70 flex-col rounded-2xl border p-1">
+          <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
+            {t("preview")}
+          </Text>
+          <ItemCard
+            item={previewItem}
+            role={TenantMemberRole.ADMIN}
+            sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
+            uploadedImage={uploadedImage}
+          />
+        </div>
       </div>
-    </div>
+    )
+  }
+
+  return (
+    <Tabs
+      className="min-h-[calc(100dvh-var(--header-height)-var(--footer-height))] p-2"
+      defaultValue="edit"
+    >
+      <TabsList className="w-full">
+        <TabsTrigger value="edit">{t("edit")}</TabsTrigger>
+        <TabsTrigger value="preview">{t("preview")}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="edit">{itemForm}</TabsContent>
+      <TabsContent className="flex items-center justify-center" value="preview">
+        <div className="bg-card w-full max-w-70 rounded-2xl border p-1">
+          <ItemCard
+            item={previewItem}
+            role={TenantMemberRole.ADMIN}
+            sizes={ITEM_CARD_IMAGE_SIZES.PREVIEW_SIDEBAR}
+            uploadedImage={uploadedImage}
+          />
+        </div>
+      </TabsContent>
+    </Tabs>
   )
 }
 

@@ -5,9 +5,11 @@ import { useTranslations } from "next-intl"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { useMediaQuery } from "usehooks-ts"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Text } from "@/components/ui/text"
 import { deleteItem, deleteItemImage, updateItem } from "@/features/items/actions"
 import { itemAdapter, UpdateItemOutput, updateItemSchema } from "@/features/items/schema"
@@ -19,7 +21,6 @@ import { checkActionResult } from "@/utils/action.client.utils"
 
 import { ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
-import { ItemPreviewDialog } from "./item-preview-dialog"
 
 type ItemUpdateViewProps = {
   brands: string[]
@@ -32,6 +33,7 @@ function ItemUpdateView({ brands, categories, isPlatformOwner, item }: ItemUpdat
   const t = useTranslations("features.items.ItemUpdateView")
   const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
+  const isLg = useMediaQuery("(min-width: 1024px)")
 
   const form = useForm({
     defaultValues: itemAdapter.toForm(item),
@@ -103,50 +105,83 @@ function ItemUpdateView({ brands, categories, isPlatformOwner, item }: ItemUpdat
     }
   }
 
-  return (
-    <div className="flex flex-col gap-4 p-2">
-      <ItemPreviewDialog
-        item={{ ...item, ...itemAdapter.toData(form.watch()) }}
-        uploadedImage={form.watch("image")}
-      />
-      <div className="flex flex-col justify-center gap-4 md:flex-row">
-        <ItemForm
-          brands={brands}
-          categories={categories}
-          form={form as never}
-          isPlatformOwner={isPlatformOwner}
-          mode="update"
-          onSubmit={handleUpdate as never}
-        />
-        <div className="bg-card hidden h-fit w-full max-w-70 flex-col rounded-2xl border p-1 lg:flex">
-          <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
-            {t("preview")}
-          </Text>
-          <ItemCard
-            item={{ ...item, ...itemAdapter.toData(form.watch()) }}
-            role={TenantMemberRole.ADMIN}
-            uploadedImage={form.watch("image")}
-          />
+  const itemForm = (
+    <ItemForm
+      brands={brands}
+      categories={categories}
+      form={form as never}
+      isPlatformOwner={isPlatformOwner}
+      mode="update"
+      onSubmit={handleUpdate as never}
+    />
+  )
+
+  const previewItem = { ...item, ...itemAdapter.toData(form.watch()) }
+  const uploadedImage = form.watch("image")
+
+  const dangerZone = (
+    <Card className="bg-destructive/10 border-destructive/50 dark:border-destructive/25">
+      <CardHeader>
+        <CardTitle>{t("deleteCardTitle")}</CardTitle>
+        <CardDescription>{t("deleteCardDescription")}</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4 sm:flex-row">
+        <Button onClick={handleDeleteItem} variant="destructive">
+          {t("deleteItem")}
+        </Button>
+        <Button
+          disabled={!item.imagePublicId}
+          onClick={handleDeleteItemImage}
+          variant="destructive"
+        >
+          {t("removeImage")}
+        </Button>
+      </CardContent>
+    </Card>
+  )
+
+  if (isLg) {
+    return (
+      <div className="flex flex-col gap-4 p-2">
+        <div className="flex flex-row justify-center gap-4">
+          {itemForm}
+          <div className="bg-card flex h-fit w-full max-w-70 flex-col rounded-2xl border p-1">
+            <Text align="center" className="px-3 py-1.5 font-semibold" variant="helper">
+              {t("preview")}
+            </Text>
+            <ItemCard
+              item={previewItem}
+              role={TenantMemberRole.ADMIN}
+              uploadedImage={uploadedImage}
+            />
+          </div>
         </div>
+        {dangerZone}
       </div>
-      <Card className="bg-destructive/10 border-destructive/50 dark:border-destructive/25">
-        <CardHeader>
-          <CardTitle>{t("deleteCardTitle")}</CardTitle>
-          <CardDescription>{t("deleteCardDescription")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4 sm:flex-row">
-          <Button onClick={handleDeleteItem} variant="destructive">
-            {t("deleteItem")}
-          </Button>
-          <Button
-            disabled={!item.imagePublicId}
-            onClick={handleDeleteItemImage}
-            variant="destructive"
-          >
-            {t("removeImage")}
-          </Button>
-        </CardContent>
-      </Card>
+    )
+  }
+
+  return (
+    <div className="flex min-h-[calc(100dvh-var(--header-height)-var(--footer-height))] flex-col gap-4 p-2">
+      <Tabs className="flex-1" defaultValue="edit">
+        <TabsList className="w-full">
+          <TabsTrigger value="edit">{t("edit")}</TabsTrigger>
+          <TabsTrigger value="preview">{t("preview")}</TabsTrigger>
+        </TabsList>
+        <TabsContent className="flex flex-col gap-4" value="edit">
+          {itemForm}
+          {dangerZone}
+        </TabsContent>
+        <TabsContent className="flex items-center justify-center" value="preview">
+          <div className="bg-card w-full max-w-70 rounded-2xl border p-1">
+            <ItemCard
+              item={previewItem}
+              role={TenantMemberRole.ADMIN}
+              uploadedImage={uploadedImage}
+            />
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }
