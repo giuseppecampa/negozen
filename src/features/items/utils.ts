@@ -1,11 +1,7 @@
 import { Item } from "@/generated/prisma/client"
 import { safeNumber } from "@/utils/safety.utils"
 
-import {
-  ITEM_ATTRIBUTE_DEFAULT_VALUES,
-  ITEM_OPTIONAL_ATTRIBUTE_KEYS,
-  ItemOptionalAttributeKey,
-} from "./constants"
+import { ITEM_ATTRIBUTE_DEFAULT_VALUES, ITEM_ATTRIBUTE_KEYS, ItemAttributeKey } from "./constants"
 import { LineBreakdown, LineBreakdownInput } from "./types"
 
 const LOCALE = "it-IT"
@@ -69,26 +65,28 @@ export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
   }
 }
 
-export function isItemAttributeKey(value: string): value is ItemOptionalAttributeKey {
-  return (ITEM_OPTIONAL_ATTRIBUTE_KEYS as readonly string[]).includes(value)
+export function isItemAttributeKey(value: string): value is ItemAttributeKey {
+  return (ITEM_ATTRIBUTE_KEYS as readonly string[]).includes(value)
 }
 
 export function isItemAttributeEnabled(
   enabledAttributes: string[],
-  key: ItemOptionalAttributeKey
+  key: ItemAttributeKey
 ): boolean {
   return enabledAttributes.includes(key)
 }
 
-export function stripDisabledItemAttributes<
-  T extends Partial<Record<ItemOptionalAttributeKey, unknown>>,
->(enabledAttributes: string[], data: T, mode: "create" | "update"): T {
+export function stripDisabledItemAttributes<T extends Partial<Record<ItemAttributeKey, unknown>>>(
+  enabledAttributes: string[],
+  data: T,
+  mode: "create" | "update"
+): T {
   const enabled = new Set(enabledAttributes.filter(isItemAttributeKey))
   const next = { ...data }
-  for (const key of ITEM_OPTIONAL_ATTRIBUTE_KEYS) {
+  for (const key of ITEM_ATTRIBUTE_KEYS) {
     if (!enabled.has(key) && key in next) {
       if (mode === "create") {
-        next[key] = ITEM_ATTRIBUTE_DEFAULT_VALUES[key] as T[ItemOptionalAttributeKey]
+        next[key] = ITEM_ATTRIBUTE_DEFAULT_VALUES[key] as T[ItemAttributeKey]
       } else {
         delete next[key]
       }
@@ -103,7 +101,7 @@ export function normalizeItemForAttributes<T extends Item>(
 ): T {
   const enabled = new Set(enabledAttributes.filter(isItemAttributeKey))
   const next = { ...item }
-  for (const key of ITEM_OPTIONAL_ATTRIBUTE_KEYS) {
+  for (const key of ITEM_ATTRIBUTE_KEYS) {
     if (!enabled.has(key)) {
       ;(next as Record<string, unknown>)[key] = ITEM_ATTRIBUTE_DEFAULT_VALUES[key]
     }

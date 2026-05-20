@@ -11,7 +11,7 @@ import { CustomerRequestEmail } from "@/emails/customer-request.email"
 import { requirePlatformOwner, requireUser } from "@/features/access/dal"
 import { getUser } from "@/features/access/queries"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
-import { ItemOptionalAttributeKey } from "@/features/items/constants"
+import { ItemAttributeKey } from "@/features/items/constants"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
@@ -85,7 +85,7 @@ export async function setTenantIsActive(tenantId: string, isActive: boolean) {
 
 export async function setTenantEnabledAttribute(
   tenantId: string,
-  attributeKey: ItemOptionalAttributeKey,
+  attributeKey: ItemAttributeKey,
   isEnabled: boolean
 ) {
   await requirePlatformOwner()

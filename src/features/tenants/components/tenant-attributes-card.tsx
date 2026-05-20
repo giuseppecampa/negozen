@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
 import { Text } from "@/components/ui/text"
-import { ITEM_OPTIONAL_ATTRIBUTE_KEYS, ItemOptionalAttributeKey } from "@/features/items/constants"
+import { ITEM_ATTRIBUTE_KEYS, ItemAttributeKey } from "@/features/items/constants"
 import { setTenantEnabledAttribute } from "@/features/tenants/actions"
 import { checkActionResult } from "@/utils/action.client.utils"
 
@@ -24,7 +24,7 @@ function TenantAttributesCard({ enabledAttributes, tenantId }: TenantAttributesC
   const [pendingKey, setPendingKey] = useState<null | string>(null)
   const [, startTransition] = useTransition()
 
-  function handleToggle(key: ItemOptionalAttributeKey, next: boolean) {
+  function handleToggle(key: ItemAttributeKey, next: boolean) {
     const prev = new Set(enabledSet)
     const optimistic = new Set(enabledSet)
     if (next) optimistic.add(key)
@@ -52,7 +52,7 @@ function TenantAttributesCard({ enabledAttributes, tenantId }: TenantAttributesC
         <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        {ITEM_OPTIONAL_ATTRIBUTE_KEYS.map((key) => (
+        {ITEM_ATTRIBUTE_KEYS.map((key) => (
           <div className="flex items-center gap-4" key={key}>
             <Switch
               checked={enabledSet.has(key)}

@@ -1,4 +1,4 @@
-export const ITEM_OPTIONAL_ATTRIBUTE_KEYS = [
+export const ITEM_ATTRIBUTE_KEYS = [
   "excise",
   "maxOrderWeight",
   "minOrderWeight",
@@ -6,9 +6,9 @@ export const ITEM_OPTIONAL_ATTRIBUTE_KEYS = [
   "vat",
 ] as const
 
-export type ItemOptionalAttributeKey = (typeof ITEM_OPTIONAL_ATTRIBUTE_KEYS)[number]
+export type ItemAttributeKey = (typeof ITEM_ATTRIBUTE_KEYS)[number]
 
-export const ITEM_ATTRIBUTE_DEFAULT_VALUES: Record<ItemOptionalAttributeKey, null | number> = {
+export const ITEM_ATTRIBUTE_DEFAULT_VALUES: Record<ItemAttributeKey, null | number> = {
   excise: null,
   maxOrderWeight: null,
   minOrderWeight: null,
