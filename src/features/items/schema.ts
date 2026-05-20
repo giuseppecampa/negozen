@@ -28,7 +28,11 @@ export const createItemSchema = z.object({
     .min(1, "features.items.schema.category.required")
     .max(50, "features.items.schema.category.maxLength")
     .transform(normalizeTitleCase),
-  description: z.string().trim().max(500, "features.items.schema.description.maxLength"),
+  description: z
+    .string()
+    .trim()
+    .max(500, "features.items.schema.description.maxLength")
+    .transform((v) => v || null),
   discount: z.preprocess(
     znum,
     z.coerce
@@ -37,7 +41,7 @@ export const createItemSchema = z.object({
       .max(100, "zod.invalid.percentage")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
-      .transform((v) => v ?? 0)
+      .transform((v) => v ?? null)
   ),
   excise: z.preprocess(
     znum,
@@ -93,11 +97,11 @@ export const createItemSchema = z.object({
   price: z.preprocess(
     znum,
     z.coerce
-      .number("features.items.schema.price.required")
+      .number()
       .min(0, "zod.invalid.price")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
-      .transform((v) => v ?? 0)
+      .transform((v) => v ?? null)
   ),
   vat: z.preprocess(
     znum,
@@ -107,7 +111,7 @@ export const createItemSchema = z.object({
       .max(100, "zod.invalid.percentage")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
-      .transform((v) => v ?? 0)
+      .transform((v) => v ?? null)
   ),
 })
 
@@ -124,7 +128,7 @@ export const itemAdapter = {
       available: safeField(shape.available, values.available, values.available),
       brand: safeField(shape.brand, values.brand, values.brand),
       category: safeField(shape.category, values.category, values.category),
-      description: safeField(shape.description, values.description, values.description),
+      description: safeField(shape.description, values.description, null),
       discount: safeField(shape.discount, values.discount, null),
       excise: safeField(shape.excise, values.excise, null),
       maxOrderWeight: safeField(shape.maxOrderWeight, values.maxOrderWeight, null),

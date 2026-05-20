@@ -69,6 +69,10 @@ export function isItemAttributeKey(value: string): value is ItemAttributeKey {
   return (ITEM_ATTRIBUTE_KEYS as readonly string[]).includes(value)
 }
 
+export const itemDefaultValues = Object.fromEntries(
+  ITEM_ATTRIBUTE_KEYS.map((key) => [key, ITEM_ATTRIBUTE_DEFAULT_VALUES[key]?.toString() ?? ""])
+) as Record<ItemAttributeKey, string>
+
 export function isItemAttributeEnabled(
   enabledAttributes: string[],
   key: ItemAttributeKey

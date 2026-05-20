@@ -15,6 +15,7 @@ import { TenantMemberRole } from "@/generated/prisma/browser"
 import { overlay } from "@/services/overlay.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 
+import { itemDefaultValues } from "../utils"
 import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
 
@@ -35,15 +36,11 @@ function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewP
       brand: "",
       category: "",
       description: "",
-      discount: "0",
-      excise: "0",
+      discount: "",
       image: undefined,
-      maxOrderWeight: "",
-      minOrderWeight: "",
       name: "",
-      packagingSize: "1",
       price: "",
-      vat: "0",
+      ...itemDefaultValues,
     },
     resolver: zodResolver(createItemSchema),
   })
