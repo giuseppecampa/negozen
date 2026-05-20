@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from "react"
 
-import { ItemOptionalAttributeKey } from "@/features/items/utils"
+import { ItemOptionalAttributeKey } from "@/features/items/constants"
 
 type TenantContextValue = {
   enabledAttributes: ItemOptionalAttributeKey[]
