@@ -1,11 +1,18 @@
-export function znum(value?: null | number | string) {
+export function zstr(value: unknown) {
+  return value ?? ""
+}
+
+export function znum(value: unknown) {
   if (value === undefined || value === null) {
     return undefined
   }
   if (typeof value === "string") {
     return value.trim().replace(",", ".") || undefined
   }
-  return value.toString()
+  if (typeof value === "number") {
+    return value.toString()
+  }
+  return value
 }
 
 export function hasErrors(errors?: ({ message?: string } | undefined)[] | null) {

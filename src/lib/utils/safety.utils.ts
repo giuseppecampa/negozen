@@ -4,8 +4,8 @@ export function safeString(str: string | null | undefined, fallbackValue = "") {
   return str ?? fallbackValue
 }
 
-export function safeNumber(num: number | string | null | undefined, fallbackValue = 0) {
-  return isNaN(Number(num)) ? fallbackValue : Number(num)
+export function safeNumber(num: number | null | undefined, fallbackValue = 0) {
+  return num ?? fallbackValue
 }
 
 export function safeArray<T>(arr: T[] | null | undefined, fallbackValue = []) {

@@ -29,7 +29,7 @@ type InputSelectProps = {
   isMultiple?: boolean
   isRequired?: boolean
   isSearchable?: boolean
-  label?: string | null
+  label?: string
   onChangeValue?: React.Dispatch<React.SetStateAction<string[]>>
   options: InputOption[]
   Trigger?: React.ReactNode

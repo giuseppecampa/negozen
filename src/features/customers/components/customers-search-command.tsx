@@ -16,7 +16,6 @@ function CustomersSearchCommand() {
       addons={[{ align: "inline-start", children: <Search className="size-4" /> }]}
       className={inputGroupToolbarClassName}
       errors={null}
-      label={null}
       onChangeValue={(value) => {
         const nextValue = typeof value === "function" ? value(q) : value
         setSearchParams({ q: nextValue || null })

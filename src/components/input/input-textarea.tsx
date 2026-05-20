@@ -12,7 +12,7 @@ type InputTextareaProps = {
     children: React.ReactNode
   }[]
   errors?: React.ComponentProps<typeof FieldError>["errors"]
-  label?: string | null
+  label?: string
   onChangeValue?: React.Dispatch<React.SetStateAction<string>>
 } & React.ComponentProps<typeof InputGroupTextarea>
 

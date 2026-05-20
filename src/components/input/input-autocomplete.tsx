@@ -28,7 +28,7 @@ type InputAutocompleteProps = {
   isDisabled?: boolean
   isFetching?: boolean
   isRequired?: boolean
-  label?: string | null
+  label?: string
   onChangeValue?: React.Dispatch<React.SetStateAction<string>>
   onSubmit?: (value: string) => void
   suggestions: InputOption[]

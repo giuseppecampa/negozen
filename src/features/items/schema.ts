@@ -2,7 +2,7 @@ import z from "zod"
 
 import { Item } from "@/generated/prisma/client"
 import { computeEffectivePrice } from "@/utils/basic.utils"
-import { znum } from "@/utils/input.utils"
+import { znum, zstr } from "@/utils/input.utils"
 import { safeField } from "@/utils/safety.utils"
 
 import { normalizeName, normalizeTitleCase } from "./utils"
@@ -29,7 +29,7 @@ export const createItemSchema = z.object({
     .max(50, "features.items.schema.category.maxLength")
     .transform(normalizeTitleCase),
   description: z.preprocess(
-    (v) => v ?? "",
+    zstr,
     z
       .string()
       .trim()

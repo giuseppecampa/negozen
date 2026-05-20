@@ -19,7 +19,7 @@ type InputDateProps = {
   errors?: React.ComponentProps<typeof FieldError>["errors"]
   isDisabled?: boolean
   isRequired?: boolean
-  label?: string | null
+  label?: string
   onChangeValue?: React.Dispatch<React.SetStateAction<Date | undefined>>
   value?: Date | undefined
 } & React.ComponentProps<typeof Calendar>

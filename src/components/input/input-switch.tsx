@@ -8,7 +8,7 @@ import { cn } from "@/utils/tailwind.utils"
 
 type InputSwitchProps = {
   errors?: React.ComponentProps<typeof FieldError>["errors"]
-  label?: string | null
+  label?: string
 } & React.ComponentProps<typeof Switch>
 
 function InputSwitch({ className, errors, label, ...props }: InputSwitchProps) {

@@ -31,7 +31,6 @@ function OrdersSearchCommand({ tenantId }: { tenantId: string }) {
         enterKeyHint="search"
         errors={null}
         isFetching={isDataFetching}
-        label={null}
         onChangeValue={(q) => {
           setQuery(q)
           if (!q) {
