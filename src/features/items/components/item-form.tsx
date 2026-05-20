@@ -32,8 +32,10 @@ import {
 } from "@/features/items/schema"
 import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
+import { useTenantProvider } from "@/providers/tenant.provider"
 import { getImageSize, resizeImageToWebp } from "@/utils/input.utils"
 
+import { isItemAttributeEnabled } from "../utils"
 import { ItemAiSuggestButton } from "./item-ai-suggest-button"
 import { ItemAiSuggestionChip } from "./item-ai-suggestion-chip"
 
@@ -55,6 +57,7 @@ type ItemFormProps = {
 
 function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }: ItemFormProps) {
   const t = useTranslations("features.items.ItemForm")
+  const { enabledAttributes } = useTenantProvider()
 
   const text = {
     create: {
@@ -128,7 +131,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
             )}
           </CardHeader>
           <CardContent>
-            <FieldGroup className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-30">
+            <FieldGroup className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-30">
               <div className="col-span-full flex flex-col gap-1 md:col-span-10">
                 <FormInputText
                   autoFocus
@@ -164,20 +167,22 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
               </div>
               <FormInputText
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
-                className="md:col-span-15 xl:col-span-6"
+                className="md:col-span-10 xl:col-span-6"
                 control={form.control}
                 label={t("price")}
                 name="price"
                 type="number"
               />
-              <FormInputText
-                addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
-                className="md:col-span-15 xl:col-span-6"
-                control={form.control}
-                label={t("excise")}
-                name="excise"
-                type="number"
-              />
+              {isItemAttributeEnabled(enabledAttributes, "excise") && (
+                <FormInputText
+                  addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
+                  className="md:col-span-10 xl:col-span-6"
+                  control={form.control}
+                  label={t("excise")}
+                  name="excise"
+                  type="number"
+                />
+              )}
               <FormInputText
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
                 className="md:col-span-10 xl:col-span-6"
@@ -186,6 +191,26 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 name="discount"
                 type="number"
               />
+              {isItemAttributeEnabled(enabledAttributes, "minOrderWeight") && (
+                <FormInputText
+                  addons={[{ align: "inline-end", children: <InputGroupText>kg</InputGroupText> }]}
+                  className="md:col-span-10 xl:col-span-6"
+                  control={form.control}
+                  label={t("minOrderWeight")}
+                  name="minOrderWeight"
+                  type="number"
+                />
+              )}
+              {isItemAttributeEnabled(enabledAttributes, "maxOrderWeight") && (
+                <FormInputText
+                  addons={[{ align: "inline-end", children: <InputGroupText>kg</InputGroupText> }]}
+                  className="md:col-span-10 xl:col-span-6"
+                  control={form.control}
+                  label={t("maxOrderWeight")}
+                  name="maxOrderWeight"
+                  type="number"
+                />
+              )}
               <FormInputText
                 addons={[{ align: "inline-end", children: <InputGroupText>%</InputGroupText> }]}
                 className="md:col-span-10 xl:col-span-6"
@@ -195,7 +220,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 type="number"
               />
               <FormInputText
-                className="col-span-full md:col-span-10 xl:col-span-6"
+                className="md:col-span-10 xl:col-span-6"
                 control={form.control}
                 label={t("packagingSize")}
                 name="packagingSize"

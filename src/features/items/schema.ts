@@ -46,7 +46,7 @@ export const createItemSchema = z.object({
       .min(0, "zod.invalid.price")
       .multipleOf(0.01, "zod.invalid.decimal")
       .optional()
-      .transform((v) => v ?? 0)
+      .transform((v) => v ?? null)
   ),
   image: z
     .instanceof(File)
@@ -57,6 +57,24 @@ export const createItemSchema = z.object({
       "zod.invalid.imageType"
     )
     .optional(),
+  maxOrderWeight: z.preprocess(
+    znum,
+    z.coerce
+      .number()
+      .min(0, "zod.invalid.weight")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+      .transform((v) => v ?? null)
+  ),
+  minOrderWeight: z.preprocess(
+    znum,
+    z.coerce
+      .number()
+      .min(0, "zod.invalid.weight")
+      .multipleOf(0.01, "zod.invalid.decimal")
+      .optional()
+      .transform((v) => v ?? null)
+  ),
   name: z
     .string()
     .trim()
@@ -109,6 +127,8 @@ export const itemAdapter = {
       description: safeField(shape.description, values.description, values.description),
       discount: safeField(shape.discount, values.discount, null),
       excise: safeField(shape.excise, values.excise, null),
+      maxOrderWeight: safeField(shape.maxOrderWeight, values.maxOrderWeight, null),
+      minOrderWeight: safeField(shape.minOrderWeight, values.minOrderWeight, null),
       name: safeField(shape.name, values.name, values.name),
       packagingSize: safeField(shape.packagingSize, values.packagingSize, 1),
       price: safeField(shape.price, values.price, null),
@@ -127,6 +147,8 @@ export const itemAdapter = {
     discount: item.discount?.toString() ?? "",
     excise: item.excise?.toString() ?? "",
     id: item.id,
+    maxOrderWeight: item.maxOrderWeight?.toString() ?? "",
+    minOrderWeight: item.minOrderWeight?.toString() ?? "",
     name: item.name,
     packagingSize: item.packagingSize.toString(),
     price: item.price?.toString() ?? "",

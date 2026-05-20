@@ -11,6 +11,7 @@ import { CustomerRequestEmail } from "@/emails/customer-request.email"
 import { requirePlatformOwner, requireUser } from "@/features/access/dal"
 import { getUser } from "@/features/access/queries"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
+import { ItemAttributeKey } from "@/features/items/utils"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
@@ -74,6 +75,35 @@ export async function setTenantIsActive(tenantId: string, isActive: boolean) {
       where: { id: tenantId },
     })
     slug = tenant.slug
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  updateTag(TAGS.TENANTS)
+  updateTag(TAGS.TENANT(slug))
+}
+
+export async function setTenantEnabledAttribute(
+  tenantId: string,
+  attributeKey: ItemAttributeKey,
+  isEnabled: boolean
+) {
+  await requirePlatformOwner()
+
+  let slug: string
+  try {
+    const current = await prisma.tenant.findUniqueOrThrow({
+      select: { enabledAttributes: true, slug: true },
+      where: { id: tenantId },
+    })
+    const set = new Set(current.enabledAttributes)
+    if (isEnabled) set.add(attributeKey)
+    else set.delete(attributeKey)
+    await prisma.tenant.update({
+      data: { enabledAttributes: Array.from(set) },
+      where: { id: tenantId },
+    })
+    slug = current.slug
   } catch (error) {
     return createActionError(error)
   }

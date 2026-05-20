@@ -7,8 +7,8 @@ export function formatAmount(amount: number | null, fractionDigits: number) {
   )
 }
 
-export function formatCurrency(amount: number) {
-  return `${formatAmount(amount, 2)}€`
+export function formatCurrency(amount: number | null) {
+  return amount ? `${formatAmount(amount, 2)}€` : ""
 }
 
 export function formatChartAxisCurrency(amount: number) {

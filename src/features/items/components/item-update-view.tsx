@@ -33,7 +33,7 @@ function ItemUpdateView({ brands, categories, isPlatformOwner, item }: ItemUpdat
   const t = useTranslations("features.items.ItemUpdateView")
   const tActions = useTranslations("actions.items")
   const router = useTenantRouter()
-  const isLg = useMediaQuery("(min-width: 1024px)")
+  const isLg = useMediaQuery("(min-width: 1024px)", { initializeWithValue: false })
 
   const form = useForm({
     defaultValues: itemAdapter.toForm(item),

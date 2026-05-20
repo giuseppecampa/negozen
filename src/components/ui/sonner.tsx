@@ -7,7 +7,7 @@ import { useMediaQuery } from "usehooks-ts"
 function Toaster({ ...props }: ToasterProps) {
   const { theme = "system" } = useTheme()
   const { toasts } = useSonner()
-  const isMobile = useMediaQuery("(max-width: 767px)")
+  const isMobile = useMediaQuery("(max-width: 767px)", { initializeWithValue: false })
   const hasLoadingToast = toasts.some((t) => t.type === "loading")
   return (
     <>

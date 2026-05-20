@@ -2,16 +2,29 @@
 
 import { createContext, useContext } from "react"
 
-const TenantContext = createContext<string>("")
+import { ItemAttributeKey } from "@/features/items/utils"
+
+type TenantContextValue = {
+  enabledAttributes: ItemAttributeKey[]
+  slug: string
+}
+
+const TenantContext = createContext<null | TenantContextValue>(null)
 
 function TenantProvider({
   children,
+  enabledAttributes,
   tenantSlug,
 }: {
   children: React.ReactNode
+  enabledAttributes: ItemAttributeKey[]
   tenantSlug: string
 }) {
-  return <TenantContext.Provider value={tenantSlug}>{children}</TenantContext.Provider>
+  return (
+    <TenantContext.Provider value={{ enabledAttributes, slug: tenantSlug }}>
+      {children}
+    </TenantContext.Provider>
+  )
 }
 
 function useTenantProvider() {

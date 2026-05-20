@@ -7,7 +7,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import { useTenantProvider } from "@/providers/tenant.provider"
 
 function useTenantBase() {
-  const slug = useTenantProvider()
+  const { slug } = useTenantProvider()
   return `/${slug}`
 }
 

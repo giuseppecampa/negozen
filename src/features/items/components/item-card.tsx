@@ -37,6 +37,7 @@ import { cn } from "@/utils/tailwind.utils"
 import { ItemDiscountBadge } from "./item-discount-badge"
 import { ItemExciseBadge } from "./item-excise-badge"
 import { ItemPriceTag } from "./item-price-tag"
+import { ItemWeightBadge } from "./item-weight-badge"
 
 const ITEM_CARD_IMAGE_SIZES = {
   CART_ROW_THUMB: "112px",
@@ -332,7 +333,14 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
-      <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
+      <div className="flex flex-col gap-2">
+        <ItemWeightBadge
+          className="mx-1.5 lg:mx-2"
+          maxOrderWeight={item.maxOrderWeight}
+          minOrderWeight={item.minOrderWeight}
+        />
+        <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
+      </div>
       <div className="w-full grow" />
       <ItemCardFooter {...props} />
     </Card>

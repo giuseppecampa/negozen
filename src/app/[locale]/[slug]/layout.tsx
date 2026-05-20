@@ -4,6 +4,7 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { getUser } from "@/features/access/queries"
 import { queryCart } from "@/features/cart/queries"
 import { queryAdminRequestingCustomersCount } from "@/features/customers/queries"
+import { isItemAttributeKey } from "@/features/items/utils"
 import { queryAdminOpenOrdersCount } from "@/features/orders/queries"
 import { canSeePrices, getPersonType, requireTenant } from "@/features/tenants/queries"
 import { LayoutProps } from "@/lib/types"
@@ -66,7 +67,10 @@ export default async function ({ children }: LayoutProps) {
   )
 
   return (
-    <TenantProvider tenantSlug={tenant.slug}>
+    <TenantProvider
+      enabledAttributes={tenant.enabledAttributes.filter(isItemAttributeKey)}
+      tenantSlug={tenant.slug}
+    >
       {canUseCart ? (
         <CartProvider initialServerItems={initialServerItems}>{screen}</CartProvider>
       ) : (

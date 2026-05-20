@@ -378,6 +378,10 @@
         "confirmDeactivateDescription": "Il tenant verrà disattivato e non sarà più accessibile.",
         "confirmDeactivateTitle": "Disattivare il tenant?"
       },
+      "TenantAttributesCard": {
+        "description": "Attiva o disattiva gli attributi opzionali disponibili per gli articoli di questo tenant. I valori esistenti restano nel DB anche se l’attributo viene disattivato.",
+        "title": "Gestisci attributi"
+      },
       "TenantCard": {
         "admin": "Admin",
         "cache": "Cache",
@@ -570,6 +574,8 @@
         "imageNotSquareWarning": "Si consiglia di caricare un’immagine più squadrata.",
         "imageProcessingError": "Si è verificato un errore nel processamento dell’immagine.",
         "imageRequired": "Seleziona un’immagine.",
+        "maxOrderWeight": "Peso massimo ordinabile",
+        "minOrderWeight": "Peso minimo ordinabile",
         "name": "Nome",
         "packagingSize": "Pezzi per confezione",
         "price": "Prezzo unitario",
@@ -580,6 +586,11 @@
       },
       "ItemExciseBadge": {
         "label": "Articolo con accisa ({amount}) vendibile solo ad autorizzati"
+      },
+      "ItemWeightBadge": {
+        "max": "Max {amount} kg",
+        "min": "Min {amount} kg",
+        "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
         "discount": "Sconto {percent}%",
@@ -678,6 +689,7 @@
       "percentage": "Percentuale non valida",
       "phone": "Telefono non valido",
       "price": "Prezzo non valido",
+      "weight": "Peso non valido",
       "taxCode": "Codice fiscale non valido",
       "vatCode": "Codice IVA non valido"
     },

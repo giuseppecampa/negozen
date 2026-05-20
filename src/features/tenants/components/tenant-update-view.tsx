@@ -40,11 +40,7 @@ function TenantUpdateView({ tenant }: { tenant: Tenant }) {
     })
   }
 
-  return (
-    <div className="flex justify-center p-2">
-      <TenantForm form={form as never} mode="update" onSubmit={handleUpdate as never} />
-    </div>
-  )
+  return <TenantForm form={form as never} mode="update" onSubmit={handleUpdate as never} />
 }
 
 export { TenantUpdateView }

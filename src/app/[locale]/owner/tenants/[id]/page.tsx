@@ -3,6 +3,7 @@ import z from "zod"
 
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
+import { TenantAttributesCard } from "@/features/tenants/components/tenant-attributes-card"
 import { TenantUpdateView } from "@/features/tenants/components/tenant-update-view"
 import { queryPlatformOwnerTenant } from "@/features/tenants/queries"
 import { PageProps } from "@/lib/types"
@@ -14,7 +15,12 @@ export default async function ({ params }: PageProps) {
   const tenant = await queryPlatformOwnerTenant(id)
 
   if (tenant) {
-    return <TenantUpdateView key={`${tenant.id}-${tenant.updatedAt}`} tenant={tenant} />
+    return (
+      <div className="flex flex-col gap-4 p-4 pt-2">
+        <TenantUpdateView key={`${tenant.id}-${tenant.updatedAt}`} tenant={tenant} />
+        <TenantAttributesCard enabledAttributes={tenant.enabledAttributes} tenantId={tenant.id} />
+      </div>
+    )
   }
 
   const t = await getTranslations("pages.OwnerTenant")

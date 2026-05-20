@@ -4,6 +4,9 @@ import { LineBreakdown, LineBreakdownInput } from "./types"
 
 const LOCALE = "it-IT"
 
+export const ITEM_ATTRIBUTE_KEYS = ["excise", "minOrderWeight", "maxOrderWeight"] as const
+export type ItemAttributeKey = (typeof ITEM_ATTRIBUTE_KEYS)[number]
+
 export function normalizeName(value: string): string {
   return value.trim().replace(/\s+/g, " ")
 }
@@ -61,4 +64,31 @@ export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
     vat,
     vatAmount,
   }
+}
+
+export function isItemAttributeKey(value: string): value is ItemAttributeKey {
+  return (ITEM_ATTRIBUTE_KEYS as readonly string[]).includes(value)
+}
+
+export function isItemAttributeEnabled(
+  enabledAttributes: string[],
+  key: ItemAttributeKey
+): boolean {
+  return enabledAttributes.includes(key)
+}
+
+export function stripDisabledItemAttributes<T extends Partial<Record<ItemAttributeKey, unknown>>>(
+  enabledAttributes: string[],
+  data: T,
+  mode: "create" | "update"
+): T {
+  const enabled = new Set(enabledAttributes.filter(isItemAttributeKey))
+  const next = { ...data }
+  for (const key of ITEM_ATTRIBUTE_KEYS) {
+    if (!enabled.has(key) && key in next) {
+      if (mode === "create") next[key] = null as T[ItemAttributeKey]
+      else delete next[key]
+    }
+  }
+  return next
 }

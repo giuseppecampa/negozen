@@ -32,7 +32,7 @@ export const updateTenantSchema = createTenantSchema.extend(
 export const tenantAdapter = {
   toData: (
     values: CreateTenantInput
-  ): Omit<Tenant, "createdAt" | "id" | "isActive" | "updatedAt"> => {
+  ): Omit<Tenant, "createdAt" | "enabledAttributes" | "id" | "isActive" | "updatedAt"> => {
     const shape = createTenantSchema.shape
     return {
       address: safeField(shape.address, values.address, null) ?? null,

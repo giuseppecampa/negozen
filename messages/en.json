@@ -378,6 +378,10 @@
         "confirmDeactivateDescription": "The tenant will be deactivated and no longer accessible.",
         "confirmDeactivateTitle": "Deactivate tenant?"
       },
+      "TenantAttributesCard": {
+        "description": "Enable or disable optional item attributes for this tenant. Existing values remain in the DB even if the attribute is disabled.",
+        "title": "Manage attributes"
+      },
       "TenantCard": {
         "admin": "Admin",
         "cache": "Cache",
@@ -570,6 +574,8 @@
         "imageNotSquareWarning": "We recommend uploading a more square image.",
         "imageProcessingError": "An error occurred while processing the image.",
         "imageRequired": "Select an image.",
+        "maxOrderWeight": "Maximum orderable weight",
+        "minOrderWeight": "Minimum orderable weight",
         "name": "Name",
         "packagingSize": "Pieces per package",
         "price": "Unit price",
@@ -580,6 +586,11 @@
       },
       "ItemExciseBadge": {
         "label": "Excise-regulated item ({amount}) only available to authorized"
+      },
+      "ItemWeightBadge": {
+        "max": "Max {amount} kg",
+        "min": "Min {amount} kg",
+        "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
         "discount": "Discount {percent}%",
@@ -678,6 +689,7 @@
       "percentage": "Invalid percentage",
       "phone": "Invalid phone",
       "price": "Invalid price",
+      "weight": "Invalid weight",
       "taxCode": "Invalid tax code",
       "vatCode": "Invalid VAT code"
     },

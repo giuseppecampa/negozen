@@ -27,7 +27,7 @@ type ItemCreateViewProps = {
 function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewProps) {
   const t = useTranslations("features.items.ItemCreateView")
   const tActions = useTranslations("actions.items")
-  const isLg = useMediaQuery("(min-width: 1024px)")
+  const isLg = useMediaQuery("(min-width: 1024px)", { initializeWithValue: false })
 
   const form = useForm({
     defaultValues: {
@@ -38,6 +38,8 @@ function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewP
       discount: "0",
       excise: "0",
       image: undefined,
+      maxOrderWeight: "",
+      minOrderWeight: "",
       name: "",
       packagingSize: "1",
       price: "",

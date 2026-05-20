@@ -22,6 +22,7 @@ import {
   UpdateItemOutput,
   updateItemSchema,
 } from "./schema"
+import { stripDisabledItemAttributes } from "./utils"
 
 const PRISMA_ERROR_KEYS = { P2002: "actions.items.duplicateName" }
 
@@ -44,7 +45,11 @@ export async function createItem(values: CreateItemOutput) {
     queryExistingField("brand", data.brand, tenant.id),
     queryExistingField("category", data.category, tenant.id),
   ])
-  const cleanedData = { ...data, brand, category }
+  const cleanedData = stripDisabledItemAttributes(
+    tenant.enabledAttributes,
+    { ...data, brand, category },
+    "create"
+  )
   const effectivePrice = computeEffectivePrice(cleanedData.price, cleanedData.discount)
 
   let uploadedImagePublicId = ""
@@ -95,15 +100,18 @@ export async function updateItem(values: UpdateItemOutput) {
     queryExistingField("brand", data.brand, tenant.id),
     queryExistingField("category", data.category, tenant.id),
   ])
-  data.brand = brand
-  data.category = category
-  const effectivePrice = computeEffectivePrice(data.price, data.discount)
+  const cleanedData = stripDisabledItemAttributes(
+    tenant.enabledAttributes,
+    { ...data, brand, category },
+    "update"
+  )
+  const effectivePrice = computeEffectivePrice(cleanedData.price, cleanedData.discount)
 
   let uploadedImagePublicId = ""
   let previousImagePublicId = ""
   try {
     if (image) {
-      const previous = await queryItem(data.id)
+      const previous = await queryItem(cleanedData.id)
       previousImagePublicId = previous?.imagePublicId ?? ""
       const { public_id, secure_url } = await cloudinaryUpload(
         image,
@@ -111,13 +119,13 @@ export async function updateItem(values: UpdateItemOutput) {
       )
       uploadedImagePublicId = public_id
       await prisma.item.update({
-        data: { ...data, effectivePrice, imagePublicId: public_id, imageUrl: secure_url },
-        where: { id: data.id, tenantId: tenant.id },
+        data: { ...cleanedData, effectivePrice, imagePublicId: public_id, imageUrl: secure_url },
+        where: { id: cleanedData.id, tenantId: tenant.id },
       })
     } else {
       await prisma.item.update({
-        data: { ...data, effectivePrice },
-        where: { id: data.id, tenantId: tenant.id },
+        data: { ...cleanedData, effectivePrice },
+        where: { id: cleanedData.id, tenantId: tenant.id },
       })
     }
   } catch (error) {
@@ -131,7 +139,7 @@ export async function updateItem(values: UpdateItemOutput) {
     await cloudinaryDelete(previousImagePublicId)
   }
 
-  updateTags(tenant.id, data.id)
+  updateTags(tenant.id, cleanedData.id)
 }
 
 export async function deleteItem(values: DeleteItemOutput) {

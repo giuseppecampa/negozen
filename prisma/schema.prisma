@@ -47,6 +47,7 @@ model Tenant {
   openingHours       String?
   isActive           Boolean?       @default(false)
   isApprovalRequired Boolean?       @default(false)
+  enabledAttributes  String[]       @default([])
   items              Item[]
   invites            TenantInvite[]
   members            TenantMember[]
@@ -157,13 +158,19 @@ model Item {
   discount       Float?
   effectivePrice Float?
   vat            Float?
-  excise         Float?
   packagingSize  Int         @default(1)
   category       String      @default("uncategorized")
   brand          String      @default("unbranded")
   available      Boolean     @default(true)
   imageUrl       String?
   imagePublicId  String?
+
+  // --- Tenant-optional attributes (see src/domain/attributes/) ---
+  excise         Float?
+  minOrderWeight Float?
+  maxOrderWeight Float?
+  // ---
+
   tenantId       String
   tenant         Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   cartItems      CartItem[]

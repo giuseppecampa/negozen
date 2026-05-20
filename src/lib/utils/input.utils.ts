@@ -1,5 +1,5 @@
-export function znum(value?: string | number) {
-  if (value === undefined) {
+export function znum(value?: null | number | string) {
+  if (value === undefined || value === null) {
     return undefined
   }
   if (typeof value === "string") {
