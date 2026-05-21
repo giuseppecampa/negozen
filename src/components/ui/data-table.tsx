@@ -55,7 +55,6 @@ import {
 } from "@/components/ui/table"
 import useQueryData from "@/hooks/use-query-data"
 import { isValorized } from "@/utils/basic.utils"
-import { safeArray } from "@/utils/safety.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 type TDataWithId = { id: string }
@@ -71,7 +70,7 @@ type DataTableProps<TData, TValue> = {
   dataKey: string
 }
 
-function getColumnLabel<TData>(column: TanstackColumn<TData, unknown>): string {
+function getColumnLabel<TData>(column: TanstackColumn<TData, unknown>) {
   const header = column.columnDef.header
   if (typeof header === "string") return header
   return column.id
@@ -254,7 +253,7 @@ function DataTable<TData extends TDataWithId, TValue>({
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => {
                     const allFilterOptions = allFiltersOptions[header.column.id]
-                    const value = safeArray(header.column.getFilterValue() as string[])
+                    const value = (header.column.getFilterValue() ?? []) as string[]
                     return (
                       <TableHead
                         key={header.id}

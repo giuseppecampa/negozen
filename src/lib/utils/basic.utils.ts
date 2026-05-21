@@ -52,9 +52,13 @@ export function ignoreCaseEquals(str1 = "", str2 = "") {
   return str1.toLowerCase() === str2.toLowerCase()
 }
 
+export function round2(value: number) {
+  return Math.round(value * 100) / 100
+}
+
 export function computeEffectivePrice<T extends number | null>(price: T, discount: T) {
   if (price && discount) {
-    return Math.round(price * (1 - discount / 100) * 100) / 100
+    return round2(price * (1 - discount / 100))
   }
   return price
 }

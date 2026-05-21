@@ -4,11 +4,10 @@ import { Info } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
+import { isItemAttributeEnabled } from "@/features/items/utils"
 import { useTenantProvider } from "@/providers/tenant.provider"
 import { formatCurrency } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
-
-import { isItemAttributeEnabled } from "../utils"
 
 type ItemExciseBadgeProps = {
   className?: string

@@ -210,7 +210,7 @@ export async function queryExistingField(
   field: "brand" | "category",
   value: string,
   tenantId: string
-): Promise<string> {
+) {
   if (!value) return value
   const existing = await prisma.item.findFirst({
     select: { brand: true, category: true },
