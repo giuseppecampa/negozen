@@ -51,7 +51,8 @@ function InputAutocomplete({
 }: InputAutocompleteProps) {
   const t = useTranslations("components.InputAutocomplete")
 
-  const lastValueRef = useRef(value ?? "")
+  const displayValue = suggestions.find((s) => s.value === value)?.label ?? value ?? ""
+  const lastValueRef = useRef(displayValue)
 
   function handleOpenChange(open: boolean) {
     if (!open) {
@@ -81,7 +82,7 @@ function InputAutocomplete({
           disabled={isDisabled}
           onChange={(e) => handleChange(e.target.value)}
           placeholder={t("placeholder")}
-          value={value}
+          value={displayValue}
           {...props}
         >
           {addons.map((addon, index) => (
@@ -97,11 +98,10 @@ function InputAutocomplete({
               <ComboboxItem
                 key={item.value + i}
                 onClick={() => {
-                  const next = item.label
-                  lastValueRef.current = next
-                  onChangeValue?.(next)
+                  lastValueRef.current = item.value
+                  onChangeValue?.(item.value)
                 }}
-                value={item.label}
+                value={item.value}
               >
                 {item.label}
               </ComboboxItem>
