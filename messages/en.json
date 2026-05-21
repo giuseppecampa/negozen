@@ -578,7 +578,11 @@
         "minOrderWeight": "Minimum orderable weight",
         "name": "Name",
         "packagingSize": "Pieces per package",
-        "price": "Unit price",
+        "pricePerKG": "Price per kg",
+        "pricePerPIECE": "Unit price",
+        "quantityUnit": "Sold by",
+        "quantityUnitKG": "Weight (kg)",
+        "quantityUnitPIECE": "Piece",
         "updateDescription": "Here you can update the selected item.",
         "updateSubmit": "Update item",
         "updateTitle": "Update item",
@@ -597,7 +601,8 @@
         "excise": "Excise",
         "packaging": "Pack × {size}",
         "preTaxUnit": "Pre-tax",
-        "price": "Price",
+        "pricePerKG": "Price per kg",
+        "pricePerPIECE": "Price",
         "quantity": "Qty × {quantity}",
         "total": "Total",
         "vat": "VAT {percent}%"
@@ -667,9 +672,11 @@
           "required": "Enter the unit price of the item"
         },
         "quantity": {
-          "integer": "Quantity must be an integer",
-          "max": "At most 999",
-          "min": "At least 1",
+          "integer": "Pieces quantity: integers only",
+          "maxKG": "Maximum {value} kg",
+          "maxPIECE": "{value, plural, =1 {Maximum 1 piece} other {Maximum # pieces}}",
+          "minKG": "Minimum {value} kg",
+          "minPIECE": "{value, plural, =1 {Minimum 1 piece} other {Minimum # pieces}}",
           "required": "Enter the quantity"
         }
       }

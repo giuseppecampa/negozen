@@ -10,12 +10,12 @@ import { useMediaQuery } from "usehooks-ts"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Text } from "@/components/ui/text"
 import { createItem } from "@/features/items/actions"
+import { ITEM_ATTRIBUTE_DEFAULT_VALUES, ITEM_ATTRIBUTE_KEYS } from "@/features/items/constants"
 import { CreateItemOutput, createItemSchema, itemAdapter } from "@/features/items/schema"
-import { TenantMemberRole } from "@/generated/prisma/browser"
+import { ItemQuantityUnit, TenantMemberRole } from "@/generated/prisma/browser"
 import { overlay } from "@/services/overlay.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 
-import { itemDefaultValues } from "../utils"
 import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "./item-card"
 import { ItemForm } from "./item-form"
 
@@ -40,7 +40,13 @@ function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewP
       image: undefined,
       name: "",
       price: "",
-      ...itemDefaultValues,
+      quantityUnit: ItemQuantityUnit.PIECE,
+      ...Object.fromEntries(
+        ITEM_ATTRIBUTE_KEYS.map((key) => [
+          key,
+          ITEM_ATTRIBUTE_DEFAULT_VALUES[key]?.toString() ?? "",
+        ])
+      ),
     },
     resolver: zodResolver(createItemSchema),
   })

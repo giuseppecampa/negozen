@@ -9,14 +9,16 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { TAGS } from "@/constants/tag.constants"
 import { NewOrderEmail } from "@/emails/new-order.email"
 import { requireTenantAdmin, requireTenantCustomer } from "@/features/access/dal"
-import { computeLineBreakdown, normalizeItemForAttributes } from "@/features/items/utils"
+import {
+  computeLineBreakdown,
+  formatItemQuantity,
+  normalizeItemForAttributes,
+} from "@/features/items/utils"
 import { renderOrderPdfServer } from "@/features/orders/pdf.server"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { OrderStatus, TenantMemberStatus } from "@/generated/prisma/client"
 import { sendEmail } from "@/services/email.service"
 import { createActionError } from "@/utils/action.utils"
-import { isValorized } from "@/utils/basic.utils"
-import { safeArray } from "@/utils/safety.utils"
 import { getUserDisplayName } from "@/utils/user.utils"
 
 const eurFormatter = new Intl.NumberFormat("it-IT", { currency: "EUR", style: "currency" })
@@ -34,11 +36,10 @@ export async function createOrderFromCart() {
     where: { tenantId_userId: { tenantId: tenant.id, userId: user.id } },
   })
 
-  const orderableItems = safeArray(
+  const orderableItems =
     cart?.items
       .map((i) => ({ ...i, item: normalizeItemForAttributes(i.item, tenant.enabledAttributes) }))
-      .filter((i) => isValorized(i.item.effectivePrice) && i.item.available && i.quantity > 0)
-  )
+      .filter((i) => i.item.effectivePrice !== null && i.item.available && i.quantity > 0) ?? []
 
   if (orderableItems.length === 0) {
     return createActionError(t("noOrderableItems"))
@@ -51,6 +52,7 @@ export async function createOrderFromCart() {
       packagingSize: cartItem.item.packagingSize,
       price: cartItem.item.price,
       quantity: cartItem.quantity,
+      quantityUnit: cartItem.item.quantityUnit,
       vat: cartItem.item.vat,
     }),
     cartItem,
@@ -72,6 +74,7 @@ export async function createOrderFromCart() {
               packagingSize: cartItem.item.packagingSize,
               price: cartItem.item.price,
               quantity: cartItem.quantity,
+              quantityUnit: cartItem.item.quantityUnit,
               subtotal: breakdown.finalPrice,
               unitPrice: breakdown.packageEffectivePrice,
               vat: cartItem.item.vat,
@@ -90,6 +93,7 @@ export async function createOrderFromCart() {
               packagingSize: true,
               price: true,
               quantity: true,
+              quantityUnit: true,
               subtotal: true,
               unitPrice: true,
               vat: true,
@@ -134,7 +138,7 @@ export async function createOrderFromCart() {
             ctaUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${tenant.slug}${TENANT_ROUTES.ADMIN_ORDERS}`,
             customerName,
             lines: createdOrder.items.map((line) => ({
-              label: `${line.quantity} × ${line.itemName}`,
+              label: `${formatItemQuantity(line.quantity, line.quantityUnit)} × ${line.itemName}`,
               subtotalFormatted: eurFormatter.format(line.subtotal),
             })),
             locale: emailLocale,

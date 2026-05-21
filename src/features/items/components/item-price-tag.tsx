@@ -1,4 +1,6 @@
 import { Text } from "@/components/ui/text"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
+import { ItemQuantityUnit } from "@/generated/prisma/browser"
 import { formatAmount, formatCurrency } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -8,6 +10,7 @@ type ItemPriceTagProps = {
   effectivePrice: null | number
   packagingSize: number
   price: null | number
+  quantityUnit: ItemQuantityUnit
   size?: "lg" | "sm"
   vat: null | number
 }
@@ -18,12 +21,15 @@ function ItemPriceTag({
   effectivePrice,
   packagingSize,
   price,
+  quantityUnit,
   size = "sm",
   vat,
 }: ItemPriceTagProps) {
   if (price && effectivePrice) {
+    const cfg = ITEM_QUANTITY_UNIT_CONFIG[quantityUnit]
     const packagePrice = price * packagingSize
     const packageEffectivePrice = effectivePrice * packagingSize
+    const unitSuffix = cfg.symbol ? ` /${cfg.symbol}` : ""
     const textVariants = {
       lg: { effectivePrice: "lead", oldPrice: "lead", vat: "helper" },
       sm: { effectivePrice: "body", oldPrice: "helper", vat: "info" },
@@ -32,7 +38,7 @@ function ItemPriceTag({
     return (
       <div className={cn("flex items-baseline justify-between gap-2", className)}>
         <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
-          {discount ? formatCurrency(packagePrice) : ""}
+          {discount ? `${formatCurrency(packagePrice)}${unitSuffix}` : ""}
         </Text>
         <div
           className={cn("flex flex-col items-end", {
@@ -44,7 +50,7 @@ function ItemPriceTag({
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
           >
-            {formatCurrency(packageEffectivePrice)}
+            {`${formatCurrency(packageEffectivePrice)}${unitSuffix}`}
           </Text>
           {!!vat && (
             <Text

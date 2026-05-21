@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 
 import { Text } from "@/components/ui/text"
 import { LineBreakdownInput } from "@/features/items/types"
-import { computeLineBreakdown } from "@/features/items/utils"
+import { computeLineBreakdown, formatItemQuantity } from "@/features/items/utils"
 import { formatAmount, formatCurrency } from "@/utils/format.utils"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -64,7 +64,7 @@ function ItemPriceBreakdown({ className, ...input }: { className?: string } & Li
       )}
     >
       <ItemPriceBreakdownRow
-        label={t("price")}
+        label={t(`pricePer${b.quantityUnit}`)}
         sign=""
         tone="muted"
         value={formatCurrency(b.price)}
@@ -101,7 +101,7 @@ function ItemPriceBreakdown({ className, ...input }: { className?: string } & Li
         />
       )}
       <ItemPriceBreakdownRow
-        label={t("quantity", { quantity: b.quantity })}
+        label={t("quantity", { quantity: formatItemQuantity(b.quantity, b.quantityUnit) })}
         sign="="
         tone="muted"
         value={formatCurrency(b.preTaxLine)}

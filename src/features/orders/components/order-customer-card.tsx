@@ -110,6 +110,7 @@ function OrderCustomerCard({ customerName, defaultOpen, order }: OrderCustomerCa
                         packagingSize={line.packagingSize}
                         price={line.price}
                         quantity={line.quantity}
+                        quantityUnit={line.quantityUnit}
                         vat={line.vat}
                       />
                     </div>

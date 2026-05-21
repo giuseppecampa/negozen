@@ -1,11 +1,10 @@
 import z from "zod"
 
-import { Item } from "@/generated/prisma/client"
+import { Item, ItemQuantityUnit } from "@/generated/prisma/browser"
+import { normalizeName, normalizeTitleCase } from "@/lib/utils/normalize.utils"
 import { computeEffectivePrice } from "@/utils/basic.utils"
 import { znum, zstr } from "@/utils/input.utils"
 import { safeField } from "@/utils/safety.utils"
-
-import { normalizeName, normalizeTitleCase } from "./utils"
 
 export type CreateItemInput = z.input<typeof createItemSchema>
 export type CreateItemOutput = z.output<typeof createItemSchema>
@@ -106,6 +105,7 @@ export const createItemSchema = z.object({
       .optional()
       .transform((v) => v ?? null)
   ),
+  quantityUnit: z.enum(ItemQuantityUnit).default(ItemQuantityUnit.PIECE),
   vat: z.preprocess(
     znum,
     z.coerce
@@ -139,6 +139,7 @@ export const itemAdapter = {
       name: safeField(shape.name, values.name, values.name),
       packagingSize: safeField(shape.packagingSize, values.packagingSize, 1),
       price: safeField(shape.price, values.price, null),
+      quantityUnit: safeField(shape.quantityUnit, values.quantityUnit, ItemQuantityUnit.PIECE),
       vat: safeField(shape.vat, values.vat, null),
     }
     return {
@@ -159,6 +160,7 @@ export const itemAdapter = {
     name: item.name,
     packagingSize: item.packagingSize.toString(),
     price: item.price?.toString() ?? "",
+    quantityUnit: item.quantityUnit,
     vat: item.vat?.toString() ?? "",
   }),
 }

@@ -20,7 +20,7 @@ async function Tenants() {
             className="group flex w-20 flex-col items-center gap-2"
             href={`${ROUTES.ANONYMOUS_HOME(tenant.slug)}?welcome=1`}
           >
-            <span className="ring-border/60 group-hover:ring-foreground/30 relative size-16 overflow-hidden rounded-[18px] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.25)] ring-1 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-active:scale-95">
+            <span className="relative size-16 overflow-hidden rounded-[18px] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-active:scale-95">
               <Image
                 alt={tenant.name}
                 className="size-full object-cover"

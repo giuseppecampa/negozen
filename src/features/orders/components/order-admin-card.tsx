@@ -160,6 +160,7 @@ function OrderAdminCard({ order }: { order: Order }) {
                         packagingSize={line.packagingSize}
                         price={line.price}
                         quantity={line.quantity}
+                        quantityUnit={line.quantityUnit}
                         vat={line.vat}
                       />
                     </div>

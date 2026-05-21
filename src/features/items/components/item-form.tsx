@@ -24,18 +24,20 @@ import {
 import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { InputGroupText } from "@/components/ui/input-group"
 import { ItemAiSuggestion } from "@/features/items/actions.ai"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
 import {
   CreateItemInput,
   CreateItemOutput,
   UpdateItemInput,
   UpdateItemOutput,
 } from "@/features/items/schema"
+import { isItemAttributeEnabled } from "@/features/items/utils"
+import { ItemQuantityUnit } from "@/generated/prisma/browser"
 import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
 import { useTenantProvider } from "@/providers/tenant.provider"
 import { getImageSize, resizeImageToWebp } from "@/utils/input.utils"
 
-import { isItemAttributeEnabled } from "../utils"
 import { ItemAiSuggestButton } from "./item-ai-suggest-button"
 import { ItemAiSuggestionChip } from "./item-ai-suggestion-chip"
 
@@ -165,11 +167,24 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 />
                 {chipFor("brand")}
               </div>
+              <FormInputAutocomplete
+                className="md:col-span-10 xl:col-span-6"
+                control={form.control}
+                isClearable={false}
+                isRequired
+                label={t("quantityUnit")}
+                name="quantityUnit"
+                readOnly
+                suggestions={[
+                  { label: t("quantityUnitPIECE"), value: ItemQuantityUnit.PIECE },
+                  { label: t("quantityUnitKG"), value: ItemQuantityUnit.KG },
+                ]}
+              />
               <FormInputText
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
                 className="md:col-span-10 xl:col-span-6"
                 control={form.control}
-                label={t("price")}
+                label={t(`pricePer${currentValues.quantityUnit}`)}
                 name="price"
                 type="number"
               />
@@ -201,34 +216,44 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                   type="number"
                 />
               )}
-              {isItemAttributeEnabled(enabledAttributes, "packagingSize") && (
-                <FormInputText
-                  className="md:col-span-10 xl:col-span-6"
-                  control={form.control}
-                  label={t("packagingSize")}
-                  name="packagingSize"
-                  type="number"
-                />
-              )}
-              {isItemAttributeEnabled(enabledAttributes, "minOrderWeight") && (
-                <FormInputText
-                  addons={[{ align: "inline-end", children: <InputGroupText>kg</InputGroupText> }]}
-                  className="md:col-span-10 xl:col-span-6"
-                  control={form.control}
-                  label={t("minOrderWeight")}
-                  name="minOrderWeight"
-                  type="number"
-                />
-              )}
-              {isItemAttributeEnabled(enabledAttributes, "maxOrderWeight") && (
-                <FormInputText
-                  addons={[{ align: "inline-end", children: <InputGroupText>kg</InputGroupText> }]}
-                  className="md:col-span-10 xl:col-span-6"
-                  control={form.control}
-                  label={t("maxOrderWeight")}
-                  name="maxOrderWeight"
-                  type="number"
-                />
+              {ITEM_QUANTITY_UNIT_CONFIG[currentValues.quantityUnit ?? ItemQuantityUnit.PIECE]
+                .inputMode === "decimal" ? (
+                <>
+                  {isItemAttributeEnabled(enabledAttributes, "minOrderWeight") && (
+                    <FormInputText
+                      addons={[
+                        { align: "inline-end", children: <InputGroupText>kg</InputGroupText> },
+                      ]}
+                      className="md:col-span-10 xl:col-span-6"
+                      control={form.control}
+                      label={t("minOrderWeight")}
+                      name="minOrderWeight"
+                      type="number"
+                    />
+                  )}
+                  {isItemAttributeEnabled(enabledAttributes, "maxOrderWeight") && (
+                    <FormInputText
+                      addons={[
+                        { align: "inline-end", children: <InputGroupText>kg</InputGroupText> },
+                      ]}
+                      className="md:col-span-10 xl:col-span-6"
+                      control={form.control}
+                      label={t("maxOrderWeight")}
+                      name="maxOrderWeight"
+                      type="number"
+                    />
+                  )}
+                </>
+              ) : (
+                isItemAttributeEnabled(enabledAttributes, "packagingSize") && (
+                  <FormInputText
+                    className="md:col-span-10 xl:col-span-6"
+                    control={form.control}
+                    label={t("packagingSize")}
+                    name="packagingSize"
+                    type="number"
+                  />
+                )
               )}
               <div className="col-span-full flex flex-col gap-1">
                 <FormInputTextarea

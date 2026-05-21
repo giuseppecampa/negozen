@@ -1,4 +1,4 @@
-import { Item } from "@/generated/prisma/browser"
+import { Item, ItemQuantityUnit } from "@/generated/prisma/browser"
 
 export type ItemFilter = {
   filters: string[]
@@ -24,6 +24,7 @@ export type LineBreakdown = {
   preTaxLine: number
   price: number
   quantity: number
+  quantityUnit: ItemQuantityUnit
   vat: null | number
   vatAmount: number
 }
@@ -34,6 +35,7 @@ export type LineBreakdownInput = {
   packagingSize: null | number
   price: null | number
   quantity: number
+  quantityUnit: ItemQuantityUnit
   vat: null | number
 }
 

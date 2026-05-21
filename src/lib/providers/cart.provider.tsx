@@ -13,20 +13,28 @@ import {
 import { toast } from "sonner"
 
 import { setCartItemQuantity } from "@/features/cart/actions"
-import { MAX_CART_ITEM_QUANTITY } from "@/features/cart/schema"
+import { normalizeCartItemQuantity } from "@/features/cart/utils"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
+import { ItemQuantityUnit } from "@/generated/prisma/browser"
 import { ActionResult } from "@/utils/action.client.utils"
 
-type CartItem = { addedAt: string; available: boolean; itemId: string; quantity: number }
+type CartItem = {
+  addedAt: string
+  available: boolean
+  itemId: string
+  quantity: number
+  quantityUnit: ItemQuantityUnit
+}
 
 type CartActionResult = ActionResult | { items: CartItem[] }
 
-type OptimisticAction = { itemId: string; quantity: number }
+type OptimisticAction = { itemId: string; quantity: number; quantityUnit: ItemQuantityUnit }
 
 export type CartContextProviderValue = {
-  addItem: (itemId: string, quantity?: number) => void
+  addItem: (itemId: string, quantity: number, quantityUnit: ItemQuantityUnit) => void
   items: CartItem[]
   pendingItemIds: Set<string>
-  setItemQuantity: (itemId: string, quantity: number) => void
+  setItemQuantity: (itemId: string, quantity: number, quantityUnit: ItemQuantityUnit) => void
   totalQuantity: number
 } | null
 
@@ -38,14 +46,26 @@ function extractItems(result: CartActionResult) {
   return null
 }
 
-function reduceOptimistic(state: CartItem[], { itemId, quantity }: OptimisticAction): CartItem[] {
+function reduceOptimistic(
+  state: CartItem[],
+  { itemId, quantity, quantityUnit }: OptimisticAction
+): CartItem[] {
   if (quantity <= 0) {
     return state.filter((i) => i.itemId !== itemId)
   }
   if (state.find((i) => i.itemId === itemId)) {
     return state.map((i) => (i.itemId === itemId ? { ...i, quantity } : i))
   }
-  return [...state, { addedAt: new Date().toISOString(), available: true, itemId, quantity }]
+  return [
+    ...state,
+    {
+      addedAt: new Date().toISOString(),
+      available: true,
+      itemId,
+      quantity,
+      quantityUnit,
+    },
+  ]
 }
 
 function CartProvider({
@@ -63,10 +83,14 @@ function CartProvider({
 
   const pendingQuantitiesRef = useRef<Map<string, number>>(new Map())
 
-  const totalQuantity = optimisticItems.reduce(
-    (acc, i) => (i.available ? acc + i.quantity : acc),
-    0
-  )
+  const totalQuantity = optimisticItems.reduce((acc, i) => {
+    if (i.available) {
+      return (
+        acc + (ITEM_QUANTITY_UNIT_CONFIG[i.quantityUnit].inputMode === "decimal" ? 1 : i.quantity)
+      )
+    }
+    return acc
+  }, 0)
 
   function markPending(itemId: string, pending: boolean) {
     setPendingItemIds((prev) => {
@@ -90,14 +114,14 @@ function CartProvider({
     if (items) setServerItems(items)
   }
 
-  function commitQuantity(itemId: string, quantity: number) {
-    const normalized = Math.min(MAX_CART_ITEM_QUANTITY, Math.max(0, Math.floor(quantity)))
+  function commitQuantity(itemId: string, quantity: number, quantityUnit: ItemQuantityUnit) {
+    const normalized = normalizeCartItemQuantity(quantity, quantityUnit)
     const wasInFlight = pendingQuantitiesRef.current.has(itemId)
     pendingQuantitiesRef.current.set(itemId, normalized)
 
     if (wasInFlight) {
       startTransition(() => {
-        addOptimistic({ itemId, quantity: normalized })
+        addOptimistic({ itemId, quantity: normalized, quantityUnit })
       })
       return
     }
@@ -105,7 +129,7 @@ function CartProvider({
     markPending(itemId, true)
 
     startTransition(async () => {
-      addOptimistic({ itemId, quantity: normalized })
+      addOptimistic({ itemId, quantity: normalized, quantityUnit })
       try {
         await flush(itemId)
       } catch {
@@ -117,14 +141,14 @@ function CartProvider({
     })
   }
 
-  function addItem(itemId: string, quantity = 1) {
+  function addItem(itemId: string, quantity: number, quantityUnit: ItemQuantityUnit) {
     const queued = pendingQuantitiesRef.current.get(itemId)
     const current = queued ?? optimisticItems.find((i) => i.itemId === itemId)?.quantity ?? 0
-    commitQuantity(itemId, current + quantity)
+    commitQuantity(itemId, current + quantity, quantityUnit)
   }
 
-  function setItemQuantity(itemId: string, quantity: number) {
-    commitQuantity(itemId, quantity)
+  function setItemQuantity(itemId: string, quantity: number, quantityUnit: ItemQuantityUnit) {
+    commitQuantity(itemId, quantity, quantityUnit)
   }
 
   useEffect(() => {

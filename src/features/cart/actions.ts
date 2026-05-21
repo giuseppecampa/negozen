@@ -7,16 +7,17 @@ import { revalidatePath } from "next/cache"
 import prisma from "@/clients/prisma.client"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { requireUser } from "@/features/access/dal"
+import { sanitizeCartItemQuantity } from "@/features/cart/utils"
+import { normalizeItemForAttributes } from "@/features/items/utils"
 import { requireTenant } from "@/features/tenants/queries"
 import { tenantRedirect } from "@/features/tenants/utils"
 import { createActionError, parseValues } from "@/utils/action.utils"
-import { safeArray } from "@/utils/safety.utils"
 
 import { queryCart } from "./queries"
-import { SetCartItemQuantityOutput, setCartItemQuantitySchema } from "./schema"
+import { CartItemQuantityOutput, serverCartItemQuantitySchema } from "./schema"
 
-export async function setCartItemQuantity(values: SetCartItemQuantityOutput) {
-  const parsed = await parseValues(setCartItemQuantitySchema, values)
+export async function setCartItemQuantity(values: CartItemQuantityOutput) {
+  const parsed = await parseValues(serverCartItemQuantitySchema, values)
   if (parsed.error) return parsed.error
 
   const [tenant, user] = await Promise.all([requireTenant(), requireUser()])
@@ -33,14 +34,15 @@ export async function setCartItemQuantity(values: SetCartItemQuantityOutput) {
         await prisma.cartItem.deleteMany({ where: { cartId: cart.id, itemId } })
       }
     } else {
-      const item = await prisma.item.findFirst({
-        select: { id: true },
+      const rawItem = await prisma.item.findFirst({
         where: { id: itemId, tenantId: tenant.id },
       })
-      if (!item) {
+      if (!rawItem) {
         const t = await getTranslations("actions.cart")
         return createActionError(t("itemNotFound"))
       }
+      const item = normalizeItemForAttributes(rawItem, tenant.enabledAttributes)
+      const sanitizedQuantity = sanitizeCartItemQuantity(item, quantity)
       await prisma.$transaction(async (tx) => {
         const cart = await tx.cart.upsert({
           create: { tenantId: tenant.id, userId: user.id },
@@ -48,8 +50,8 @@ export async function setCartItemQuantity(values: SetCartItemQuantityOutput) {
           where: { tenantId_userId: { tenantId: tenant.id, userId: user.id } },
         })
         await tx.cartItem.upsert({
-          create: { cartId: cart.id, itemId, quantity },
-          update: { quantity },
+          create: { cartId: cart.id, itemId, quantity: sanitizedQuantity },
+          update: { quantity: sanitizedQuantity },
           where: { cartId_itemId: { cartId: cart.id, itemId } },
         })
       })
@@ -80,10 +82,8 @@ export async function resetCartFromOrder(orderId: string) {
       where: { id: { in: orderItemIds }, tenantId: tenant.id },
     })
     const existingIds = new Set(existingItems.map((i) => i.id))
-    const itemsToAdd = safeArray(
-      order.items.flatMap((i) =>
-        i.itemId && existingIds.has(i.itemId) ? [{ itemId: i.itemId, quantity: i.quantity }] : []
-      )
+    const itemsToAdd = order.items.flatMap((i) =>
+      i.itemId && existingIds.has(i.itemId) ? [{ itemId: i.itemId, quantity: i.quantity }] : []
     )
 
     if (itemsToAdd.length === 0) {

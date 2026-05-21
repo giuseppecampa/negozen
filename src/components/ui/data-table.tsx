@@ -54,7 +54,6 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import useQueryData from "@/hooks/use-query-data"
-import { isValorized } from "@/utils/basic.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 type TDataWithId = { id: string }
@@ -122,7 +121,7 @@ function DataTable<TData extends TDataWithId, TValue>({
     defaultColumn: {
       cell: (ctx) => {
         const value = ctx.getValue()
-        return isValorized(value) && value !== "" ? String(value) : "-"
+        return value !== null && value !== undefined && value !== "" ? String(value) : "-"
       },
       enableColumnFilter: false,
       enableResizing: false,

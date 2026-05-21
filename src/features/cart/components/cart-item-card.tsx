@@ -47,6 +47,7 @@ function CartItemCard({ item }: { item: Item }) {
             packagingSize={item.packagingSize}
             price={item.price}
             quantity={quantity}
+            quantityUnit={item.quantityUnit}
             vat={item.vat}
           />
         </div>

@@ -47,12 +47,18 @@ function ComboboxTrigger({ children, className, ...props }: ComboboxPrimitive.Tr
   )
 }
 
-function ComboboxInput({ children, className, disabled, ...props }: ComboboxPrimitive.Input.Props) {
+function ComboboxInput({
+  children,
+  className,
+  disabled,
+  isClearable = true,
+  ...props
+}: { isClearable?: boolean } & ComboboxPrimitive.Input.Props) {
   const inputGroupRef = React.useContext(ComboboxAnchorContext)
   return (
     <InputGroup className={cn("w-auto", className)} ref={inputGroupRef}>
       <ComboboxPrimitive.Input render={<InputGroupInput disabled={disabled} />} {...props} />
-      {props.value && !disabled && (
+      {isClearable && props.value && !disabled && (
         <InputGroupAddon align="inline-end">
           <InputGroupClearButton
             onClick={() => props.onChange?.({ target: { value: "" } } as never)}

@@ -90,6 +90,7 @@ export default async function ({ params }: PageProps) {
               effectivePrice={item.effectivePrice}
               packagingSize={item.packagingSize}
               price={item.price}
+              quantityUnit={item.quantityUnit}
               size="lg"
               vat={item.vat}
             />

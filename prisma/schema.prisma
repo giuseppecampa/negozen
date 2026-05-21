@@ -35,6 +35,11 @@ enum OrderStatus {
   CLOSED
 }
 
+enum ItemQuantityUnit {
+  PIECE
+  KG
+}
+
 model Tenant {
   id                 String         @id @default(cuid())
   slug               String         @unique
@@ -157,8 +162,7 @@ model Item {
   price          Float?
   discount       Float?
   effectivePrice Float?
-  vat            Float?
-  packagingSize  Int         @default(1)
+  quantityUnit   ItemQuantityUnit @default(PIECE)
   category       String      @default("uncategorized")
   brand          String      @default("unbranded")
   available      Boolean     @default(true)
@@ -167,8 +171,10 @@ model Item {
 
   // --- Tenant-optional attributes (see src/domain/attributes/) ---
   excise         Float?
-  minOrderWeight Float?
   maxOrderWeight Float?
+  minOrderWeight Float?
+  packagingSize  Int         @default(1)
+  vat            Float?
   // ---
 
   tenantId       String
@@ -202,7 +208,7 @@ model CartItem {
   id       String   @id @default(cuid())
   cartId   String
   itemId   String
-  quantity Int
+  quantity Float
   cart     Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
   item     Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
   addedAt  DateTime @default(now())
@@ -237,7 +243,8 @@ model OrderItem {
   excise        Float?
   packagingSize Int     @default(1)
   unitPrice     Float
-  quantity      Int
+  quantityUnit  ItemQuantityUnit @default(PIECE)
+  quantity      Float
   subtotal      Float
   vat           Float?
   imageUrl      String?

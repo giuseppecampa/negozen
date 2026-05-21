@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import z from "zod"
 
 import { FormInputText } from "@/components/input/input-text"
 import { Badge } from "@/components/ui/badge"
@@ -23,15 +22,18 @@ import {
 } from "@/components/ui/dialog"
 import { Field, FieldGroup, FieldSet } from "@/components/ui/field"
 import { Image } from "@/components/ui/image"
+import { InputGroupText } from "@/components/ui/input-group"
 import { Text } from "@/components/ui/text"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
-import { MAX_CART_ITEM_QUANTITY } from "@/features/cart/schema"
+import { clientCartItemQuantitySchema } from "@/features/cart/schema"
+import { sanitizeCartItemQuantity } from "@/features/cart/utils"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
+import { formatItemQuantity, getItemQuantityConstraints } from "@/features/items/utils"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
 import { dialog } from "@/services/dialog.service"
 import { formatAmount } from "@/utils/format.utils"
-import { znum } from "@/utils/input.utils"
 import { cn } from "@/utils/tailwind.utils"
 
 import { ItemDiscountBadge } from "./item-discount-badge"
@@ -48,36 +50,36 @@ const ITEM_CARD_IMAGE_SIZES = {
   PREVIEW_SIDEBAR: "280px",
 }
 
-const formSchema = z.object({
-  quantity: z.preprocess(
-    znum,
-    z.coerce
-      .number("features.items.schema.quantity.required")
-      .int("features.items.schema.quantity.integer")
-      .min(1, "features.items.schema.quantity.min")
-      .max(MAX_CART_ITEM_QUANTITY, "features.items.schema.quantity.max")
-  ),
-})
-
 type QuantityDialogProps = {
   isOpen: boolean
+  item: ItemCardProps["item"]
   onRemove: () => void
   onUpdate: (quantity: number) => void
   quantity: number
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: QuantityDialogProps) {
+function QuantityDialog({
+  isOpen,
+  item,
+  onRemove,
+  onUpdate,
+  quantity,
+  setIsOpen,
+}: QuantityDialogProps) {
   const t = useTranslations("features.items.QuantityDialog")
+  const tQuantity = useTranslations("features.items.schema.quantity")
+  const cfg = ITEM_QUANTITY_UNIT_CONFIG[item.quantityUnit]
+
   const form = useForm({
-    defaultValues: { quantity: quantity.toString() },
+    defaultValues: { quantity: formatAmount(quantity, cfg.decimals) },
     mode: "onChange",
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(clientCartItemQuantitySchema(item, tQuantity)),
   })
   const { isValid } = form.formState
 
   useEffect(() => {
-    if (isOpen) form.reset({ quantity: quantity.toString() })
+    if (isOpen) form.reset({ quantity: formatAmount(quantity, cfg.decimals) })
   }, [isOpen, quantity, form])
 
   return (
@@ -103,10 +105,20 @@ function QuantityDialog({ isOpen, onRemove, onUpdate, quantity, setIsOpen }: Qua
           >
             <FieldGroup>
               <FormInputText
+                addons={
+                  cfg.symbol
+                    ? [
+                        {
+                          align: "inline-end",
+                          children: <InputGroupText>{cfg.symbol}</InputGroupText>,
+                        },
+                      ]
+                    : undefined
+                }
                 autoFocus
                 className="col-span-full"
                 control={form.control}
-                inputMode="numeric"
+                inputMode={cfg.inputMode}
                 name="quantity"
                 onFocus={(e) => {
                   const end = e.target.value.length
@@ -142,15 +154,26 @@ type CartQuantityControlsProps = {
 
 function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const isTrash = !item.available || quantity <= 1
+  const { min, step } = getItemQuantityConstraints(item)
+
+  const isTrash = !item.available || quantity <= min
 
   function updateQuantity(next: number) {
-    cart?.setItemQuantity(item.id, next)
+    cart?.setItemQuantity(item.id, next, item.quantityUnit)
     setIsOpen(false)
   }
 
-  const removeQuantity = () => updateQuantity(0)
-  const decrementQuantity = () => cart?.setItemQuantity(item.id, quantity - 1)
+  function removeQuantity() {
+    updateQuantity(0)
+  }
+
+  function decrementQuantity() {
+    cart?.setItemQuantity(
+      item.id,
+      sanitizeCartItemQuantity(item, quantity - step),
+      item.quantityUnit
+    )
+  }
 
   return (
     <>
@@ -180,7 +203,7 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
             size="sm"
             variant="outline"
           >
-            {quantity}
+            {formatItemQuantity(quantity, item.quantityUnit)}
             <Pencil className="size-3" />
           </Button>
         )}
@@ -188,6 +211,7 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
       {quantity > 0 && item.available && (
         <QuantityDialog
           isOpen={isOpen}
+          item={item}
           onRemove={removeQuantity}
           onUpdate={updateQuantity}
           quantity={quantity}
@@ -215,10 +239,10 @@ function UnavailableBadge({ isPending }: { isPending: boolean }) {
 
 type AddToCartButtonProps = { role: TenantMemberRole } & CartQuantityControlsProps
 
-function AddToCartButton({ cart, isPending, item, quantity, role }: AddToCartButtonProps) {
+function AddToCartButton({ cart, item, quantity, role }: AddToCartButtonProps) {
   const t = useTranslations("features.items.ItemCard")
   const router = useTenantRouter()
-  const isLoading = isPending && quantity === 0
+  const { max, min, step } = getItemQuantityConstraints(item)
 
   async function handleClick() {
     if (role !== TenantMemberRole.CUSTOMER) {
@@ -237,17 +261,17 @@ function AddToCartButton({ cart, isPending, item, quantity, role }: AddToCartBut
       }
       return
     }
-    cart.addItem(item.id)
+    cart.addItem(item.id, quantity === 0 ? min : step, item.quantityUnit)
   }
 
   return (
     <Button
       className="rounded-full"
-      disabled={quantity >= MAX_CART_ITEM_QUANTITY}
+      disabled={quantity + step > max + 1e-9}
       onClick={handleClick}
       size="icon-sm"
     >
-      {isLoading ? <Loader2 className="size-5 animate-spin" /> : <Plus />}
+      <Plus />
     </Button>
   )
 }
@@ -328,6 +352,7 @@ function ItemCard(props: ItemCardProps) {
             effectivePrice={item.effectivePrice}
             packagingSize={item.packagingSize}
             price={item.price}
+            quantityUnit={item.quantityUnit}
             vat={item.vat}
           />
         </CardContent>

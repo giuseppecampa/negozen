@@ -2,8 +2,8 @@ import { jsPDF } from "jspdf"
 import autoTable from "jspdf-autotable"
 
 import { LineBreakdown } from "@/features/items/types"
-import { computeLineBreakdown } from "@/features/items/utils"
-import { OrderStatus } from "@/generated/prisma/browser"
+import { computeLineBreakdown, formatItemQuantity } from "@/features/items/utils"
+import { ItemQuantityUnit, OrderStatus } from "@/generated/prisma/browser"
 import { formats } from "@/i18n/formats"
 import { formatAmount, formatCurrency } from "@/utils/format.utils"
 
@@ -30,6 +30,7 @@ export type OrderForPdf = {
     packagingSize: number
     price: null | number
     quantity: number
+    quantityUnit: ItemQuantityUnit
     subtotal: number
     unitPrice: number
     vat: null | number
@@ -55,7 +56,7 @@ function buildBreakdownRows(b: LineBreakdown, t: Translator): BreakdownRow[] {
     value: sign ? `${sign} ${value}` : value,
   })
 
-  const rows: BreakdownRow[] = [make(t("price"), "", formatCurrency(b.price))]
+  const rows: BreakdownRow[] = [make(t(`pricePer${b.quantityUnit}`), "", formatCurrency(b.price))]
   if (showPackaging) {
     rows.push(
       make(t("packaging", { size: b.packagingSize }), "×", formatCurrency(b.packageBasePrice))
@@ -137,9 +138,11 @@ export function renderOrderPdf({
       packagingSize: line.packagingSize,
       price: line.price,
       quantity: line.quantity,
+      quantityUnit: line.quantityUnit,
       vat: line.vat,
     })
-    body.push([`${line.quantity} × ${line.itemName}`, formatCurrency(line.subtotal)])
+    const qtyLabel = formatItemQuantity(line.quantity, line.quantityUnit)
+    body.push([`${qtyLabel} × ${line.itemName}`, formatCurrency(line.subtotal)])
     const breakdownRows = buildBreakdownRows(breakdown, tBreakdown)
     for (const br of breakdownRows) {
       breakdownRowIndices.add(body.length)

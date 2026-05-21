@@ -22,7 +22,7 @@ import {
   UpdateItemOutput,
   updateItemSchema,
 } from "./schema"
-import { stripDisabledItemAttributes } from "./utils"
+import { applyQuantityUnitConstraints, stripDisabledItemAttributes } from "./utils"
 
 const PRISMA_ERROR_KEYS = { P2002: "actions.items.duplicateName" }
 
@@ -45,10 +45,8 @@ export async function createItem(values: CreateItemOutput) {
     queryExistingField("brand", data.brand, tenant.id),
     queryExistingField("category", data.category, tenant.id),
   ])
-  const cleanedData = stripDisabledItemAttributes(
-    tenant.enabledAttributes,
-    { ...data, brand, category },
-    "create"
+  const cleanedData = applyQuantityUnitConstraints(
+    stripDisabledItemAttributes(tenant.enabledAttributes, { ...data, brand, category }, "create")
   )
   const effectivePrice = computeEffectivePrice(cleanedData.price, cleanedData.discount)
 
@@ -100,10 +98,8 @@ export async function updateItem(values: UpdateItemOutput) {
     queryExistingField("brand", data.brand, tenant.id),
     queryExistingField("category", data.category, tenant.id),
   ])
-  const cleanedData = stripDisabledItemAttributes(
-    tenant.enabledAttributes,
-    { ...data, brand, category },
-    "update"
+  const cleanedData = applyQuantityUnitConstraints(
+    stripDisabledItemAttributes(tenant.enabledAttributes, { ...data, brand, category }, "update")
   )
   const effectivePrice = computeEffectivePrice(cleanedData.price, cleanedData.discount)
 

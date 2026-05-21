@@ -4,7 +4,7 @@ import "server-only"
 import { getTranslations } from "next-intl/server"
 
 import { requirePlatformOwner } from "@/features/access/dal"
-import { normalizeName, normalizeTitleCase } from "@/features/items/utils"
+import { normalizeName, normalizeTitleCase } from "@/lib/utils/normalize.utils"
 import anthropic from "@/services/anthropic.service"
 
 const MODEL = "claude-haiku-4-5"
