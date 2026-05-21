@@ -110,21 +110,19 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
-  if (props.children !== null) {
-    return (
-      <Label
-        className={cn(
-          "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-disabled/fieldset:cursor-default group-data-[disabled=true]/field:opacity-50",
-          "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-4",
-          "has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary dark:has-data-[state=checked]:bg-primary/10",
-          className
-        )}
-        data-slot="field-label"
-        {...props}
-      />
-    )
-  }
-  return null
+  if (!props.children) return null
+  return (
+    <Label
+      className={cn(
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-disabled/fieldset:cursor-default group-data-[disabled=true]/field:opacity-50",
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-4",
+        "has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary dark:has-data-[state=checked]:bg-primary/10",
+        className
+      )}
+      data-slot="field-label"
+      {...props}
+    />
+  )
 }
 
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
@@ -242,19 +240,17 @@ function FieldError_({
 }
 
 function FieldError(props: React.ComponentProps<typeof FieldError_>) {
-  if (props.errors !== null) {
-    return (
-      <div
-        className={cn(
-          "h-5 transition-opacity duration-200",
-          (props.errors?.filter(Boolean).length || 0) > 0 ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <FieldError_ {...props} />
-      </div>
-    )
-  }
-  return null
+  if (!props.errors) return null
+  return (
+    <div
+      className={cn(
+        "h-5 transition-opacity duration-200",
+        (props.errors.filter(Boolean).length || 0) > 0 ? "opacity-100" : "opacity-0"
+      )}
+    >
+      <FieldError_ {...props} />
+    </div>
+  )
 }
 
 export {
