@@ -357,7 +357,7 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
-      <div className="flex flex-col gap-2">
+      <div className="mt-auto flex flex-col gap-2">
         <ItemWeightBadge
           className="mx-1.5 lg:mx-2"
           maxOrderWeight={item.maxOrderWeight}
@@ -365,7 +365,6 @@ function ItemCard(props: ItemCardProps) {
         />
         <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
       </div>
-      <div className="w-full grow" />
       <ItemCardFooter {...props} />
     </Card>
   )

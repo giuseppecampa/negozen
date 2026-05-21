@@ -20,7 +20,7 @@ function ItemWeightBadge({ className, maxOrderWeight, minOrderWeight }: ItemWeig
   const { enabledAttributes } = useTenantProvider()
 
   if (
-    !isItemAttributeEnabled(enabledAttributes, "minOrderWeight") ||
+    !isItemAttributeEnabled(enabledAttributes, "minOrderWeight") &&
     !isItemAttributeEnabled(enabledAttributes, "maxOrderWeight")
   ) {
     return null

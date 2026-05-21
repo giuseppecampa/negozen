@@ -2,7 +2,7 @@
 
 import { ArrowLeft } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { UseFormReturn, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 
@@ -77,8 +77,11 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
   const { isSubmitted, isValid } = form.formState
   const currentValues = useWatch({ control: form.control })
   const isDirty = useIsFormDirty(form)
-
   const [aiSuggestionFields, setAiSuggestionFields] = useState<Partial<Record<AiField, string>>>({})
+
+  useEffect(() => {
+    if (isSubmitted) form.trigger(["minOrderWeight", "maxOrderWeight"])
+  }, [currentValues.minOrderWeight, currentValues.maxOrderWeight, isSubmitted, form])
 
   function handleAiSuggestion(suggestion: ItemAiSuggestion, image: File) {
     setAiSuggestionFields(

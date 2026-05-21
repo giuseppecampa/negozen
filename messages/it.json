@@ -665,6 +665,12 @@
           "maxLength": "Massimo 50 caratteri",
           "required": "Digita il nome dell’articolo"
         },
+        "maxOrderWeight": {
+          "belowMin": "Deve essere superiore al minimo"
+        },
+        "minOrderWeight": {
+          "aboveMax": "Deve essere inferiore al massimo"
+        },
         "packagingSize": {
           "min": "Almeno 1 pezzo"
         },

@@ -13,110 +13,128 @@ export type DeleteItemOutput = z.output<typeof deleteItemSchema>
 export type UpdateItemInput = z.input<typeof updateItemSchema>
 export type UpdateItemOutput = z.output<typeof updateItemSchema>
 
-export const createItemSchema = z.object({
-  available: z.boolean(),
-  brand: z
-    .string()
-    .trim()
-    .min(1, "features.items.schema.brand.required")
-    .max(50, "features.items.schema.brand.maxLength")
-    .transform(normalizeTitleCase),
-  category: z
-    .string()
-    .trim()
-    .min(1, "features.items.schema.category.required")
-    .max(50, "features.items.schema.category.maxLength")
-    .transform(normalizeTitleCase),
-  description: z.preprocess(
-    zstr,
-    z
+export const createItemSchema = z
+  .object({
+    available: z.boolean(),
+    brand: z
       .string()
       .trim()
-      .max(500, "features.items.schema.description.maxLength")
-      .transform((v) => v || null)
-  ),
-  discount: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.percentage")
-      .max(100, "zod.invalid.percentage")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-  excise: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.price")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-  image: z
-    .instanceof(File)
-    .refine((f) => f.size > 0, "zod.invalid.imageEmpty")
-    .refine((f) => f.size <= 10 * 1024 * 1024, "zod.invalid.imageTooLarge")
-    .refine(
-      (f) => ["image/jpeg", "image/png", "image/webp"].includes(f.type),
-      "zod.invalid.imageType"
-    )
-    .optional(),
-  maxOrderWeight: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.weight")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-  minOrderWeight: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.weight")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-  name: z
-    .string()
-    .trim()
-    .min(1, "features.items.schema.name.required")
-    .max(50, "features.items.schema.name.maxLength")
-    .transform(normalizeName),
-  packagingSize: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .int("zod.invalid.integer")
-      .min(1, "features.items.schema.packagingSize.min")
-      .optional()
-      .transform((v) => v ?? 1)
-  ),
-  price: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.price")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-  quantityUnit: z.enum(ItemQuantityUnit).default(ItemQuantityUnit.PIECE),
-  vat: z.preprocess(
-    znum,
-    z.coerce
-      .number()
-      .min(0, "zod.invalid.percentage")
-      .max(100, "zod.invalid.percentage")
-      .multipleOf(0.01, "zod.invalid.decimal")
-      .optional()
-      .transform((v) => v ?? null)
-  ),
-})
+      .min(1, "features.items.schema.brand.required")
+      .max(50, "features.items.schema.brand.maxLength")
+      .transform(normalizeTitleCase),
+    category: z
+      .string()
+      .trim()
+      .min(1, "features.items.schema.category.required")
+      .max(50, "features.items.schema.category.maxLength")
+      .transform(normalizeTitleCase),
+    description: z.preprocess(
+      zstr,
+      z
+        .string()
+        .trim()
+        .max(500, "features.items.schema.description.maxLength")
+        .transform((v) => v || null)
+    ),
+    discount: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.percentage")
+        .max(100, "zod.invalid.percentage")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+    excise: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.price")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+    image: z
+      .instanceof(File)
+      .refine((f) => f.size > 0, "zod.invalid.imageEmpty")
+      .refine((f) => f.size <= 10 * 1024 * 1024, "zod.invalid.imageTooLarge")
+      .refine(
+        (f) => ["image/jpeg", "image/png", "image/webp"].includes(f.type),
+        "zod.invalid.imageType"
+      )
+      .optional(),
+    maxOrderWeight: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.weight")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+    minOrderWeight: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.weight")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+    name: z
+      .string()
+      .trim()
+      .min(1, "features.items.schema.name.required")
+      .max(50, "features.items.schema.name.maxLength")
+      .transform(normalizeName),
+    packagingSize: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .int("zod.invalid.integer")
+        .min(1, "features.items.schema.packagingSize.min")
+        .optional()
+        .transform((v) => v ?? 1)
+    ),
+    price: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.price")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+    quantityUnit: z.enum(ItemQuantityUnit).default(ItemQuantityUnit.PIECE),
+    vat: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .min(0, "zod.invalid.percentage")
+        .max(100, "zod.invalid.percentage")
+        .multipleOf(0.01, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
+  })
+  .check((ctx) => {
+    const { maxOrderWeight, minOrderWeight } = ctx.value
+    if (minOrderWeight !== null && maxOrderWeight !== null && maxOrderWeight <= minOrderWeight) {
+      ctx.issues.push({
+        code: "custom",
+        input: maxOrderWeight,
+        message: "features.items.schema.maxOrderWeight.belowMin",
+        path: ["maxOrderWeight"],
+      })
+      ctx.issues.push({
+        code: "custom",
+        input: minOrderWeight,
+        message: "features.items.schema.minOrderWeight.aboveMax",
+        path: ["minOrderWeight"],
+      })
+    }
+  })
 
 export const deleteItemSchema = z.object({ id: z.string().min(1) })
 
