@@ -26,7 +26,6 @@ import { useTenantRouter } from "@/i18n/tenant-navigation"
 import { overlay } from "@/services/overlay.service"
 import { checkActionResult } from "@/utils/action.client.utils"
 import { hasKeys } from "@/utils/basic.utils"
-import { safeString } from "@/utils/safety.utils"
 
 type CustomerProfileFormProps = {
   tenantMember: TenantMember | null
@@ -40,9 +39,9 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
   const router = useTenantRouter()
 
   const defaultValues = {
-    businessName: safeString(user.businessName),
-    name: safeString(user.name),
-    surname: safeString(user.surname),
+    businessName: user.businessName ?? "",
+    name: user.name ?? "",
+    surname: user.surname ?? "",
   }
 
   const form = useForm({
