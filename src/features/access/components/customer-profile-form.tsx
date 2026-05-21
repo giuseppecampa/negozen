@@ -32,7 +32,7 @@ type CustomerProfileFormProps = {
   user: User
 }
 
-export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormProps) {
+function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormProps) {
   const t = useTranslations("features.access.CustomerProfileForm")
   const tAccessActions = useTranslations("actions.access")
   const tTenantsActions = useTranslations("actions.tenants")
@@ -140,3 +140,5 @@ export function CustomerProfileForm({ tenantMember, user }: CustomerProfileFormP
     </FieldSet>
   )
 }
+
+export { CustomerProfileForm }

@@ -4,6 +4,7 @@ import { Suspense } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { ROUTES } from "@/constants/routes.constants"
+import { CleanupSessionsButton } from "@/features/access/components/cleanup-sessions-button"
 import { TenantCard, TenantsSkeleton } from "@/features/tenants/components/tenant-card"
 import { queryPlatformOwnerTenants } from "@/features/tenants/queries"
 import { Link } from "@/i18n/navigation"
@@ -35,10 +36,15 @@ async function Tenants() {
 
 export default function () {
   return (
-    <div className="grid grid-cols-1 gap-3 p-3 md:grid-cols-2 xl:grid-cols-3">
-      <Suspense fallback={<TenantsSkeleton />}>
-        <Tenants />
-      </Suspense>
+    <div className="flex flex-col gap-3 p-3">
+      <div className="flex justify-end">
+        <CleanupSessionsButton />
+      </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <Suspense fallback={<TenantsSkeleton />}>
+          <Tenants />
+        </Suspense>
+      </div>
     </div>
   )
 }

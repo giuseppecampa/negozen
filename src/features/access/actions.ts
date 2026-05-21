@@ -11,7 +11,7 @@ import { tenantRedirect } from "@/features/tenants/utils"
 import { redirect } from "@/i18n/navigation"
 import { createActionError, parseValues } from "@/utils/action.utils"
 
-import { requireTenantCustomer } from "./dal"
+import { requirePlatformOwner, requireTenantCustomer } from "./dal"
 import { CustomerProfileOutput, customerProfileSchema } from "./schema"
 
 export async function redirectAfterAccess(revalidate?: boolean) {
@@ -38,6 +38,19 @@ export async function redirectAfterAccess(revalidate?: boolean) {
   }
 
   tenantRedirect({ locale, path: `${TENANT_ROUTES.ANONYMOUS_HOME}?welcome=1`, slug })
+}
+
+export async function deleteExpiredSessions() {
+  await requirePlatformOwner()
+  try {
+    const { count } = await prisma.session.deleteMany({
+      where: { expiresAt: { lt: new Date() } },
+    })
+    const t = await getTranslations("actions.access")
+    return { success: t("expiredSessionsDeleted", { count }) }
+  } catch (error) {
+    return createActionError(error)
+  }
 }
 
 export async function updateCustomerProfile(values: CustomerProfileOutput) {

@@ -17,6 +17,8 @@
       "otpVerifyError": "Si è verificato un errore nella verifica del codice",
       "otpVerifyLoading": "Verifica del codice in corso...",
       "profileUpdateLoading": "Aggiornamento in corso...",
+      "expiredSessionsDeleteLoading": "Pulizia sessioni scadute...",
+      "expiredSessionsDeleted": "{count, plural, =0 {Nessuna sessione scaduta} one {1 sessione scaduta eliminata} other {# sessioni scadute eliminate}}",
       "profileUpdated": "Profilo aggiornato",
       "signOutLoading": "Disconnessione in corso...",
       "signedIn": "Accesso effettuato"
@@ -281,7 +283,8 @@
       "userIdLabel": "User id"
     },
     "OwnerTenants": {
-      "createTenant": "Crea tenant"
+      "createTenant": "Crea tenant",
+      "deleteExpiredSessions": "Pulisci sessioni scadute"
     },
     "AdminItem": {
       "notFound": "Articolo non trovato"

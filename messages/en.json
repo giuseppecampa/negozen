@@ -17,6 +17,8 @@
       "otpVerifyError": "An error occurred while verifying the code",
       "otpVerifyLoading": "Verifying code...",
       "profileUpdateLoading": "Updating...",
+      "expiredSessionsDeleteLoading": "Cleaning up expired sessions...",
+      "expiredSessionsDeleted": "{count, plural, =0 {No expired sessions} one {1 expired session deleted} other {# expired sessions deleted}}",
       "profileUpdated": "Profile updated",
       "signOutLoading": "Signing out...",
       "signedIn": "Signed in"
@@ -281,7 +283,8 @@
       "userIdLabel": "User id"
     },
     "OwnerTenants": {
-      "createTenant": "Create tenant"
+      "createTenant": "Create tenant",
+      "deleteExpiredSessions": "Clean up expired sessions"
     },
     "AdminItem": {
       "notFound": "Item not found"
