@@ -77,7 +77,13 @@ function buildBreakdownRows(b: LineBreakdown, t: Translator): BreakdownRow[] {
   if (showEffective) {
     rows.push(make(t("preTaxUnit"), "=", formatCurrency(b.packagePreTaxPrice)))
   }
-  rows.push(make(t("quantity", { quantity: b.quantity }), "=", formatCurrency(b.preTaxLine)))
+  rows.push(
+    make(
+      t("quantity", { quantity: formatItemQuantity(b.quantity, b.quantityUnit) }),
+      "=",
+      formatCurrency(b.preTaxLine)
+    )
+  )
   if (b.hasVat) {
     rows.push(
       make(t("vat", { percent: formatAmount(b.vat ?? 0, 0) }), "+", formatCurrency(b.vatAmount))
