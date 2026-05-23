@@ -495,7 +495,7 @@
     "orders": {
       "OrderAdminCard": {
         "accept": "Take in charge",
-        "complete": "Register payment",
+        "complete": "Register delivery",
         "downloadPdf": "Download PDF",
         "downloadPdfError": "Failed to generate the PDF",
         "downloadPdfLoading": "Generating PDF…",

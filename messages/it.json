@@ -495,7 +495,7 @@
     "orders": {
       "OrderAdminCard": {
         "accept": "Prendi in carico",
-        "complete": "Registra incasso",
+        "complete": "Registra consegna",
         "downloadPdf": "Scarica PDF",
         "downloadPdfError": "Impossibile generare il PDF",
         "downloadPdfLoading": "Generazione PDF in corso…",
