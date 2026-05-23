@@ -42,7 +42,7 @@
     },
     "orders": {
       "acceptLoading": "Accettazione in corso...",
-      "accepted": "Ordine in allestimento",
+      "accepted": "Ordine in elaborazione",
       "closeLoading": "Modifica stato in corso...",
       "closed": "Ordine consegnato",
       "createLoading": "Invio dell’ordine...",
@@ -190,7 +190,7 @@
   },
   "enums": {
     "OrderStatus": {
-      "ACCEPTED": "In allestimento",
+      "ACCEPTED": "In elaborazione",
       "CLOSED": "Consegnato",
       "OPEN": "In attesa",
       "REJECTED": "Rifiutato"
