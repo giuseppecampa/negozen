@@ -43,8 +43,8 @@
     "orders": {
       "acceptLoading": "Accepting...",
       "accepted": "Order in preparation",
-      "closeLoading": "Archiving...",
-      "closed": "Order archived",
+      "closeLoading": "Updating status...",
+      "closed": "Order delivered",
       "createLoading": "Sending order...",
       "created": "Thank you for your order!",
       "invalidStatusTransition": "Status transition not allowed",
@@ -191,7 +191,7 @@
   "enums": {
     "OrderStatus": {
       "ACCEPTED": "In preparation",
-      "CLOSED": "Archived",
+      "CLOSED": "Delivered",
       "OPEN": "Pending",
       "REJECTED": "Rejected"
     }
@@ -465,7 +465,7 @@
         "title": "Orders by status"
       },
       "AnalyticsRevenueChart": {
-        "description": "Sales trend (accepted and archived orders) over the last 30 days.",
+        "description": "Sales trend (accepted and delivered orders) over the last 30 days.",
         "title": "Sales over time",
         "tooltipValue": "Amount"
       },

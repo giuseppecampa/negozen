@@ -43,8 +43,8 @@
     "orders": {
       "acceptLoading": "Accettazione in corso...",
       "accepted": "Ordine in allestimento",
-      "closeLoading": "Archiviazione in corso...",
-      "closed": "Ordine archiviato",
+      "closeLoading": "Modifica stato in corso...",
+      "closed": "Ordine consegnato",
       "createLoading": "Invio dell’ordine...",
       "created": "Grazie per il tuo ordine!",
       "invalidStatusTransition": "Transizione di stato non consentita",
@@ -191,7 +191,7 @@
   "enums": {
     "OrderStatus": {
       "ACCEPTED": "In allestimento",
-      "CLOSED": "Archiviato",
+      "CLOSED": "Consegnato",
       "OPEN": "In attesa",
       "REJECTED": "Rifiutato"
     }
@@ -465,7 +465,7 @@
         "title": "Ordini per stato"
       },
       "AnalyticsRevenueChart": {
-        "description": "Andamento delle vendite (ordini accettati e archiviati) negli ultimi 30 giorni.",
+        "description": "Andamento delle vendite (ordini accettati e consegnati) negli ultimi 30 giorni.",
         "title": "Vendite nel tempo",
         "tooltipValue": "Importo"
       },
