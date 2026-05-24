@@ -93,7 +93,7 @@ function QuantityDialog({
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription className="sr-only">{t("title")}</DialogDescription>
             <DialogClose asChild>
-              <Button size="icon-sm" variant="ghost">
+              <Button size="icon" variant="ghost">
                 <X />
               </Button>
             </DialogClose>
@@ -189,7 +189,7 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
         <Button
           disabled={quantity === 0}
           onClick={isTrash ? removeQuantity : decrementQuantity}
-          size="icon-sm"
+          size="icon"
           variant="outline"
         >
           {isTrash ? <Trash /> : <Minus />}
@@ -271,7 +271,7 @@ function AddToCartButton({ cart, item, quantity, role }: AddToCartButtonProps) {
       className="rounded-full"
       disabled={quantity + step > max + 1e-9}
       onClick={handleClick}
-      size="icon-sm"
+      size="icon"
     >
       <Plus />
     </Button>
