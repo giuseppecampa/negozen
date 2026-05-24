@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/utils/tailwind.utils"
 
-const pageShellVariants = cva("flex flex-col", {
+const pageShellVariants = cva("animate-in fade-in flex flex-col duration-300", {
   defaultVariants: {
     centered: false,
     offset: "none",
