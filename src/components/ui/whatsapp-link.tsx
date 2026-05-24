@@ -5,7 +5,11 @@ type WhatsAppLinkProps = { message: string; phoneNumber: string }
 function WhatsAppLink({ message, phoneNumber }: WhatsAppLinkProps) {
   const href = `https://wa.me/${phoneNumber.replace("+", "")}?text=${encodeURIComponent(message)}`
   return (
-    <Button asChild className="rounded-full bg-[#25D366] text-white hover:bg-[#1ebe5d]" size="icon">
+    <Button
+      asChild
+      className="bg-success hover:bg-success/90 text-success-foreground rounded-full"
+      size="icon"
+    >
       <a href={href} rel="noopener noreferrer" target="_blank">
         <svg
           aria-hidden="true"
