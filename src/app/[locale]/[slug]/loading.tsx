@@ -1,10 +1,5 @@
-import { Loader } from "@/components/ui/loader"
-import { PageShell } from "@/components/ui/page-shell"
+import { LoaderOverlay } from "@/components/ui/loader-overlay"
 
 export default function () {
-  return (
-    <PageShell centered offset="header-footer">
-      <Loader className="size-10" />
-    </PageShell>
-  )
+  return <LoaderOverlay />
 }
