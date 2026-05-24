@@ -486,7 +486,8 @@
         "rejectConfirmConfirm": "Yes, block the customer",
         "rejectConfirmDescription": "Do you confirm blocking the customer?",
         "rejectConfirmTitle": "Block customer",
-        "viewOrders": "View orders"
+        "viewOrders": "View orders",
+        "whatsappTemplate": "Hi {name}, I'm reaching out about your account."
       },
       "CustomersSearchCommand": {
         "placeholder": "Search by name, company or phone"
@@ -507,7 +508,8 @@
         "rejectConfirmConfirm": "Yes, reject the order",
         "rejectConfirmDescription": "Do you confirm rejecting the order from {customer}?",
         "rejectConfirmTitle": "Order rejection",
-        "orderTotal": "Order total: {amount}€"
+        "orderTotal": "Order total: {amount}€",
+        "whatsappTemplate": "Hi {name}, I'm reaching out about your order from {date}."
       },
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 item} other {# items}}",

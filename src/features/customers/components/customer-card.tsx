@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Text } from "@/components/ui/text"
+import { WhatsAppLink } from "@/components/ui/whatsapp-link"
 import { approveCustomer, rejectCustomer } from "@/features/customers/actions"
 import { Customer } from "@/features/customers/types"
 import { TenantMemberStatus } from "@/generated/prisma/enums"
@@ -75,11 +76,17 @@ function CustomerCard({ customer }: { customer: Customer }) {
             {customer.phoneNumber.split("+39").join("+39 ")}
           </Text>
         </div>
-        <Button asChild className="rounded-full" size="icon">
-          <a href={`tel:${customer.phoneNumber}`}>
-            <Phone />
-          </a>
-        </Button>
+        <div className="flex items-center gap-2">
+          <WhatsAppLink
+            message={t("whatsappTemplate", { name: customer.name?.trim() || title })}
+            phoneNumber={customer.phoneNumber}
+          />
+          <Button asChild className="rounded-full" size="icon">
+            <a href={`tel:${customer.phoneNumber}`}>
+              <Phone />
+            </a>
+          </Button>
+        </div>
       </CardHeader>
       {customer.status === TenantMemberStatus.REQUESTING && (
         <CardContent className="px-3">

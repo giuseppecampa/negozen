@@ -486,7 +486,8 @@
         "rejectConfirmConfirm": "Sì, blocca il cliente",
         "rejectConfirmDescription": "Confermi di voler bloccare il cliente?",
         "rejectConfirmTitle": "Blocco del cliente",
-        "viewOrders": "Vedi ordini"
+        "viewOrders": "Vedi ordini",
+        "whatsappTemplate": "Ciao {name}, ti scrivo riguardo al tuo account."
       },
       "CustomersSearchCommand": {
         "placeholder": "Cerca per nome, azienda o telefono"
@@ -507,7 +508,8 @@
         "rejectConfirmConfirm": "Sì, rifiuta l’ordine",
         "rejectConfirmDescription": "Confermi di voler rifiutare l’ordine di {customer}?",
         "rejectConfirmTitle": "Rifiuto dell’ordine",
-        "orderTotal": "Totale ordine: {amount}€"
+        "orderTotal": "Totale ordine: {amount}€",
+        "whatsappTemplate": "Ciao {name}, ti scrivo riguardo al tuo ordine del {date}."
       },
       "OrderCard": {
         "itemsCount": "{count, plural, one {1 articolo} other {# articoli}}",

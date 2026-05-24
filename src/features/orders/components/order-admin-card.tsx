@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Image } from "@/components/ui/image"
 import { Text } from "@/components/ui/text"
+import { WhatsAppLink } from "@/components/ui/whatsapp-link"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ItemPriceBreakdown } from "@/features/items/components/item-price-breakdown"
 import { updateOrderStatus } from "@/features/orders/actions"
@@ -93,6 +94,13 @@ function OrderAdminCard({ order }: { order: Order }) {
           <OrderStatusBadge status={order.status} />
         </div>
         <div className="flex w-full items-center gap-3">
+          <WhatsAppLink
+            message={t("whatsappTemplate", {
+              date: format.dateTime(order.createdAt, "long"),
+              name: order.customer.name?.trim() || getUserDisplayName(order.customer),
+            })}
+            phoneNumber={order.customer.phoneNumber}
+          />
           <Button asChild className="rounded-full" size="icon">
             <a href={`tel:${order.customer.phoneNumber}`}>
               <Phone />
