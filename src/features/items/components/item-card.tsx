@@ -227,11 +227,11 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
 function UnavailableBadge({ isPending }: { isPending: boolean }) {
   const t = useTranslations("features.items.ItemCard")
   return (
-    <Badge className="grow self-stretch" size="md" variant="outline">
+    <Badge className="grow self-stretch rounded-lg" size="md" variant="outline">
       {isPending ? (
         <Loader2 className="size-5 animate-spin" />
       ) : (
-        <Text className="leading-none sm:text-sm" tone="muted">
+        <Text className="text-sm leading-none" tone="muted">
           {t("unavailable")}
         </Text>
       )}
@@ -292,9 +292,7 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
   const cart = useCartProviderOptional()
   const quantity = cart?.items.find((i) => i.itemId === item.id)?.quantity ?? 0
   const isPending = !!cart?.pendingItemIds.has(item.id)
-
   const slotProps = { cart, isPending, item, quantity }
-
   return (
     <CardFooter className={cn("justify-between gap-1.5 p-1.5 lg:p-2", className)}>
       <CartQuantityControls {...slotProps} />
@@ -338,7 +336,7 @@ function ItemCard(props: ItemCardProps) {
             {item.name}
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
+        <CardContent className="mt-auto flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
           {item.packagingSize > 1 && (
             <Badge className="flex items-center justify-between self-end" variant="highlighted">
               {t.rich("packagingHint", {
@@ -359,7 +357,7 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
-      <ItemExciseBadge className="mx-1.5 mt-auto lg:mx-2" excise={item.excise} />
+      <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
       <ItemCardFooter {...props} />
     </Card>
   )
