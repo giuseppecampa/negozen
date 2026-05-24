@@ -13,6 +13,7 @@ import { ItemDiscountBadge } from "@/features/items/components/item-discount-bad
 import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
 import { ItemPriceTag } from "@/features/items/components/item-price-tag"
 import { ItemShareButton } from "@/features/items/components/item-share-button"
+import { ItemWeightBadge } from "@/features/items/components/item-weight-badge"
 import { RelatedItems } from "@/features/items/components/related-items"
 import { queryItem, queryRelatedItems } from "@/features/items/queries"
 import { queryTenantMember } from "@/features/tenants/queries"
@@ -70,6 +71,10 @@ export default async function ({ params }: PageProps) {
             <div className="flex flex-wrap gap-3">
               <Badge size="sm">{item.category}</Badge>
               <Badge size="sm">{item.brand}</Badge>
+              <ItemWeightBadge
+                maxOrderWeight={item.maxOrderWeight}
+                minOrderWeight={item.minOrderWeight}
+              />
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemExciseBadge excise={item.excise} />
