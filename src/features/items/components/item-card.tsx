@@ -1,7 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2, Minus, Plus, Trash, X } from "lucide-react"
+import { Loader2, Minus, Pencil, Plus, Trash, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
@@ -178,9 +178,9 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
     <>
       <div
         className={cn(
-          "flex min-w-0 items-center gap-1.5 overflow-hidden transition-[max-width,opacity,margin] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          "flex min-w-0 items-center gap-1.5 overflow-hidden transition-[max-width,opacity,margin] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] sm:transition-[max-width] sm:ease-out",
           {
-            "-ml-1.5 max-w-0 opacity-0": quantity === 0,
+            "-ml-1.5 max-w-0 opacity-0 sm:opacity-100": quantity === 0,
             "flex-1": item.available,
             "max-w-full opacity-100": quantity > 0 && item.available,
           }
@@ -195,19 +195,31 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
           {isTrash ? <Trash /> : <Minus />}
         </Button>
         {item.available && (
-          <button
-            className="text-primary flex min-w-0 flex-1 cursor-pointer items-center justify-center text-sm font-semibold disabled:pointer-events-none disabled:opacity-50"
-            disabled={quantity === 0}
-            onClick={() => setIsOpen(true)}
-            type="button"
-          >
-            <Text
-              as="span"
-              className="min-w-0 truncate underline decoration-dotted decoration-1 underline-offset-4"
+          <>
+            <button
+              className="text-primary flex min-w-0 flex-1 cursor-pointer items-center justify-center text-sm font-semibold disabled:pointer-events-none disabled:opacity-50 sm:hidden"
+              disabled={quantity === 0}
+              onClick={() => setIsOpen(true)}
+              type="button"
+            >
+              <Text
+                as="span"
+                className="min-w-0 truncate underline decoration-dotted decoration-1 underline-offset-4"
+              >
+                {formatItemQuantity(quantity, item.quantityUnit)}
+              </Text>
+            </button>
+            <Button
+              className="relative hidden min-w-0 flex-1 rounded-full sm:inline-flex"
+              disabled={quantity === 0}
+              onClick={() => setIsOpen(true)}
+              size="sm"
+              variant="outline"
             >
               {formatItemQuantity(quantity, item.quantityUnit)}
-            </Text>
-          </button>
+              <Pencil className="size-3" />
+            </Button>
+          </>
         )}
       </div>
       {quantity > 0 && item.available && (
