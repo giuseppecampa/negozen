@@ -686,6 +686,8 @@
           "maxPIECE": "{value, plural, =1 {Massimo 1 pezzo} other {Massimo # pezzi}}",
           "minKG": "Minimo {value} kg",
           "minPIECE": "{value, plural, =1 {Minimo 1 pezzo} other {Minimo # pezzi}}",
+          "precisionKG": "Massimo 1 cifra decimale",
+          "precisionPIECE": "Quantità a pezzi: solo numeri interi",
           "required": "Digita la quantità"
         }
       }

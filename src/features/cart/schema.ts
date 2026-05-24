@@ -27,7 +27,9 @@ export function clientCartItemQuantitySchema(
   return z.object({
     quantity: z.preprocess(
       znum,
-      cfg.inputMode === "decimal" ? base.multipleOf(cfg.precision) : base.int(t("integer"))
+      cfg.inputMode === "decimal"
+        ? base.multipleOf(cfg.precision, t(`precision${item.quantityUnit}`))
+        : base.int(t("integer"))
     ),
   })
 }

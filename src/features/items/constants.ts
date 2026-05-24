@@ -29,11 +29,11 @@ export type ItemQuantityUnitConfig = {
 
 export const ITEM_QUANTITY_UNIT_CONFIG: Record<ItemQuantityUnit, ItemQuantityUnitConfig> = {
   [ItemQuantityUnit.KG]: {
-    decimals: 2,
+    decimals: 1,
     defaultMin: 0.1,
     inputMode: "decimal",
-    precision: 0.01,
-    step: 0.01,
+    precision: 0.1,
+    step: 0.1,
     symbol: "kg",
   },
   [ItemQuantityUnit.PIECE]: {
