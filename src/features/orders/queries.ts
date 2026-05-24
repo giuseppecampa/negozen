@@ -173,7 +173,17 @@ async function cachedCustomerOrders(
 export async function queryAdminOpenOrdersCount(tenantId: string) {
   "use cache"
   cacheTag(TAGS.TENANT_ORDERS(tenantId))
-  return prisma.order.count({ where: { status: OrderStatus.OPEN, tenantId } })
+  return prisma.order.count({
+    where: { status: { in: [OrderStatus.OPEN, OrderStatus.ACCEPTED] }, tenantId },
+  })
+}
+
+export async function queryCustomerOpenOrdersCount(tenantId: string, userId: string) {
+  "use cache"
+  cacheTag(TAGS.TENANT_CUSTOMER_ORDERS(tenantId, userId))
+  return prisma.order.count({
+    where: { status: { in: [OrderStatus.OPEN, OrderStatus.ACCEPTED] }, tenantId, userId },
+  })
 }
 
 export async function queryOrders(searchParams: OrdersSearchParams) {

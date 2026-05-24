@@ -1,11 +1,11 @@
-import { AdminNavigatorBadges } from "@/components/app/app-navigator"
+import { NavigatorBadges } from "@/components/app/app-navigator"
 import { AppScreen } from "@/components/app/app-screen"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { getUser } from "@/features/access/queries"
 import { queryCart } from "@/features/cart/queries"
 import { queryAdminRequestingCustomersCount } from "@/features/customers/queries"
 import { isItemAttributeKey } from "@/features/items/utils"
-import { queryAdminOpenOrdersCount } from "@/features/orders/queries"
+import { queryAdminOpenOrdersCount, queryCustomerOpenOrdersCount } from "@/features/orders/queries"
 import { canSeePrices, getPersonType, requireTenant } from "@/features/tenants/queries"
 import { LayoutProps } from "@/lib/types"
 import { CartProvider } from "@/providers/cart.provider"
@@ -41,22 +41,27 @@ export default async function ({ children }: LayoutProps) {
   const canUseCart = !!user && personType !== "OWNER" && personType !== "ADMIN"
   const initialServerItems = canUseCart ? await queryCart(tenant.id, user.id) : []
 
-  let adminNavigatorBadges: AdminNavigatorBadges | undefined
+  let navigatorBadges: NavigatorBadges | undefined
 
   if (personType === "ADMIN" || personType === "OWNER") {
     const [openOrdersCount, requestingCustomersCount] = await Promise.all([
       queryAdminOpenOrdersCount(tenant.id),
       queryAdminRequestingCustomersCount(tenant.id),
     ])
-    adminNavigatorBadges = {
+    navigatorBadges = {
       [TENANT_ROUTES.ADMIN_CUSTOMERS]: requestingCustomersCount,
       [TENANT_ROUTES.ADMIN_ORDERS]: openOrdersCount,
+    }
+  } else if (personType === "CUSTOMER" && user) {
+    const openOrdersCount = await queryCustomerOpenOrdersCount(tenant.id, user.id)
+    navigatorBadges = {
+      [TENANT_ROUTES.CUSTOMER_ORDERS]: openOrdersCount,
     }
   }
 
   const screen = (
     <AppScreen
-      adminNavigatorBadges={adminNavigatorBadges}
+      navigatorBadges={navigatorBadges}
       personType={personType}
       showPrices={showPrices}
       tenant={tenant}

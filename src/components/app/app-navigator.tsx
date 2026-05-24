@@ -12,7 +12,7 @@ import { cn } from "@/utils/tailwind.utils"
 
 import { NAVIGATOR_LINKS } from "./app-navigator.constants"
 
-export type AdminNavigatorBadges = Partial<Record<string, number>>
+export type NavigatorBadges = Partial<Record<string, number>>
 
 function AppNavigatorLinkBadge({ children, count }: React.PropsWithChildren<{ count: number }>) {
   return (
@@ -37,21 +37,21 @@ function AppNavigatorLinkCartBadge({ children }: React.PropsWithChildren) {
 }
 
 type AppNavigatorLinkProps = {
-  adminNavigatorBadges?: AdminNavigatorBadges
   isPending: boolean
   isSelected: boolean
   link: (typeof NAVIGATOR_LINKS)[PersonType][number]
+  navigatorBadges?: NavigatorBadges
   onNavigate: (route: string) => void
 }
 
 function AppNavigatorLink({
-  adminNavigatorBadges,
   isPending,
   isSelected,
   link,
+  navigatorBadges,
   onNavigate,
 }: AppNavigatorLinkProps) {
-  const badgeCount = adminNavigatorBadges?.[link.route]
+  const badgeCount = navigatorBadges?.[link.route]
   return (
     <TenantLink
       className={cn(
@@ -78,11 +78,11 @@ function AppNavigatorLink({
 }
 
 type AppNavigatorProps = {
-  adminNavigatorBadges?: AdminNavigatorBadges
+  navigatorBadges?: NavigatorBadges
   personType: PersonType
 }
 
-function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
+function AppNavigator({ navigatorBadges, personType }: AppNavigatorProps) {
   const pathname = useTenantPathname()
   const [optimisticRoute, setOptimisticRoute] = useState<string | null>(null)
 
@@ -100,11 +100,11 @@ function AppNavigator({ adminNavigatorBadges, personType }: AppNavigatorProps) {
         const isSelected = optimisticRoute ? isPending : pathname.startsWith(baseRoute)
         return (
           <AppNavigatorLink
-            adminNavigatorBadges={adminNavigatorBadges}
             isPending={isPending}
             isSelected={isSelected}
             key={link.route}
             link={link}
+            navigatorBadges={navigatorBadges}
             onNavigate={setOptimisticRoute}
           />
         )

@@ -9,7 +9,7 @@ import React from "react"
 
 import { AppHeader } from "@/components/app/app-header"
 import { AppHeaderDropdown } from "@/components/app/app-header-dropdown"
-import { AdminNavigatorBadges, AppNavigator } from "@/components/app/app-navigator"
+import { AppNavigator, NavigatorBadges } from "@/components/app/app-navigator"
 import { BackLink } from "@/components/ui/back-link"
 import { Text } from "@/components/ui/text"
 import { getNumberOfAppliedFilters, itemsParsers } from "@/features/items/parsers"
@@ -18,7 +18,7 @@ import { Tenant } from "@/generated/prisma/browser"
 import { cn } from "@/utils/tailwind.utils"
 
 type AppScreenProps = React.PropsWithChildren<{
-  adminNavigatorBadges?: AdminNavigatorBadges
+  navigatorBadges?: NavigatorBadges
   personType: PersonType
   showPrices: boolean
   tenant?: Tenant
@@ -26,8 +26,8 @@ type AppScreenProps = React.PropsWithChildren<{
 }>
 
 function AppScreen({
-  adminNavigatorBadges,
   children,
+  navigatorBadges,
   personType,
   showPrices,
   tenant,
@@ -77,9 +77,7 @@ function AppScreen({
       >
         {children}
       </main>
-      {withNavigator && (
-        <AppNavigator adminNavigatorBadges={adminNavigatorBadges} personType={personType} />
-      )}
+      {withNavigator && <AppNavigator navigatorBadges={navigatorBadges} personType={personType} />}
     </>
   )
 }
