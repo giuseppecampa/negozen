@@ -8,7 +8,6 @@ import { Heading } from "@/components/ui/heading"
 import { Image } from "@/components/ui/image"
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
-import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
 import { ITEM_CARD_IMAGE_SIZES, ItemCardFooter } from "@/features/items/components/item-card"
 import { ItemDiscountBadge } from "@/features/items/components/item-discount-badge"
 import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
@@ -16,9 +15,10 @@ import { ItemPriceTag } from "@/features/items/components/item-price-tag"
 import { ItemShareButton } from "@/features/items/components/item-share-button"
 import { ItemWeightBadge } from "@/features/items/components/item-weight-badge"
 import { RelatedItems } from "@/features/items/components/related-items"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
 import { queryItem, queryRelatedItems } from "@/features/items/queries"
-import { queryTenantMember } from "@/features/tenants/queries"
 import { getItemPriceUnit } from "@/features/items/utils"
+import { queryTenantMember } from "@/features/tenants/queries"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
 import { formatAmount } from "@/utils/format.utils"
@@ -53,6 +53,7 @@ export default async function ({ params }: PageProps) {
     queryRelatedItems("category", item.category, item.id, RELATED_ITEMS_TAKE),
     queryRelatedItems("brand", item.brand, item.id, RELATED_ITEMS_TAKE),
   ])
+
   return (
     <PageShell className="items-center p-2" offset="header-footer">
       <div className="mx-auto flex w-4xl max-w-full flex-col gap-16 md:gap-24">
