@@ -28,11 +28,7 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { clientCartItemQuantitySchema } from "@/features/cart/schema"
 import { sanitizeCartItemQuantity } from "@/features/cart/utils"
 import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
-import {
-  formatItemQuantity,
-  getItemPriceUnit,
-  getItemQuantityConstraints,
-} from "@/features/items/utils"
+import { formatItemQuantity, getItemQuantityConstraints } from "@/features/items/utils"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
@@ -42,7 +38,9 @@ import { cn } from "@/utils/tailwind.utils"
 
 import { ItemDiscountBadge } from "./item-discount-badge"
 import { ItemExciseBadge } from "./item-excise-badge"
+import { ItemPackagingBadge } from "./item-packaging-badge"
 import { ItemPriceTag } from "./item-price-tag"
+import { ItemWeightPerPieceBadge } from "./item-weight-per-piece-badge"
 
 const ITEM_CARD_IMAGE_SIZES = {
   CART_ROW_THUMB: "112px",
@@ -323,7 +321,6 @@ function ItemCardFooter({ className, item, role }: ItemCardProps) {
 
 function ItemCard(props: ItemCardProps) {
   const { href = "", item, priority, sizes = ITEM_CARD_IMAGE_SIZES.DEFAULT, uploadedImage } = props
-  const t = useTranslations("features.items.ItemCard")
   const isLinkable = !!href
   return (
     <Card className="relative w-full gap-0 overflow-hidden p-0">
@@ -353,27 +350,16 @@ function ItemCard(props: ItemCardProps) {
           </CardTitle>
         </CardHeader>
         <CardContent className="mt-auto flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
-          {item.packagingSize > 1 && (
-            <Badge className="flex items-center justify-between self-end" variant="highlighted">
-              {t.rich("packagingHint", {
-                count: item.packagingSize,
-                priced: item.effectivePrice && !item.weightPerPiece ? "yes" : "no",
-                unit: (chunks) => <Text as="span">{chunks}</Text>,
-                unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
-              })}
-            </Badge>
-          )}
-          {!!item.weightPerPiece && item.weightPerPiece > 0 && (
-            <Badge className="flex items-center justify-between self-end" variant="highlighted">
-              {t.rich("weightPerPieceHint", {
-                priced: item.effectivePrice ? "yes" : "no",
-                unit: (chunks) => <Text as="span">{chunks}</Text>,
-                unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
-                weightPerPiece: formatAmount(item.weightPerPiece, 2),
-                wUnit: ITEM_QUANTITY_UNIT_CONFIG[getItemPriceUnit(item)].symbol,
-              })}
-            </Badge>
-          )}
+          <ItemPackagingBadge
+            className="flex items-center justify-between self-end"
+            item={item}
+            variant="highlighted"
+          />
+          <ItemWeightPerPieceBadge
+            className="flex items-center justify-between self-end"
+            item={item}
+            variant="highlighted"
+          />
           <ItemPriceTag
             discount={item.discount}
             effectivePrice={item.effectivePrice}
