@@ -108,6 +108,23 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
     })
   }
 
+  async function handleImageSelect(files: FileList | null) {
+    const file = files?.[0]
+    if (!file) {
+      toast.error(t("imageRequired"))
+      return
+    }
+    try {
+      const { height, width } = await getImageSize(file)
+      if (Math.max(width, height) > 1.3 * Math.min(width, height)) {
+        toast.info(t("imageNotSquareWarning"))
+      }
+      form.setValue("image", await resizeImageToWebp(file))
+    } catch {
+      toast.error(t("imageProcessingError"))
+    }
+  }
+
   function chipFor(key: AiField) {
     const suggested = aiSuggestionFields[key]
     if (!suggested) return null
@@ -294,22 +311,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 accept="image/*"
                 className="col-span-full"
                 id="image"
-                onFilesSelect={async (files) => {
-                  const file = files?.[0]
-                  if (!file) {
-                    toast.error(t("imageRequired"))
-                    return
-                  }
-                  try {
-                    const { height, width } = await getImageSize(file)
-                    if (Math.max(width, height) > 1.3 * Math.min(width, height)) {
-                      toast.info(t("imageNotSquareWarning"))
-                    }
-                    form.setValue("image", await resizeImageToWebp(file))
-                  } catch {
-                    toast.error(t("imageProcessingError"))
-                  }
-                }}
+                onFilesSelect={handleImageSelect}
                 title={t("imageDropTitle")}
               />
             </FieldGroup>
