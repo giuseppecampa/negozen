@@ -8,6 +8,7 @@ import { Heading } from "@/components/ui/heading"
 import { Image } from "@/components/ui/image"
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
+import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
 import { ITEM_CARD_IMAGE_SIZES, ItemCardFooter } from "@/features/items/components/item-card"
 import { ItemDiscountBadge } from "@/features/items/components/item-discount-badge"
 import { ItemExciseBadge } from "@/features/items/components/item-excise-badge"
@@ -17,8 +18,10 @@ import { ItemWeightBadge } from "@/features/items/components/item-weight-badge"
 import { RelatedItems } from "@/features/items/components/related-items"
 import { queryItem, queryRelatedItems } from "@/features/items/queries"
 import { queryTenantMember } from "@/features/tenants/queries"
+import { getItemPriceUnit } from "@/features/items/utils"
 import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
 import { PageProps } from "@/lib/types"
+import { formatAmount } from "@/utils/format.utils"
 
 const ParamsSchema = z.object({ id: z.string().default("") })
 
@@ -26,8 +29,9 @@ const RELATED_ITEMS_TAKE = 4
 
 export default async function ({ params }: PageProps) {
   const { id } = ParamsSchema.parse(await params)
-  const [t, item, tenantMember] = await Promise.all([
+  const [t, tCard, item, tenantMember] = await Promise.all([
     getTranslations("pages.AnonymousItem"),
+    getTranslations("features.items.ItemCard"),
     queryItem(id),
     queryTenantMember(),
   ])
@@ -75,6 +79,27 @@ export default async function ({ params }: PageProps) {
                 maxOrderWeight={item.maxOrderWeight}
                 minOrderWeight={item.minOrderWeight}
               />
+              {item.packagingSize > 1 && (
+                <Badge size="sm">
+                  {tCard.rich("packagingHint", {
+                    count: item.packagingSize,
+                    priced: item.effectivePrice && !item.weightPerPiece ? "yes" : "no",
+                    unit: (chunks) => <Text as="span">{chunks}</Text>,
+                    unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
+                  })}
+                </Badge>
+              )}
+              {!!item.weightPerPiece && item.weightPerPiece > 0 && (
+                <Badge size="sm">
+                  {tCard.rich("weightPerPieceHint", {
+                    priced: item.effectivePrice ? "yes" : "no",
+                    unit: (chunks) => <Text as="span">{chunks}</Text>,
+                    unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
+                    weightPerPiece: formatAmount(item.weightPerPiece, 2),
+                    wUnit: ITEM_QUANTITY_UNIT_CONFIG[getItemPriceUnit(item)].symbol,
+                  })}
+                </Badge>
+              )}
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemExciseBadge excise={item.excise} />
