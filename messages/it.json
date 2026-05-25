@@ -548,7 +548,8 @@
         "loginRequiredDescription": "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
         "loginRequiredTitle": "Accesso richiesto",
         "packagingHint": "{priced, select, yes {{count, plural, one {1 pezzo} other {# pezzi}} <unit>x {unitPrice}€/pz</unit>} other {contiene {count, plural, one {1 pezzo} other {# pezzi}}}}",
-        "unavailable": "Non disponibile"
+        "unavailable": "Non disponibile",
+        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pz <unit>x {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pz}}"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accetta",
@@ -588,6 +589,7 @@
         "quantityUnit": "Unità di vendita",
         "quantityUnitKG": "A peso (kg)",
         "quantityUnitPIECE": "A pezzi",
+        "weightPerPiece": "Peso per pezzo",
         "updateDescription": "Qui puoi aggiornare l’articolo selezionato.",
         "updateSubmit": "Aggiorna articolo",
         "updateTitle": "Aggiorna articolo",
@@ -691,6 +693,9 @@
           "precisionKG": "Massimo 1 cifra decimale",
           "precisionPIECE": "Quantità a pezzi: solo numeri interi",
           "required": "Digita la quantità"
+        },
+        "weightPerPiece": {
+          "pieceOnly": "Valido solo per articoli venduti a pezzi"
         }
       }
     }

@@ -49,6 +49,7 @@ function CartItemCard({ item }: { item: Item }) {
             quantity={quantity}
             quantityUnit={item.quantityUnit}
             vat={item.vat}
+            weightPerPiece={item.weightPerPiece}
           />
         </div>
       </div>

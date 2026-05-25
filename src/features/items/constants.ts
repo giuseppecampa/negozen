@@ -6,6 +6,7 @@ export const ITEM_ATTRIBUTE_KEYS = [
   "minOrderWeight",
   "packagingSize",
   "vat",
+  "weightPerPiece",
 ] as const
 
 export type ItemAttributeKey = (typeof ITEM_ATTRIBUTE_KEYS)[number]
@@ -16,6 +17,7 @@ export const ITEM_ATTRIBUTE_DEFAULT_VALUES: Record<ItemAttributeKey, null | numb
   minOrderWeight: null,
   packagingSize: 1,
   vat: null,
+  weightPerPiece: null,
 }
 
 export type ItemQuantityUnitConfig = {

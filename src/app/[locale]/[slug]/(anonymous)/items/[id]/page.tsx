@@ -98,6 +98,7 @@ export default async function ({ params }: PageProps) {
               quantityUnit={item.quantityUnit}
               size="lg"
               vat={item.vat}
+              weightPerPiece={item.weightPerPiece}
             />
             <ItemCardFooter item={item} role={TenantMemberRole.CUSTOMER} />
           </div>

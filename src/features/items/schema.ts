@@ -117,9 +117,18 @@ export const createItemSchema = z
         .optional()
         .transform((v) => v ?? null)
     ),
+    weightPerPiece: z.preprocess(
+      znum,
+      z.coerce
+        .number()
+        .gt(0, "zod.invalid.weight")
+        .multipleOf(0.001, "zod.invalid.decimal")
+        .optional()
+        .transform((v) => v ?? null)
+    ),
   })
   .check((ctx) => {
-    const { maxOrderWeight, minOrderWeight } = ctx.value
+    const { maxOrderWeight, minOrderWeight, quantityUnit, weightPerPiece } = ctx.value
     if (minOrderWeight !== null && maxOrderWeight !== null && maxOrderWeight <= minOrderWeight) {
       ctx.issues.push({
         code: "custom",
@@ -132,6 +141,14 @@ export const createItemSchema = z
         input: minOrderWeight,
         message: "features.items.schema.minOrderWeight.aboveMax",
         path: ["minOrderWeight"],
+      })
+    }
+    if (weightPerPiece !== null && quantityUnit !== ItemQuantityUnit.PIECE) {
+      ctx.issues.push({
+        code: "custom",
+        input: weightPerPiece,
+        message: "features.items.schema.weightPerPiece.pieceOnly",
+        path: ["weightPerPiece"],
       })
     }
   })
@@ -159,12 +176,14 @@ export const itemAdapter = {
       price: safeField(shape.price, values.price, null),
       quantityUnit: safeField(shape.quantityUnit, values.quantityUnit, ItemQuantityUnit.PIECE),
       vat: safeField(shape.vat, values.vat, null),
+      weightPerPiece: safeField(shape.weightPerPiece, values.weightPerPiece, null),
     }
     return {
       ...parsedValues,
       effectivePrice: computeEffectivePrice(parsedValues.price, parsedValues.discount),
     }
   },
+  // eslint-disable-next-line complexity
   toForm: (item: Item): UpdateItemInput => ({
     available: item.available,
     brand: item.brand,
@@ -180,5 +199,6 @@ export const itemAdapter = {
     price: item.price?.toString() ?? "",
     quantityUnit: item.quantityUnit,
     vat: item.vat?.toString() ?? "",
+    weightPerPiece: item.weightPerPiece?.toString() ?? "",
   }),
 }

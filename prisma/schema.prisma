@@ -163,6 +163,7 @@ model Item {
   discount       Float?
   effectivePrice Float?
   quantityUnit   ItemQuantityUnit @default(PIECE)
+  weightPerPiece Float?
   category       String      @default("uncategorized")
   brand          String      @default("unbranded")
   available      Boolean     @default(true)
@@ -244,6 +245,7 @@ model OrderItem {
   packagingSize Int     @default(1)
   unitPrice     Float
   quantityUnit  ItemQuantityUnit @default(PIECE)
+  weightPerPiece Float?
   quantity      Float
   subtotal      Float
   vat           Float?

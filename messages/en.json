@@ -548,7 +548,8 @@
         "loginRequiredDescription": "To add items to the cart, sign in with your phone number.",
         "loginRequiredTitle": "Sign in required",
         "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>x {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
-        "unavailable": "Not available"
+        "unavailable": "Not available",
+        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pc <unit>x {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pc}}"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accept",
@@ -588,6 +589,7 @@
         "quantityUnit": "Sold by",
         "quantityUnitKG": "Weight (kg)",
         "quantityUnitPIECE": "Piece",
+        "weightPerPiece": "Weight per piece",
         "updateDescription": "Here you can update the selected item.",
         "updateSubmit": "Update item",
         "updateTitle": "Update item",
@@ -691,6 +693,9 @@
           "precisionKG": "At most 1 decimal place",
           "precisionPIECE": "Pieces quantity: integers only",
           "required": "Enter the quantity"
+        },
+        "weightPerPiece": {
+          "pieceOnly": "Only valid for items sold by piece"
         }
       }
     }

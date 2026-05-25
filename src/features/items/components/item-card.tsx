@@ -28,7 +28,11 @@ import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { clientCartItemQuantitySchema } from "@/features/cart/schema"
 import { sanitizeCartItemQuantity } from "@/features/cart/utils"
 import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
-import { formatItemQuantity, getItemQuantityConstraints } from "@/features/items/utils"
+import {
+  formatItemQuantity,
+  getItemPriceUnit,
+  getItemQuantityConstraints,
+} from "@/features/items/utils"
 import { Item, TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink, useTenantRouter } from "@/i18n/tenant-navigation"
 import { CartContextProviderValue, useCartProviderOptional } from "@/providers/cart.provider"
@@ -353,9 +357,20 @@ function ItemCard(props: ItemCardProps) {
             <Badge className="flex items-center justify-between self-end" variant="highlighted">
               {t.rich("packagingHint", {
                 count: item.packagingSize,
+                priced: item.effectivePrice && !item.weightPerPiece ? "yes" : "no",
+                unit: (chunks) => <Text as="span">{chunks}</Text>,
+                unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
+              })}
+            </Badge>
+          )}
+          {!!item.weightPerPiece && item.weightPerPiece > 0 && (
+            <Badge className="flex items-center justify-between self-end" variant="highlighted">
+              {t.rich("weightPerPieceHint", {
                 priced: item.effectivePrice ? "yes" : "no",
                 unit: (chunks) => <Text as="span">{chunks}</Text>,
                 unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
+                weightPerPiece: formatAmount(item.weightPerPiece, 2),
+                wUnit: ITEM_QUANTITY_UNIT_CONFIG[getItemPriceUnit(item)].symbol,
               })}
             </Badge>
           )}
@@ -366,6 +381,7 @@ function ItemCard(props: ItemCardProps) {
             price={item.price}
             quantityUnit={item.quantityUnit}
             vat={item.vat}
+            weightPerPiece={item.weightPerPiece}
           />
         </CardContent>
       </TenantLink>

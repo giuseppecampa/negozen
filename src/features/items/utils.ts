@@ -18,6 +18,13 @@ export function isItemAttributeEnabled(enabledAttributes: string[], key: ItemAtt
   return enabledAttributes.includes(key)
 }
 
+export function getItemPriceUnit(
+  item: Pick<Item, "quantityUnit" | "weightPerPiece">
+): ItemQuantityUnit {
+  if (item.weightPerPiece && item.weightPerPiece > 0) return ItemQuantityUnit.KG
+  return item.quantityUnit
+}
+
 export function getItemQuantityConstraints(
   item: Pick<Item, "quantityUnit" | "minOrderWeight" | "maxOrderWeight">
 ) {
@@ -61,10 +68,11 @@ export function applyQuantityUnitConstraints<
     minOrderWeight?: null | number
     packagingSize?: number
     quantityUnit?: ItemQuantityUnit
+    weightPerPiece?: null | number
   },
 >(data: T): T {
   const cfg = ITEM_QUANTITY_UNIT_CONFIG[data.quantityUnit ?? ItemQuantityUnit.PIECE]
-  if (cfg.inputMode === "decimal") return { ...data, packagingSize: 1 }
+  if (cfg.inputMode === "decimal") return { ...data, packagingSize: 1, weightPerPiece: null }
   return { ...data, maxOrderWeight: null, minOrderWeight: null }
 }
 
@@ -88,7 +96,13 @@ export function stripDisabledItemAttributes<T extends Partial<Record<ItemAttribu
 }
 
 export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
-  const price = input.price ?? 0
+  const weightPerPiece =
+    input.quantityUnit === ItemQuantityUnit.PIECE &&
+    input.weightPerPiece &&
+    input.weightPerPiece > 0
+      ? input.weightPerPiece
+      : 1
+  const price = (input.price ?? 0) * weightPerPiece
   const discount = input.discount ?? null
   const excise = input.excise ?? null
   const vat = input.vat ?? null

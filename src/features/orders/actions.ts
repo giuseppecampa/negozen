@@ -54,6 +54,7 @@ export async function createOrderFromCart() {
       quantity: cartItem.quantity,
       quantityUnit: cartItem.item.quantityUnit,
       vat: cartItem.item.vat,
+      weightPerPiece: cartItem.item.weightPerPiece,
     }),
     cartItem,
   }))
@@ -78,6 +79,7 @@ export async function createOrderFromCart() {
               subtotal: breakdown.finalPrice,
               unitPrice: breakdown.packageEffectivePrice,
               vat: cartItem.item.vat,
+              weightPerPiece: cartItem.item.weightPerPiece,
             })),
           },
           tenantId: tenant.id,
@@ -97,6 +99,7 @@ export async function createOrderFromCart() {
               subtotal: true,
               unitPrice: true,
               vat: true,
+              weightPerPiece: true,
             },
           },
         },

@@ -170,6 +170,7 @@ function OrderAdminCard({ order }: { order: Order }) {
                         quantity={line.quantity}
                         quantityUnit={line.quantityUnit}
                         vat={line.vat}
+                        weightPerPiece={line.weightPerPiece}
                       />
                     </div>
                   </div>

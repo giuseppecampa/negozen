@@ -31,7 +31,7 @@ import {
   UpdateItemInput,
   UpdateItemOutput,
 } from "@/features/items/schema"
-import { isItemAttributeEnabled } from "@/features/items/utils"
+import { getItemPriceUnit, isItemAttributeEnabled } from "@/features/items/utils"
 import { ItemQuantityUnit } from "@/generated/prisma/browser"
 import useIsFormDirty from "@/hooks/use-is-form-dirty"
 import { TenantBackLink } from "@/i18n/tenant-navigation"
@@ -78,6 +78,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
   const currentValues = useWatch({ control: form.control })
   const isDirty = useIsFormDirty(form)
   const [aiSuggestionFields, setAiSuggestionFields] = useState<Partial<Record<AiField, string>>>({})
+  const quantityUnit = currentValues.quantityUnit ?? ItemQuantityUnit.PIECE
 
   useEffect(() => {
     if (isSubmitted) form.trigger(["minOrderWeight", "maxOrderWeight"])
@@ -187,10 +188,28 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
                 className="md:col-span-10 xl:col-span-6"
                 control={form.control}
-                label={t(`pricePer${currentValues.quantityUnit}`)}
+                label={t(
+                  `pricePer${getItemPriceUnit({
+                    quantityUnit,
+                    weightPerPiece: Number(currentValues.weightPerPiece) || null,
+                  })}`
+                )}
                 name="price"
                 type="number"
               />
+              {currentValues.quantityUnit === ItemQuantityUnit.PIECE &&
+                isItemAttributeEnabled(enabledAttributes, "weightPerPiece") && (
+                  <FormInputText
+                    addons={[
+                      { align: "inline-end", children: <InputGroupText>kg/pz</InputGroupText> },
+                    ]}
+                    className="md:col-span-10 xl:col-span-6"
+                    control={form.control}
+                    label={t("weightPerPiece")}
+                    name="weightPerPiece"
+                    type="number"
+                  />
+                )}
               {isItemAttributeEnabled(enabledAttributes, "excise") && (
                 <FormInputText
                   addons={[{ align: "inline-start", children: <InputGroupText>€</InputGroupText> }]}
@@ -219,8 +238,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                   type="number"
                 />
               )}
-              {ITEM_QUANTITY_UNIT_CONFIG[currentValues.quantityUnit ?? ItemQuantityUnit.PIECE]
-                .inputMode === "decimal" ? (
+              {ITEM_QUANTITY_UNIT_CONFIG[quantityUnit].inputMode === "decimal" ? (
                 <>
                   {isItemAttributeEnabled(enabledAttributes, "minOrderWeight") && (
                     <FormInputText

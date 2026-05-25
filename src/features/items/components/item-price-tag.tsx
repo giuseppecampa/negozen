@@ -13,6 +13,7 @@ type ItemPriceTagProps = {
   quantityUnit: ItemQuantityUnit
   size?: "lg" | "sm"
   vat: null | number
+  weightPerPiece: null | number
 }
 
 function ItemPriceTag({
@@ -24,12 +25,15 @@ function ItemPriceTag({
   quantityUnit,
   size = "sm",
   vat,
+  weightPerPiece,
 }: ItemPriceTagProps) {
   if (price && effectivePrice) {
     const cfg = ITEM_QUANTITY_UNIT_CONFIG[quantityUnit]
-    const packagePrice = price * packagingSize
-    const packageEffectivePrice = effectivePrice * packagingSize
-    const unitSuffix = cfg.symbol ? ` /${cfg.symbol}` : ""
+    const pieceWeight = weightPerPiece && weightPerPiece > 0 ? weightPerPiece : 1
+    const packagePrice = price * pieceWeight * packagingSize
+    const packageEffectivePrice = effectivePrice * pieceWeight * packagingSize
+    const hasPieceWeight = pieceWeight !== 1
+    const unitSuffix = !hasPieceWeight && cfg.symbol ? ` /${cfg.symbol}` : ""
     const textVariants = {
       lg: { effectivePrice: "lead", oldPrice: "lead", vat: "helper" },
       sm: { effectivePrice: "body", oldPrice: "helper", vat: "info" },

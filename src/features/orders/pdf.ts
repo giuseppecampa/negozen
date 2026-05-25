@@ -34,6 +34,7 @@ export type OrderForPdf = {
     subtotal: number
     unitPrice: number
     vat: null | number
+    weightPerPiece: null | number
   }[]
   status: OrderStatus
   total: number
@@ -146,6 +147,7 @@ export function renderOrderPdf({
       quantity: line.quantity,
       quantityUnit: line.quantityUnit,
       vat: line.vat,
+      weightPerPiece: line.weightPerPiece,
     })
     const qtyLabel = formatItemQuantity(line.quantity, line.quantityUnit)
     body.push([`${qtyLabel} × ${line.itemName}`, formatCurrency(line.subtotal)])

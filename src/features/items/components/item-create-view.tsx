@@ -41,6 +41,7 @@ function ItemCreateView({ brands, categories, isPlatformOwner }: ItemCreateViewP
       name: "",
       price: "",
       quantityUnit: ItemQuantityUnit.PIECE,
+      weightPerPiece: "",
       ...Object.fromEntries(
         ITEM_ATTRIBUTE_KEYS.map((key) => [
           key,

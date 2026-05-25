@@ -112,6 +112,7 @@ function OrderCustomerCard({ customerName, defaultOpen, order }: OrderCustomerCa
                         quantity={line.quantity}
                         quantityUnit={line.quantityUnit}
                         vat={line.vat}
+                        weightPerPiece={line.weightPerPiece}
                       />
                     </div>
                   </div>

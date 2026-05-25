@@ -37,6 +37,7 @@ export type LineBreakdownInput = {
   quantity: number
   quantityUnit: ItemQuantityUnit
   vat: null | number
+  weightPerPiece: null | number
 }
 
 export type PaginatedItems = {

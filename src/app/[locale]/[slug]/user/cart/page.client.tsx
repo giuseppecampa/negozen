@@ -49,6 +49,7 @@ export default function ({ isPendingApproval, isTenantMember, items }: Props) {
             quantity: quantityById.get(item.id) ?? 0,
             quantityUnit: item.quantityUnit,
             vat: item.vat,
+            weightPerPiece: item.weightPerPiece,
           }).finalPrice
         : acc,
     0
