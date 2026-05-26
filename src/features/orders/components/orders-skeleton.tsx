@@ -11,27 +11,28 @@ function OrderCardSkeleton({ variant }: { variant: "admin" | "customer" }) {
         </div>
         {variant === "admin" && (
           <div className="flex w-full items-center gap-3">
-            <Skeleton className="size-10 shrink-0 rounded-full" />
-            <Skeleton className="h-5 max-w-[220px] flex-1" />
+            <Skeleton className="size-11 shrink-0 rounded-full sm:size-9" />
+            <Skeleton className="size-11 shrink-0 rounded-full sm:size-9" />
+            <Skeleton className="h-5 max-w-[180px] flex-1" />
           </div>
         )}
       </CardHeader>
       <CardContent className="flex flex-col gap-2 px-3">
-        <Skeleton className="h-8 w-36 self-end" />
-        <div className="flex flex-col gap-2 pt-1">
-          <Skeleton className="h-12 w-full rounded-md" />
-          <Skeleton className="h-12 w-full rounded-md" />
+        <div className="flex items-center justify-between gap-2">
+          <Skeleton className="h-11 w-36 rounded-md sm:h-8" />
+          <Skeleton className="h-11 w-32 rounded-md sm:h-8" />
         </div>
+        <div className="border-t" />
         <Skeleton className="h-4 w-28 self-end py-2" />
       </CardContent>
       <CardFooter className="mt-auto justify-end px-3">
         {variant === "admin" ? (
           <div className="flex w-full grow justify-between gap-2">
-            <Skeleton className="h-9 flex-1 rounded-md" />
-            <Skeleton className="h-9 flex-1 rounded-md" />
+            <Skeleton className="h-11 flex-1 rounded-md sm:h-8" />
+            <Skeleton className="h-11 flex-1 rounded-md sm:h-8" />
           </div>
         ) : (
-          <Skeleton className="h-9 w-36 rounded-md sm:ml-auto" />
+          <Skeleton className="h-11 w-36 rounded-md sm:ml-auto sm:h-8" />
         )}
       </CardFooter>
     </Card>
