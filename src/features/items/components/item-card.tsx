@@ -1,7 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2, Minus, Pencil, Plus, Trash, X } from "lucide-react"
+import { CircleMinus, Minus, Pencil, Plus, Trash, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
@@ -148,7 +148,6 @@ function QuantityDialog({
 
 type CartQuantityControlsProps = {
   cart: CartContextProviderValue
-  isPending: boolean
   item: ItemCardProps["item"]
   quantity: number
 }
@@ -238,17 +237,14 @@ function CartQuantityControls({ cart, item, quantity }: CartQuantityControlsProp
   )
 }
 
-function UnavailableBadge({ isPending }: { isPending: boolean }) {
+function UnavailableBadge() {
   const t = useTranslations("features.items.ItemCard")
   return (
-    <Badge className="grow self-stretch rounded-lg" size="md" variant="outline">
-      {isPending ? (
-        <Loader2 className="size-5 animate-spin" />
-      ) : (
-        <Text className="text-sm leading-none" tone="muted">
-          {t("unavailable")}
-        </Text>
-      )}
+    <Badge className="grow gap-1.5 self-stretch rounded-lg" size="md" variant="outline">
+      <CircleMinus className="text-muted-foreground" />
+      <Text className="text-sm leading-none" tone="muted">
+        {t("unavailable")}
+      </Text>
     </Badge>
   )
 }
@@ -305,16 +301,11 @@ type ItemCardProps = {
 function ItemCardFooter({ className, item, role }: ItemCardProps) {
   const cart = useCartProviderOptional()
   const quantity = cart?.items.find((i) => i.itemId === item.id)?.quantity ?? 0
-  const isPending = !!cart?.pendingItemIds.has(item.id)
-  const slotProps = { cart, isPending, item, quantity }
+  const slotProps = { cart, item, quantity }
   return (
     <CardFooter className={cn("justify-between gap-1.5 p-1.5 lg:p-2", className)}>
       <CartQuantityControls {...slotProps} />
-      {item.available ? (
-        <AddToCartButton {...slotProps} role={role} />
-      ) : (
-        <UnavailableBadge isPending={isPending} />
-      )}
+      {item.available ? <AddToCartButton {...slotProps} role={role} /> : <UnavailableBadge />}
     </CardFooter>
   )
 }
@@ -360,6 +351,7 @@ function ItemCard(props: ItemCardProps) {
             item={item}
             variant="highlighted"
           />
+          <ItemExciseBadge excise={item.excise} />
           <ItemPriceTag
             discount={item.discount}
             effectivePrice={item.effectivePrice}
@@ -371,7 +363,6 @@ function ItemCard(props: ItemCardProps) {
           />
         </CardContent>
       </TenantLink>
-      <ItemExciseBadge className="mx-1.5 lg:mx-2" excise={item.excise} />
       <ItemCardFooter {...props} />
     </Card>
   )
