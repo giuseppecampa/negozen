@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { Text } from "@/components/ui/text"
 import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
 import { ItemQuantityUnit } from "@/generated/prisma/browser"
@@ -35,21 +36,24 @@ function ItemPriceTag({
     const hasPieceWeight = pieceWeight !== 1
     const unitSuffix = !hasPieceWeight && cfg.symbol ? ` /${cfg.symbol}` : ""
     const textVariants = {
-      lg: { effectivePrice: "lead", oldPrice: "lead", vat: "helper" },
-      sm: { effectivePrice: "body", oldPrice: "helper", vat: "info" },
+      lg: { effectivePrice: "lead", oldPrice: "helper", vat: "helper" },
+      sm: { effectivePrice: "body", oldPrice: "info", vat: "info" },
     } as const
     const textVariant = textVariants[size]
     return (
-      <div className={cn("flex items-baseline justify-between gap-2", className)}>
-        <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
-          {discount ? `${formatCurrency(packagePrice)}${unitSuffix}` : ""}
-        </Text>
-        <div
-          className={cn("flex flex-col items-end", {
-            "gap-1.5": size === "sm",
-            "gap-2.5": size === "lg",
-          })}
-        >
+      <div
+        className={cn(
+          "flex flex-col items-stretch",
+          { "gap-0.5": size === "sm", "gap-1": size === "lg" },
+          className
+        )}
+      >
+        {!!discount && (
+          <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
+            {`${formatCurrency(packagePrice)}${unitSuffix}`}
+          </Text>
+        )}
+        <div className="flex items-center justify-between gap-2">
           <Text
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
@@ -57,13 +61,10 @@ function ItemPriceTag({
             {`${formatCurrency(packageEffectivePrice)}${unitSuffix}`}
           </Text>
           {!!vat && (
-            <Text
-              className="text-highlighted leading-none font-medium"
-              tone="muted"
-              variant={textVariant.vat}
-            >
-              {`+${formatAmount(vat, 0)}% iva`}
-            </Text>
+            <Badge
+              size={size === "lg" ? "sm" : "default"}
+              variant="warning"
+            >{`+${formatAmount(vat, 0)}% iva`}</Badge>
           )}
         </div>
       </div>

@@ -341,17 +341,9 @@ function ItemCard(props: ItemCardProps) {
           </CardTitle>
         </CardHeader>
         <CardContent className="mt-auto flex flex-col gap-4 p-1.5 lg:gap-5 lg:p-2">
-          <ItemPackagingBadge
-            className="flex items-center justify-between self-end"
-            item={item}
-            variant="highlighted"
-          />
-          <ItemWeightPerPieceBadge
-            className="flex items-center justify-between self-end"
-            item={item}
-            variant="highlighted"
-          />
           <ItemExciseBadge excise={item.excise} />
+          <ItemPackagingBadge className="w-full" item={item} variant="highlighted" />
+          <ItemWeightPerPieceBadge className="w-full" item={item} variant="highlighted" />
           <ItemPriceTag
             discount={item.discount}
             effectivePrice={item.effectivePrice}
