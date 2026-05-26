@@ -39,7 +39,7 @@ function ItemWeightBadge({ className, maxOrderWeight, minOrderWeight }: ItemWeig
         : t("max", { amount: formatAmount(maxOrderWeight, 2) })
 
   return (
-    <Badge className={cn("gap-1", className)} size="sm">
+    <Badge className={cn("gap-1", className)} size="sm" variant="highlighted">
       <Weight className="shrink-0" />
       {label}
     </Badge>

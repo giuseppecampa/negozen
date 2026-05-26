@@ -128,7 +128,10 @@ export const createItemSchema = z
     ),
   })
   .check((ctx) => {
-    const { maxOrderWeight, minOrderWeight, quantityUnit, weightPerPiece } = ctx.value
+    const { maxOrderWeight, minOrderWeight } = ctx.value
+    if (ctx.value.quantityUnit !== ItemQuantityUnit.PIECE) {
+      ctx.value.weightPerPiece = null
+    }
     if (minOrderWeight !== null && maxOrderWeight !== null && maxOrderWeight <= minOrderWeight) {
       ctx.issues.push({
         code: "custom",
@@ -141,14 +144,6 @@ export const createItemSchema = z
         input: minOrderWeight,
         message: "features.items.schema.minOrderWeight.aboveMax",
         path: ["minOrderWeight"],
-      })
-    }
-    if (weightPerPiece !== null && quantityUnit !== ItemQuantityUnit.PIECE) {
-      ctx.issues.push({
-        code: "custom",
-        input: weightPerPiece,
-        message: "features.items.schema.weightPerPiece.pieceOnly",
-        path: ["weightPerPiece"],
       })
     }
   })
