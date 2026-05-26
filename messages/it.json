@@ -547,9 +547,9 @@
         "loginRequiredConfirm": "Accedi",
         "loginRequiredDescription": "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
         "loginRequiredTitle": "Accesso richiesto",
-        "packagingHint": "{priced, select, yes {{count}pz <unit>x {unitPrice}€/pz</unit>} other {contiene {count} pz}}",
+        "packagingHint": "{priced, select, yes {{count}pz <unit>× {unitPrice}€/pz</unit>} other {contiene {count} pz}}",
         "unavailable": "Non disponibile",
-        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pz <unit>x {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pz}}"
+        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pz <unit>× {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pz}}"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accetta",

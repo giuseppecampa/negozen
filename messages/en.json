@@ -547,9 +547,9 @@
         "loginRequiredConfirm": "Sign in",
         "loginRequiredDescription": "To add items to the cart, sign in with your phone number.",
         "loginRequiredTitle": "Sign in required",
-        "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>x {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
+        "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>× {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
         "unavailable": "Not available",
-        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pc <unit>x {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pc}}"
+        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pc <unit>× {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pc}}"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accept",
