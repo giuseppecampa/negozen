@@ -78,8 +78,8 @@ export default async function ({ params }: PageProps) {
                 maxOrderWeight={item.maxOrderWeight}
                 minOrderWeight={item.minOrderWeight}
               />
-              <ItemPackagingBadge item={item} size="sm" />
-              <ItemWeightPerPieceBadge item={item} size="sm" />
+              <ItemPackagingBadge item={item} size="sm" variant="highlighted" />
+              <ItemWeightPerPieceBadge item={item} size="sm" variant="highlighted" />
             </div>
             {item.description && <Text tone="muted">{item.description}</Text>}
             <ItemExciseBadge excise={item.excise} />

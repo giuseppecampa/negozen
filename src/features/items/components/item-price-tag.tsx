@@ -63,7 +63,7 @@ function ItemPriceTag({
           {!!vat && (
             <Badge
               size={size === "lg" ? "sm" : "default"}
-              variant="warning"
+              variant="secondary"
             >{`+${formatAmount(vat, 0)}% iva`}</Badge>
           )}
         </div>
