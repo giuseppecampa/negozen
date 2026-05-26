@@ -8,25 +8,24 @@ type ItemDiscountBadgeProps = {
 }
 
 function ItemDiscountBadge({ className, discount, size = "sm" }: ItemDiscountBadgeProps) {
-  if (discount) {
-    return (
-      <div
-        className={cn(
-          "bg-badge absolute top-0 right-0",
-          { "p-1": size === "sm", "p-2": size === "lg" },
-          className
-        )}
+  if (!discount) return null
+  return (
+    <div
+      className={cn(
+        "bg-badge text-badge-foreground absolute top-1 right-1 flex items-center gap-1 rounded-full shadow-md",
+        size === "lg" ? "px-3 py-1.5" : "px-2 py-1",
+        className
+      )}
+    >
+      <Text
+        as="span"
+        className="leading-none font-semibold tracking-wide"
+        variant={size === "lg" ? "body" : "helper"}
       >
-        <Text
-          className="text-badge-foreground leading-none font-medium"
-          variant={size === "lg" ? "lead" : "body"}
-        >
-          {`-${discount}%`}
-        </Text>
-      </div>
-    )
-  }
-  return null
+        {`-${discount}%`}
+      </Text>
+    </div>
+  )
 }
 
 export { ItemDiscountBadge }
