@@ -96,13 +96,13 @@ export function stripDisabledItemAttributes<T extends Partial<Record<ItemAttribu
 }
 
 export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
-  const weightPerPiece =
+  const hasPieceWeight =
     input.quantityUnit === ItemQuantityUnit.PIECE &&
-    input.weightPerPiece &&
+    !!input.weightPerPiece &&
     input.weightPerPiece > 0
-      ? input.weightPerPiece
-      : 1
-  const price = (input.price ?? 0) * weightPerPiece
+  const weightPerPiece = hasPieceWeight ? (input.weightPerPiece as number) : 1
+  const unitPrice = input.price ?? 0
+  const price = unitPrice * weightPerPiece
   const discount = input.discount ?? null
   const excise = input.excise ?? null
   const vat = input.vat ?? null
@@ -132,6 +132,7 @@ export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
     finalPrice,
     hasDiscount: !!discount,
     hasExcise: !!excise && excise > 0,
+    hasPieceWeight,
     hasVat: !!vat && vat > 0,
     packageBasePrice,
     packageEffectivePrice,
@@ -142,7 +143,9 @@ export function computeLineBreakdown(input: LineBreakdownInput): LineBreakdown {
     price,
     quantity,
     quantityUnit,
+    unitPrice,
     vat,
     vatAmount,
+    weightPerPiece,
   }
 }

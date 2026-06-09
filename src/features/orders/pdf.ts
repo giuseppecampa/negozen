@@ -50,7 +50,12 @@ export type RenderOrderPdfParams = {
 function buildBreakdownChain(b: LineBreakdown, t: Translator): string {
   const showPackaging = b.packagingSize > 1
   const showEffective = b.hasDiscount || b.hasExcise || showPackaging
-  const segments = [formatCurrency(b.price)]
+  const segments = b.hasPieceWeight
+    ? [
+        `${formatCurrency(b.unitPrice)} (${t("pricePerKG")})`,
+        `× ${t("weightPerPiece", { weight: formatAmount(b.weightPerPiece, 2) })} = ${formatCurrency(b.price)}`,
+      ]
+    : [formatCurrency(b.price)]
 
   if (showPackaging) {
     segments.push(
@@ -126,8 +131,9 @@ export function renderOrderPdf({
 
   const breakdownPad = { bottom: 2, left: 7, right: 3, top: 2 }
   const breakdownWidth = pageWidth - margin * 2 - breakdownPad.left - breakdownPad.right
+  const breakdownFontSize = 9
   doc.setFont("helvetica", "normal")
-  doc.setFontSize(8)
+  doc.setFontSize(breakdownFontSize)
 
   for (const line of order.items) {
     const breakdown = computeLineBreakdown({
@@ -196,7 +202,7 @@ export function renderOrderPdf({
         data.cell.styles.halign = "right"
       }
       if (data.section === "body" && breakdownRowIndices.has(data.row.index)) {
-        data.cell.styles.fontSize = 9
+        data.cell.styles.fontSize = breakdownFontSize
         data.cell.styles.textColor = COLORS.muted
         data.cell.styles.fillColor = [255, 255, 255]
         data.cell.styles.cellPadding = breakdownPad

@@ -63,12 +63,29 @@ function ItemPriceBreakdown({ className, ...input }: { className?: string } & Li
         className
       )}
     >
-      <ItemPriceBreakdownRow
-        label={t(`pricePer${b.quantityUnit}`)}
-        sign=""
-        tone="muted"
-        value={formatCurrency(b.price)}
-      />
+      {b.hasPieceWeight ? (
+        <>
+          <ItemPriceBreakdownRow
+            label={t("pricePerKG")}
+            sign=""
+            tone="muted"
+            value={formatCurrency(b.unitPrice)}
+          />
+          <ItemPriceBreakdownRow
+            label={t("weightPerPiece", { weight: formatAmount(b.weightPerPiece, 2) })}
+            sign="×"
+            tone="muted"
+            value={formatCurrency(b.price)}
+          />
+        </>
+      ) : (
+        <ItemPriceBreakdownRow
+          label={t(`pricePer${b.quantityUnit}`)}
+          sign=""
+          tone="muted"
+          value={formatCurrency(b.price)}
+        />
+      )}
       {showPackaging && (
         <ItemPriceBreakdownRow
           label={t("packaging", { size: b.packagingSize })}

@@ -171,7 +171,7 @@
       "subject": "New order from {customerName} · {tenantName}",
       "title": "New order",
       "intro": "{customerName} created a new order on {tenantName}.",
-      "pdfTitle": "Order from {customerName} on {orderDate}",
+      "pdfTitle": "Order from {customerName} – {orderDate}",
       "statusLabel": "Order status",
       "colItem": "Item",
       "colQuantity": "Qty",
@@ -549,7 +549,7 @@
         "loginRequiredTitle": "Sign in required",
         "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>× {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
         "unavailable": "Not available",
-        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pc <unit>× {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pc}}"
+        "weightPerPieceHint": "{weightPerPiece} {wUnit}/pc"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accept",
@@ -610,11 +610,12 @@
         "excise": "Excise",
         "packaging": "Pack × {size}",
         "preTaxUnit": "Pre-tax",
-        "pricePerKG": "Price per kg",
-        "pricePerPIECE": "Price",
+        "pricePerKG": "Price/kg",
+        "pricePerPIECE": "Price/pc",
         "quantity": "Qty × {quantity}",
         "total": "Total",
-        "vat": "VAT {percent}%"
+        "vat": "VAT {percent}%",
+        "weightPerPiece": "{weight} kg/pc"
       },
       "ItemShareButton": {
         "copyLink": "Copy link"

@@ -171,7 +171,7 @@
       "subject": "Nuovo ordine da {customerName} · {tenantName}",
       "title": "Nuovo ordine",
       "intro": "{customerName} ha creato un nuovo ordine su {tenantName}.",
-      "pdfTitle": "Ordine di {customerName} del {orderDate}",
+      "pdfTitle": "Ordine di {customerName} – {orderDate}",
       "statusLabel": "Stato ordine",
       "colItem": "Articolo",
       "colQuantity": "Q.tà",
@@ -549,7 +549,7 @@
         "loginRequiredTitle": "Accesso richiesto",
         "packagingHint": "{priced, select, yes {{count}pz <unit>× {unitPrice}€/pz</unit>} other {contiene {count} pz}}",
         "unavailable": "Non disponibile",
-        "weightPerPieceHint": "{priced, select, yes {{weightPerPiece}{wUnit}/pz <unit>× {unitPrice}€/{wUnit}</unit>} other {{weightPerPiece}{wUnit}/pz}}"
+        "weightPerPieceHint": "{weightPerPiece} {wUnit}/pz"
       },
       "ItemAiSuggestionChip": {
         "accept": "Accetta",
@@ -610,11 +610,12 @@
         "excise": "Accisa",
         "packaging": "Confezione × {size}",
         "preTaxUnit": "Imponibile",
-        "pricePerKG": "Prezzo al kg",
-        "pricePerPIECE": "Prezzo",
+        "pricePerKG": "Prezzo/kg",
+        "pricePerPIECE": "Prezzo/pz",
         "quantity": "Quantità × {quantity}",
         "total": "Totale",
-        "vat": "IVA {percent}%"
+        "vat": "IVA {percent}%",
+        "weightPerPiece": "{weight} kg/pz"
       },
       "ItemShareButton": {
         "copyLink": "Copia link"

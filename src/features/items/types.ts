@@ -15,6 +15,7 @@ export type LineBreakdown = {
   finalPrice: number
   hasDiscount: boolean
   hasExcise: boolean
+  hasPieceWeight: boolean
   hasVat: boolean
   packageBasePrice: number
   packageEffectivePrice: number
@@ -25,8 +26,10 @@ export type LineBreakdown = {
   price: number
   quantity: number
   quantityUnit: ItemQuantityUnit
+  unitPrice: number
   vat: null | number
   vatAmount: number
+  weightPerPiece: number
 }
 
 export type LineBreakdownInput = {
