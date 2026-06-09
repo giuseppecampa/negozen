@@ -604,6 +604,8 @@
         "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
+        "chainPack": "Confezione",
+        "chainQty": "Quantità",
         "discount": "Sconto {percent}%",
         "excise": "Accisa",
         "packaging": "Confezione × {size}",

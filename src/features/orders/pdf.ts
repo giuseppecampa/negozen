@@ -16,8 +16,6 @@ const COLORS = {
   text: [11, 11, 11] as [number, number, number],
 }
 
-type BreakdownRow = { label: string; value: string }
-
 export type Translator = (key: string, values?: Record<string, number | string>) => string
 
 export type OrderForPdf = {
@@ -49,48 +47,36 @@ export type RenderOrderPdfParams = {
   tStatus: Translator
 }
 
-function buildBreakdownRows(b: LineBreakdown, t: Translator): BreakdownRow[] {
+function buildBreakdownChain(b: LineBreakdown, t: Translator): string {
   const showPackaging = b.packagingSize > 1
   const showEffective = b.hasDiscount || b.hasExcise || showPackaging
-  const make = (label: string, sign: string, value: string): BreakdownRow => ({
-    label,
-    value: sign ? `${sign} ${value}` : value,
-  })
+  const segments = [formatCurrency(b.price)]
 
-  const rows: BreakdownRow[] = [make(t(`pricePer${b.quantityUnit}`), "", formatCurrency(b.price))]
   if (showPackaging) {
-    rows.push(
-      make(t("packaging", { size: b.packagingSize }), "×", formatCurrency(b.packageBasePrice))
+    segments.push(
+      `× ${b.packagingSize} (${t("chainPack")}) = ${formatCurrency(b.packageBasePrice)}`
     )
   }
   if (b.hasDiscount) {
-    rows.push(
-      make(
-        t("discount", { percent: formatAmount(b.discount ?? 0, 0) }),
-        "-",
-        formatCurrency(b.packageBasePrice - b.packageEffectivePrice)
-      )
+    segments.push(
+      `– ${formatCurrency(b.packageBasePrice - b.packageEffectivePrice)} (${t("discount", { percent: formatAmount(b.discount ?? 0, 0) })})`
     )
   }
   if (b.hasExcise) {
-    rows.push(make(t("excise"), "+", formatCurrency(b.packageExciseAmount)))
+    segments.push(`+ ${formatCurrency(b.packageExciseAmount)} (${t("excise")})`)
   }
   if (showEffective) {
-    rows.push(make(t("preTaxUnit"), "=", formatCurrency(b.packagePreTaxPrice)))
+    segments.push(`= ${formatCurrency(b.packagePreTaxPrice)} (${t("preTaxUnit")})`)
   }
-  rows.push(
-    make(
-      t("quantity", { quantity: formatItemQuantity(b.quantity, b.quantityUnit) }),
-      "=",
-      formatCurrency(b.preTaxLine)
-    )
+  segments.push(
+    `× ${formatItemQuantity(b.quantity, b.quantityUnit)} (${t("chainQty")}) = ${formatCurrency(b.preTaxLine)}`
   )
   if (b.hasVat) {
-    rows.push(
-      make(t("vat", { percent: formatAmount(b.vat ?? 0, 0) }), "+", formatCurrency(b.vatAmount))
+    segments.push(
+      `+ ${formatCurrency(b.vatAmount)} (${t("vat", { percent: formatAmount(b.vat ?? 0, 0) })})`
     )
   }
-  return rows
+  return segments.join(" ")
 }
 
 export function renderOrderPdf({
@@ -138,6 +124,11 @@ export function renderOrderPdf({
   const body: Cell[][] = []
   const breakdownRowIndices = new Set<number>()
 
+  const breakdownPad = { bottom: 2, left: 7, right: 3, top: 2 }
+  const breakdownWidth = pageWidth - margin * 2 - breakdownPad.left - breakdownPad.right
+  doc.setFont("helvetica", "normal")
+  doc.setFontSize(8)
+
   for (const line of order.items) {
     const breakdown = computeLineBreakdown({
       discount: line.discount,
@@ -151,11 +142,11 @@ export function renderOrderPdf({
     })
     const qtyLabel = formatItemQuantity(line.quantity, line.quantityUnit)
     body.push([`${qtyLabel} × ${line.itemName}`, formatCurrency(line.subtotal)])
-    const breakdownRows = buildBreakdownRows(breakdown, tBreakdown)
-    for (const br of breakdownRows) {
-      breakdownRowIndices.add(body.length)
-      body.push([br.label, br.value])
-    }
+    const breakdownLine = doc
+      .splitTextToSize(buildBreakdownChain(breakdown, tBreakdown), breakdownWidth)
+      .join("\n")
+    breakdownRowIndices.add(body.length)
+    body.push([{ colSpan: 2, content: breakdownLine }])
   }
 
   const totalRowIndex = body.length
@@ -172,6 +163,24 @@ export function renderOrderPdf({
       0: { cellWidth: "auto" },
       1: { cellWidth: 32, halign: "right" },
     },
+    didDrawCell: (data) => {
+      if (
+        data.section !== "body" ||
+        data.column.index !== 0 ||
+        !breakdownRowIndices.has(data.row.index)
+      ) {
+        return
+      }
+      const cx = data.cell.x + 3.3
+      const cy = data.cell.y + 3.7
+      doc.setDrawColor(...COLORS.muted)
+      doc.setLineWidth(0.25)
+      doc.circle(cx, cy, 1.4, "S")
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(6)
+      doc.setTextColor(...COLORS.muted)
+      doc.text("i", cx, cy + 0.1, { align: "center", baseline: "middle" })
+    },
     didDrawPage: () => {
       doc.setFont("helvetica", "normal")
       doc.setFontSize(8)
@@ -187,10 +196,10 @@ export function renderOrderPdf({
         data.cell.styles.halign = "right"
       }
       if (data.section === "body" && breakdownRowIndices.has(data.row.index)) {
-        data.cell.styles.fontSize = 8
+        data.cell.styles.fontSize = 9
         data.cell.styles.textColor = COLORS.muted
         data.cell.styles.fillColor = [255, 255, 255]
-        data.cell.styles.cellPadding = { bottom: 1, left: 3, right: 3, top: 1 }
+        data.cell.styles.cellPadding = breakdownPad
       }
       if (data.section === "body" && data.row.index === totalRowIndex) {
         data.cell.styles.fontStyle = "bold"

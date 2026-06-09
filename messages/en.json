@@ -604,6 +604,8 @@
         "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
+        "chainPack": "Pack",
+        "chainQty": "Qty",
         "discount": "Discount {percent}%",
         "excise": "Excise",
         "packaging": "Pack × {size}",
