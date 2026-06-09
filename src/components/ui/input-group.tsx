@@ -1,7 +1,7 @@
 "use client"
 
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "lucide-react"
+import { CircleX } from "lucide-react"
 import * as React from "react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -185,13 +185,13 @@ function InputGroupClearButton({
         role="button"
         tabIndex={0}
       >
-        <X />
+        <CircleX />
       </span>
     )
   }
   return (
     <Button className={className} onClick={onClick} size="icon-xs" variant="ghost">
-      <X />
+      <CircleX />
     </Button>
   )
 }
