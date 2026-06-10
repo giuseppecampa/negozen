@@ -115,8 +115,18 @@ async function cachedItemFilters(searchParams: ItemsSearchParams, tenant: Tenant
     tenantId: tenant.id,
   }
   const [categories, brands, availability, discounts] = await Promise.all([
-    prisma.item.findMany({ distinct: ["category"], select: { category: true }, where }),
-    prisma.item.findMany({ distinct: ["brand"], select: { brand: true }, where }),
+    prisma.item.findMany({
+      distinct: ["category"],
+      orderBy: { category: "asc" },
+      select: { category: true },
+      where,
+    }),
+    prisma.item.findMany({
+      distinct: ["brand"],
+      orderBy: { brand: "asc" },
+      select: { brand: true },
+      where,
+    }),
     prisma.item.findFirst({ select: { id: true }, where: { ...where, available: true } }),
     prisma.item.findFirst({ select: { id: true }, where: { ...where, discount: { not: null } } }),
   ])
