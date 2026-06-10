@@ -145,9 +145,8 @@ async function cachedItemSuggestions(tenant: Tenant) {
       })
     )
   )
-  return suggestions
-    .flatMap((items, i) => items.map((item) => item[fields[i]]))
-    .map((s) => ({ label: s, value: s }))
+  const values = suggestions.flatMap((items, i) => items.map((item) => item[fields[i]]))
+  return [...new Set(values)].map((s) => ({ label: s, value: s }))
 }
 
 export function stripPrices<
