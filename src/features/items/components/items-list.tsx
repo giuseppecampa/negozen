@@ -14,6 +14,7 @@ import { itemsParsers } from "@/features/items/parsers"
 import { PaginatedItems } from "@/features/items/types"
 import { TenantMemberRole } from "@/generated/prisma/browser"
 import { TenantLink } from "@/i18n/tenant-navigation"
+import { useScrollRestoration } from "@/lib/hooks/use-scroll-restoration"
 import { useScrollTopOnKeyChange } from "@/lib/hooks/use-scroll-top-on-key-change"
 import { cn } from "@/utils/tailwind.utils"
 
@@ -26,6 +27,7 @@ function ItemsList({ items, role }: ItemsListProps) {
   const t = useTranslations("features.items.Items")
   const [query] = useQueryStates(itemsParsers)
   useScrollTopOnKeyChange(JSON.stringify(query))
+  const saveScroll = useScrollRestoration("admin-items-scroll")
 
   if (items.rows.length === 0 && role === TenantMemberRole.CUSTOMER) {
     return (
@@ -37,7 +39,12 @@ function ItemsList({ items, role }: ItemsListProps) {
 
   return (
     <div className="flex flex-col">
-      <ul className="grid grid-cols-2 flex-col gap-2 p-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+      <ul
+        className="grid grid-cols-2 flex-col gap-2 p-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6"
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) saveScroll()
+        }}
+      >
         {role === TenantMemberRole.ADMIN && (
           <li className="contents">
             <TenantLink

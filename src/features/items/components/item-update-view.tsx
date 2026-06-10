@@ -51,7 +51,7 @@ function ItemUpdateView({ brands, categories, isPlatformOwner, item }: ItemUpdat
           loading: tActions("updateLoading"),
           success: (result) => {
             checkActionResult(result)
-            router.refresh()
+            router.back()
             return tActions("updated")
           },
         }
