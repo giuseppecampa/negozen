@@ -638,6 +638,10 @@
       },
       "ItemsFiltersDrawer": {
         "clearAll": "Clear all filters",
+        "noResults": "No options found",
+        "searchPlaceholder": "Search options..",
+        "showAll": "Show all ({count})",
+        "showLess": "Show less",
         "showResults": "{count, plural, one {Show 1 result} other {Show # results}}",
         "title": "Refine your search"
       },
