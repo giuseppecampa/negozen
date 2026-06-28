@@ -5,7 +5,10 @@ type UserDisplayNameInput = {
 }
 
 export function getUserDisplayName(user: UserDisplayNameInput) {
-  return [user.name, user.surname, user.businessName]
+  const businessName = user.businessName?.trim()
+  if (businessName) return businessName
+
+  return [user.name, user.surname]
     .map((part) => part?.trim())
     .filter((part): part is string => Boolean(part))
     .join(" ")
