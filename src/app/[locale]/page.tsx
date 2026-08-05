@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation"
 async function Tenants() {
   const tenants = await queryTenants()
   return (
-    <ul className="flex flex-wrap items-start justify-center gap-x-6 gap-y-7 sm:gap-x-8">
+    <ul className="flex min-h-30 flex-wrap items-start justify-center gap-x-6 gap-y-7 sm:gap-x-8">
       {tenants.map((tenant) => (
         <li key={tenant.id}>
           <Link
@@ -98,7 +98,13 @@ export default async function () {
             {t("tagline")}
           </Heading>
         </div>
-        <Suspense fallback={<Loader />}>
+        <Suspense
+          fallback={
+            <div className="flex min-h-30 items-center justify-center">
+              <Loader />
+            </div>
+          }
+        >
           <Tenants />
         </Suspense>
       </main>
