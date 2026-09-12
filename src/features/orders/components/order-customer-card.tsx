@@ -23,7 +23,7 @@ import { RecreateCartButton } from "./recreate-cart-button"
 
 type OrderCustomerCardProps = {
   customerName: string
-  defaultOpen?: boolean
+  defaultOpen: boolean
   order: CustomerOrder
 }
 

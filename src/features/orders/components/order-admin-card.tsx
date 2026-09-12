@@ -26,7 +26,12 @@ import { cn } from "@/utils/tailwind.utils"
 
 import { OrderStatusBadge } from "./order-status-badge"
 
-function OrderAdminCard({ order }: { order: Order }) {
+type OrderAdminCardProps = {
+  defaultOpen: boolean
+  order: Order
+}
+
+function OrderAdminCard({ defaultOpen, order }: OrderAdminCardProps) {
   const t = useTranslations("features.orders.OrderAdminCard")
   const tActions = useTranslations("actions.orders")
   const tEmail = useTranslations("emails.newOrder")
@@ -34,7 +39,7 @@ function OrderAdminCard({ order }: { order: Order }) {
   const tBreakdown = useTranslations("features.items.ItemPriceBreakdown")
   const format = useFormatter()
   const router = useTenantRouter()
-  const [itemsOpen, setItemsOpen] = useState(order.status === OrderStatus.OPEN)
+  const [itemsOpen, setItemsOpen] = useState(defaultOpen)
 
   function handleDownloadPdf() {
     overlay.run(() =>

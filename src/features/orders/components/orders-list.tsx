@@ -28,9 +28,9 @@ function OrdersList({ rows, totalCount, totalPages }: OrdersListProps) {
       ) : (
         <>
           <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {rows.map((order) => (
+            {rows.map((order, index) => (
               <li className="contents" key={order.id}>
-                <OrderAdminCard order={order} />
+                <OrderAdminCard defaultOpen={index === 0} order={order} />
               </li>
             ))}
           </ol>
