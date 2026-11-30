@@ -1,6 +1,6 @@
 import "server-only"
 import { getLocale } from "next-intl/server"
-import { cacheTag } from "next/cache"
+import { cacheLife, cacheTag } from "next/cache"
 import { cache } from "react"
 
 import prisma from "@/clients/prisma.client"
@@ -15,24 +15,28 @@ import { getTenantSlug } from "@/utils/ssr.utils"
 async function cachedAllTenants() {
   "use cache"
   cacheTag(TAGS.TENANTS)
+  cacheLife("tagged")
   return await prisma.tenant.findMany({ orderBy: { createdAt: "desc" } })
 }
 
 async function cachedTenant(slug: string) {
   "use cache"
-  cacheTag(TAGS.TENANT(slug))
+  cacheTag(TAGS.TENANT(slug), TAGS.TENANTS)
+  cacheLife("tagged")
   return await prisma.tenant.findUnique({ where: { isActive: true, slug } })
 }
 
 async function cachedTenantMember(tenantId: string, userId: string) {
   "use cache"
   cacheTag(TAGS.TENANT_MEMBER(tenantId, userId))
+  cacheLife("tagged")
   return await prisma.tenantMember.findUnique({ where: { userId_tenantId: { tenantId, userId } } })
 }
 
 async function cachedTenantById(id: string) {
   "use cache"
   cacheTag(TAGS.TENANTS)
+  cacheLife("tagged")
   return await prisma.tenant.findUnique({ where: { id } })
 }
 
@@ -49,6 +53,7 @@ export async function queryPlatformOwnerTenant(id: string) {
 export async function queryTenants() {
   "use cache"
   cacheTag(TAGS.TENANTS)
+  cacheLife("tagged")
   return await prisma.tenant.findMany({ where: { isActive: true } })
 }
 

@@ -1,5 +1,5 @@
 import "server-only"
-import { cacheTag } from "next/cache"
+import { cacheLife, cacheTag } from "next/cache"
 
 import prisma from "@/clients/prisma.client"
 import { TAGS } from "@/constants/tag.constants"
@@ -12,6 +12,7 @@ import { normalizeItemForAttributes } from "./utils"
 async function cachedItems(searchParams: ItemsSearchParams, tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEMS(tenant.id))
+  cacheLife("tagged")
   const q = searchParams.q.trim()
   const onlyAvailable = getFilterValues(searchParams, "onlyAvailable").length > 0
   const onlyDiscounted = getFilterValues(searchParams, "onlyDiscounted").length > 0
@@ -56,6 +57,7 @@ async function cachedRelatedItems(
 ) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEMS(tenant.id))
+  cacheLife("tagged")
   const where: Prisma.ItemWhereInput = {
     [field]: value,
     id: { not: excludeId },
@@ -71,12 +73,14 @@ async function cachedRelatedItems(
 async function cachedItem(id: string, tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM(tenant.id, id))
+  cacheLife("tagged")
   return await prisma.item.findUnique({ where: { id, tenantId: tenant.id } })
 }
 
 async function cachedItemCategories(tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM_CATEGORIES(tenant.id))
+  cacheLife("tagged")
   return await prisma.item
     .findMany({
       distinct: ["category"],
@@ -90,6 +94,7 @@ async function cachedItemCategories(tenant: Tenant) {
 async function cachedItemBrands(tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM_BRANDS(tenant.id))
+  cacheLife("tagged")
   return await prisma.item
     .findMany({
       distinct: ["brand"],
@@ -103,6 +108,7 @@ async function cachedItemBrands(tenant: Tenant) {
 async function cachedItemFilters(searchParams: ItemsSearchParams, tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM_FILTERS(tenant.id))
+  cacheLife("tagged")
   const q = searchParams.q.trim()
   const where: Prisma.ItemWhereInput = {
     ...(q && {
@@ -145,6 +151,7 @@ async function cachedItemFilters(searchParams: ItemsSearchParams, tenant: Tenant
 async function cachedItemSuggestions(tenant: Tenant) {
   "use cache"
   cacheTag(TAGS.TENANT_ITEM_SUGGESTIONS(tenant.id))
+  cacheLife("tagged")
   const fields = ["category", "brand", "name"] as const
   const suggestions = await Promise.all(
     fields.map((field) =>

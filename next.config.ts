@@ -18,6 +18,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  cacheLife: {
+    tagged: { expire: 60 * 60 * 24 * 7, revalidate: 60 * 60 * 24, stale: 60 * 5 },
+  },
   headers: async () => [{ headers: securityHeaders, source: "/:path*" }],
   images: { unoptimized: true },
   reactCompiler: true,

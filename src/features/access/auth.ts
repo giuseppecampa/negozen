@@ -66,6 +66,7 @@ export const auth = betterAuth({
     }),
   ],
   session: {
+    cookieCache: { enabled: true, maxAge: 60 * 5 },
     expiresIn: 60 * 60 * 24 * 60,
   },
   trustedOrigins: [

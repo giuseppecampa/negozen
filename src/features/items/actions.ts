@@ -30,6 +30,8 @@ function updateTags(tenantId: string, id?: string) {
   updateTag(TAGS.TENANT_ITEMS(tenantId))
   updateTag(TAGS.TENANT_ITEM_CATEGORIES(tenantId))
   updateTag(TAGS.TENANT_ITEM_BRANDS(tenantId))
+  updateTag(TAGS.TENANT_ITEM_FILTERS(tenantId))
+  updateTag(TAGS.TENANT_ITEM_SUGGESTIONS(tenantId))
   if (id) updateTag(TAGS.TENANT_ITEM(tenantId, id))
 }
 
