@@ -617,6 +617,9 @@
         "vat": "VAT {percent}%",
         "weightPerPiece": "{weight} kg/pc"
       },
+      "ItemPriceTag": {
+        "packageSymbol": "pack"
+      },
       "ItemShareButton": {
         "copyLink": "Copy link"
       },

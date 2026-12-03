@@ -617,6 +617,9 @@
         "vat": "IVA {percent}%",
         "weightPerPiece": "{weight} kg/pz"
       },
+      "ItemPriceTag": {
+        "packageSymbol": "confezione"
+      },
       "ItemShareButton": {
         "copyLink": "Copia link"
       },

@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl"
+
 import { Badge } from "@/components/ui/badge"
 import { Text } from "@/components/ui/text"
 import { ITEM_QUANTITY_UNIT_CONFIG } from "@/features/items/constants"
@@ -28,12 +30,14 @@ function ItemPriceTag({
   vat,
   weightPerPiece,
 }: ItemPriceTagProps) {
+  const t = useTranslations("features.items.ItemPriceTag")
   if (price && effectivePrice) {
     const hasPieceWeight = !!weightPerPiece && weightPerPiece > 0
     const cfg = ITEM_QUANTITY_UNIT_CONFIG[hasPieceWeight ? ItemQuantityUnit.KG : quantityUnit]
     const packagePrice = hasPieceWeight ? price : price * packagingSize
     const packageEffectivePrice = hasPieceWeight ? effectivePrice : effectivePrice * packagingSize
-    const unitSuffix = cfg.symbol ? ` /${cfg.symbol}` : ""
+    const unitSymbol = cfg.symbol || (packagingSize > 1 ? t("packageSymbol") : "")
+    const unitSuffix = unitSymbol ? `/${unitSymbol}` : ""
     const textVariants = {
       lg: { effectivePrice: "lead", oldPrice: "helper", vat: "helper" },
       sm: { effectivePrice: "body", oldPrice: "info", vat: "info" },
