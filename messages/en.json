@@ -204,11 +204,13 @@
       "welcome": "Welcome to {name}",
       "tagline": "Browse the catalog, the latest deals and everything you need in one place.",
       "viewAllItems": "Discover all items",
-      "discountedTitle": "Items on sale",
+      "discountedTitle": "Don't miss out.",
       "viewAllDiscounted": "Discover all items on sale",
-      "allCategories": "All categories",
-      "allBrands": "All brands",
-      "info": "Information"
+      "categoriesTitle": "Shop by category.",
+      "brandsTitle": "Shop by brand.",
+      "viewAllBrands": "Discover all brands",
+      "itemsCount": "{count, plural, one {# item} other {# items}}",
+      "info": "We're here for you."
     },
     "AnonymousPrivacy": {
       "title": "Privacy Policy",

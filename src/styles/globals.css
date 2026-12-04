@@ -22,6 +22,20 @@
   --spacing-table-row: var(--height-table-row);
 
   /* Animations */
+  --animate-aurora: aurora 18s ease-in-out infinite;
+  @keyframes aurora {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(2rem, -1.5rem) scale(1.1);
+    }
+    66% {
+      transform: translate(-1.5rem, 1.5rem) scale(0.95);
+    }
+  }
+
   --animate-pulse-fast: pulse-fast 1.75s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   @keyframes pulse-fast {
     0%,
@@ -148,6 +162,13 @@
   --warning-foreground: oklch(0 0 0);
   --highlighted: oklch(0.55 0.22 250);
   --highlighted-foreground: oklch(1 0 0);
+  --category-tile-1: oklch(0.62 0.12 250);
+  --category-tile-2: oklch(0.62 0.12 25);
+  --category-tile-3: oklch(0.62 0.12 285);
+  --category-tile-4: oklch(0.62 0.12 180);
+  --category-tile-5: oklch(0.62 0.12 315);
+  --category-tile-6: oklch(0.62 0.12 215);
+  --category-tile-7: oklch(0.62 0.12 350);
   --border: oklch(0.92 0 0);
   --input: oklch(0.94 0 0);
   --ring: oklch(0.6 0.2 250);
@@ -221,6 +242,13 @@
   --warning-foreground: oklch(0 0 0);
   --highlighted: oklch(0.7 0.17 250);
   --highlighted-foreground: oklch(1 0 0);
+  --category-tile-1: oklch(0.72 0.12 250);
+  --category-tile-2: oklch(0.72 0.12 25);
+  --category-tile-3: oklch(0.72 0.12 285);
+  --category-tile-4: oklch(0.72 0.12 180);
+  --category-tile-5: oklch(0.72 0.12 315);
+  --category-tile-6: oklch(0.72 0.12 215);
+  --category-tile-7: oklch(0.72 0.12 350);
   --border: oklch(0.26 0 0);
   --input: oklch(0.32 0 0);
   --ring: oklch(0.7 0.17 250);

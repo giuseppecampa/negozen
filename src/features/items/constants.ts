@@ -1,5 +1,9 @@
 import { ItemQuantityUnit } from "@/generated/prisma/browser"
 
+export const ITEM_DEFAULT_CATEGORY = "uncategorized"
+
+export const ITEM_DEFAULT_BRAND = "unbranded"
+
 export const ITEM_ATTRIBUTE_KEYS = [
   "excise",
   "maxOrderWeight",

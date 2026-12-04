@@ -204,11 +204,13 @@
       "welcome": "Benvenuti in {name}",
       "tagline": "Scopri il catalogo, le promozioni e tutto ciò che ti serve in un unico posto.",
       "viewAllItems": "Scopri tutti gli articoli",
-      "discountedTitle": "Articoli in promozione",
+      "discountedTitle": "Da non perdere.",
       "viewAllDiscounted": "Scopri tutti gli articoli in promozione",
-      "allCategories": "Tutte le categorie",
-      "allBrands": "Tutti i brand",
-      "info": "Informazioni"
+      "categoriesTitle": "Esplora per categoria.",
+      "brandsTitle": "Scegli il tuo brand.",
+      "viewAllBrands": "Scopri tutti i brand",
+      "itemsCount": "{count, plural, one {# articolo} other {# articoli}}",
+      "info": "Siamo qui per te."
     },
     "AnonymousPrivacy": {
       "title": "Informativa sulla privacy",

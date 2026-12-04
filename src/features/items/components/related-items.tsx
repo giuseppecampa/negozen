@@ -5,6 +5,7 @@ import { Heading } from "@/components/ui/heading"
 import { Separator } from "@/components/ui/separator"
 import { TENANT_ROUTES } from "@/constants/routes.constants"
 import { ITEM_CARD_IMAGE_SIZES, ItemCard } from "@/features/items/components/item-card"
+import { getItemsFiltersHref } from "@/features/items/parsers"
 import { queryRelatedItems } from "@/features/items/queries"
 import { TenantMemberRole } from "@/generated/prisma/client"
 import { TenantLink } from "@/i18n/tenant-navigation"
@@ -28,7 +29,6 @@ function RelatedItems({
   title,
 }: RelatedItemsProps) {
   if (items.length === 0) return null
-  const filtersParam = encodeURIComponent(JSON.stringify([{ id: filterId, value: [filterValue] }]))
   return (
     <section className="flex w-full flex-col gap-6">
       <Separator className="bg-foreground/20" />
@@ -51,7 +51,7 @@ function RelatedItems({
             buttonVariants({ size: "lg", variant: "hero" }),
             "mt-2 self-center whitespace-break-spaces"
           )}
-          href={`${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${filtersParam}`}
+          href={getItemsFiltersHref([{ id: filterId, value: [filterValue] }])}
         >
           {ctaLabel}
           <ArrowRight />

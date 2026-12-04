@@ -7,6 +7,8 @@ import {
 } from "nuqs/server"
 import z from "zod"
 
+import { TENANT_ROUTES } from "@/constants/routes.constants"
+
 export const itemsParsers = {
   filters: parseAsJson(
     z.array(z.object({ id: z.string(), value: z.array(z.string()) }))
@@ -25,6 +27,10 @@ export function getNumberOfAppliedFilters({ filters }: ItemsSearchParams) {
 
 export function getFilterValues({ filters }: ItemsSearchParams, filterId: string) {
   return filters.filter(({ id }) => id === filterId).flatMap(({ value }) => value)
+}
+
+export function getItemsFiltersHref(filters: ItemsSearchParams["filters"]) {
+  return `${TENANT_ROUTES.ANONYMOUS_ITEMS}?filters=${encodeURIComponent(JSON.stringify(filters))}`
 }
 
 export function getSortingValues({ sorting }: ItemsSearchParams) {

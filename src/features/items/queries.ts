@@ -6,6 +6,7 @@ import { TAGS } from "@/constants/tag.constants"
 import { canSeePrices, requireTenant } from "@/features/tenants/queries"
 import { Prisma, Tenant } from "@/generated/prisma/client"
 
+import { ITEM_DEFAULT_BRAND, ITEM_DEFAULT_CATEGORY } from "./constants"
 import { getFilterValues, getSortingValues, ItemsSearchParams } from "./parsers"
 import { normalizeItemForAttributes } from "./utils"
 
@@ -103,6 +104,32 @@ async function cachedItemBrands(tenant: Tenant) {
       where: { tenantId: tenant.id },
     })
     .then((items) => items.map((item) => item.brand))
+}
+
+async function cachedItemCategoryGroups(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_CATEGORIES(tenant.id))
+  cacheLife("tagged")
+  const groups = await prisma.item.groupBy({
+    _count: { _all: true },
+    by: ["category"],
+    orderBy: [{ _count: { category: "desc" } }, { category: "asc" }],
+    where: { category: { notIn: ["", ITEM_DEFAULT_CATEGORY] }, tenantId: tenant.id },
+  })
+  return groups.map((group) => ({ count: group._count._all, value: group.category }))
+}
+
+async function cachedItemBrandGroups(tenant: Tenant) {
+  "use cache"
+  cacheTag(TAGS.TENANT_ITEM_BRANDS(tenant.id))
+  cacheLife("tagged")
+  const groups = await prisma.item.groupBy({
+    _count: { _all: true },
+    by: ["brand"],
+    orderBy: [{ _count: { brand: "desc" } }, { brand: "asc" }],
+    where: { brand: { notIn: ["", ITEM_DEFAULT_BRAND] }, tenantId: tenant.id },
+  })
+  return groups.map((group) => ({ count: group._count._all, value: group.brand }))
 }
 
 async function cachedItemFilters(searchParams: ItemsSearchParams, tenant: Tenant) {
@@ -212,6 +239,14 @@ export async function queryItemCategories() {
 
 export async function queryItemBrands() {
   return cachedItemBrands(await requireTenant())
+}
+
+export async function queryItemCategoryGroups() {
+  return cachedItemCategoryGroups(await requireTenant())
+}
+
+export async function queryItemBrandGroups() {
+  return cachedItemBrandGroups(await requireTenant())
 }
 
 export async function queryItemFilters(searchParams: ItemsSearchParams) {
