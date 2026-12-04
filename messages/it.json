@@ -585,7 +585,7 @@
         "maxOrderWeight": "Peso massimo ordinabile",
         "minOrderWeight": "Peso minimo ordinabile",
         "name": "Nome",
-        "packagingSize": "Pezzi per cartone",
+        "packagingSize": "Pezzi per confezione",
         "pricePerKG": "Prezzo al kg",
         "pricePerPIECE": "Prezzo unitario",
         "quantityUnit": "Unità di vendita",
@@ -606,11 +606,11 @@
         "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
-        "chainPack": "Cartone",
+        "chainPack": "Confezione",
         "chainQty": "Quantità",
         "discount": "Sconto {percent}%",
         "excise": "Accisa",
-        "packaging": "Cartone × {size}",
+        "packaging": "Confezione × {size}",
         "preTaxUnit": "Imponibile",
         "pricePerKG": "Prezzo/kg",
         "pricePerPIECE": "Prezzo/pz",
@@ -620,7 +620,7 @@
         "weightPerPiece": "{weight} kg/pz"
       },
       "ItemPriceTag": {
-        "packageSymbol": "cartone"
+        "packageSymbol": "confezione"
       },
       "ItemShareButton": {
         "copyLink": "Copia link"
