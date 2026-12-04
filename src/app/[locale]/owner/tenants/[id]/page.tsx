@@ -4,6 +4,7 @@ import z from "zod"
 import { PageShell } from "@/components/ui/page-shell"
 import { Text } from "@/components/ui/text"
 import { TenantAttributesCard } from "@/features/tenants/components/tenant-attributes-card"
+import { TenantPriceDisplayCard } from "@/features/tenants/components/tenant-price-display-card"
 import { TenantUpdateView } from "@/features/tenants/components/tenant-update-view"
 import { queryPlatformOwnerTenant } from "@/features/tenants/queries"
 import { PageProps } from "@/lib/types"
@@ -19,6 +20,7 @@ export default async function ({ params }: PageProps) {
       <div className="flex flex-col gap-4 p-4 pt-2">
         <TenantUpdateView key={`${tenant.id}-${tenant.updatedAt}`} tenant={tenant} />
         <TenantAttributesCard enabledAttributes={tenant.enabledAttributes} tenantId={tenant.id} />
+        <TenantPriceDisplayCard priceDisplay={tenant.priceDisplay} tenantId={tenant.id} />
       </div>
     )
   }

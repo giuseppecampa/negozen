@@ -59,7 +59,7 @@ function buildBreakdownChain(b: LineBreakdown, t: Translator): string {
 
   if (showPackaging) {
     segments.push(
-      `× ${b.packagingSize} (${t("chainPack")}) = ${formatCurrency(b.packageBasePrice)}`
+      `× ${b.packagingSize} (${t("chainPack", { quantityUnit: b.quantityUnit })}) = ${formatCurrency(b.packageBasePrice)}`
     )
   }
   if (b.hasDiscount) {

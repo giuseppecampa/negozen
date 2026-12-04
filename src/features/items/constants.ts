@@ -34,6 +34,14 @@ export type ItemQuantityUnitConfig = {
 }
 
 export const ITEM_QUANTITY_UNIT_CONFIG: Record<ItemQuantityUnit, ItemQuantityUnitConfig> = {
+  [ItemQuantityUnit.BOTTLE]: {
+    decimals: 0,
+    defaultMin: 1,
+    inputMode: "numeric",
+    precision: 1,
+    step: 1,
+    symbol: "",
+  },
   [ItemQuantityUnit.KG]: {
     decimals: 1,
     defaultMin: 0.1,

@@ -38,6 +38,12 @@ enum OrderStatus {
 enum ItemQuantityUnit {
   PIECE
   KG
+  BOTTLE
+}
+
+enum TenantPriceDisplay {
+  PACKAGE
+  UNIT
 }
 
 model Tenant {
@@ -53,6 +59,7 @@ model Tenant {
   isActive           Boolean?       @default(false)
   isApprovalRequired Boolean?       @default(false)
   enabledAttributes  String[]       @default([])
+  priceDisplay       TenantPriceDisplay @default(PACKAGE)
   items              Item[]
   invites            TenantInvite[]
   members            TenantMember[]

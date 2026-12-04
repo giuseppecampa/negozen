@@ -435,6 +435,11 @@
           "invalid": "Lo slug può contenere solo lettere minuscole, numeri e trattini",
           "required": "Inserisci lo slug del tenant"
         }
+      },
+      "TenantPriceDisplayCard": {
+        "description": "Per gli articoli venduti in confezioni da più pezzi, mette in evidenza il prezzo del singolo pezzo e mostra il totale della confezione in piccolo.",
+        "title": "Visualizzazione prezzi",
+        "unit": "Prezzo del singolo pezzo"
       }
     },
     "analytics": {
@@ -549,7 +554,8 @@
         "loginRequiredConfirm": "Accedi",
         "loginRequiredDescription": "Per aggiungere articoli al carrello accedi con il tuo numero di telefono.",
         "loginRequiredTitle": "Accesso richiesto",
-        "packagingHint": "{priced, select, yes {{count}pz <unit>× {unitPrice}€/pz</unit>} other {contiene {count} pz}}",
+        "packageTotalHint": "{count} × {unitPrice}€ <unit>= {packagePrice}€/{quantityUnit, select, BOTTLE {cartone} other {confezione}}</unit>",
+        "packagingHint": "{priced, select, yes {{count}{quantityUnit, select, BOTTLE {} other {pz}} <unit>× {unitPrice}€/{quantityUnit, select, BOTTLE {bottiglia} other {pz}}</unit>} other {contiene {count} {quantityUnit, select, BOTTLE {bottiglie} other {pz}}}}",
         "unavailable": "Non disponibile",
         "weightPerPieceHint": "{weightPerPiece} {wUnit}/pz"
       },
@@ -586,9 +592,12 @@
         "minOrderWeight": "Peso minimo ordinabile",
         "name": "Nome",
         "packagingSize": "Pezzi per confezione",
+        "packagingSizeByUnit": "{quantityUnit, select, BOTTLE {Bottiglie per cartone} other {Pezzi per confezione}}",
+        "pricePerBOTTLE": "Prezzo a bottiglia",
         "pricePerKG": "Prezzo al kg",
         "pricePerPIECE": "Prezzo unitario",
         "quantityUnit": "Unità di vendita",
+        "quantityUnitBOTTLE": "A bottiglia",
         "quantityUnitKG": "A peso (kg)",
         "quantityUnitPIECE": "A pezzi",
         "weightPerPiece": "Peso per pezzo",
@@ -606,12 +615,13 @@
         "range": "{min} – {max} kg"
       },
       "ItemPriceBreakdown": {
-        "chainPack": "Confezione",
+        "chainPack": "{quantityUnit, select, BOTTLE {Cartone} other {Confezione}}",
         "chainQty": "Quantità",
         "discount": "Sconto {percent}%",
         "excise": "Accisa",
-        "packaging": "Confezione × {size}",
+        "packaging": "{quantityUnit, select, BOTTLE {Cartone} other {Confezione}} × {size}",
         "preTaxUnit": "Imponibile",
+        "pricePerBOTTLE": "Prezzo/bottiglia",
         "pricePerKG": "Prezzo/kg",
         "pricePerPIECE": "Prezzo/pz",
         "quantity": "Quantità × {quantity}",
@@ -620,7 +630,8 @@
         "weightPerPiece": "{weight} kg/pz"
       },
       "ItemPriceTag": {
-        "packageSymbol": "confezione"
+        "packageSymbol": "{quantityUnit, select, BOTTLE {cartone} other {confezione}}",
+        "pieceSymbol": "{quantityUnit, select, BOTTLE {bottiglia} other {pz}}"
       },
       "ItemShareButton": {
         "copyLink": "Copia link"
@@ -698,10 +709,13 @@
         },
         "quantity": {
           "integer": "Quantità a pezzi: solo numeri interi",
+          "maxBOTTLE": "{value, plural, =1 {Massimo 1 bottiglia} other {Massimo # bottiglie}}",
           "maxKG": "Massimo {value} kg",
           "maxPIECE": "{value, plural, =1 {Massimo 1 pezzo} other {Massimo # pezzi}}",
+          "minBOTTLE": "{value, plural, =1 {Minimo 1 bottiglia} other {Minimo # bottiglie}}",
           "minKG": "Minimo {value} kg",
           "minPIECE": "{value, plural, =1 {Minimo 1 pezzo} other {Minimo # pezzi}}",
+          "precisionBOTTLE": "Quantità a bottiglie: solo numeri interi",
           "precisionKG": "Massimo 1 cifra decimale",
           "precisionPIECE": "Quantità a pezzi: solo numeri interi",
           "required": "Digita la quantità"

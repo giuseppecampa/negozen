@@ -3,25 +3,31 @@
 import { createContext, useContext } from "react"
 
 import { ItemAttributeKey } from "@/features/items/constants"
+import { TenantPriceDisplay } from "@/generated/prisma/browser"
 
 type TenantContextValue = {
   enabledAttributes: ItemAttributeKey[]
+  priceDisplay: TenantPriceDisplay
   slug: string
 }
 
 const TenantContext = createContext<null | TenantContextValue>(null)
 
+type TenantProviderProps = {
+  children: React.ReactNode
+  enabledAttributes: ItemAttributeKey[]
+  priceDisplay: TenantPriceDisplay
+  tenantSlug: string
+}
+
 function TenantProvider({
   children,
   enabledAttributes,
+  priceDisplay,
   tenantSlug,
-}: {
-  children: React.ReactNode
-  enabledAttributes: ItemAttributeKey[]
-  tenantSlug: string
-}) {
+}: TenantProviderProps) {
   return (
-    <TenantContext.Provider value={{ enabledAttributes, slug: tenantSlug }}>
+    <TenantContext.Provider value={{ enabledAttributes, priceDisplay, slug: tenantSlug }}>
       {children}
     </TenantContext.Provider>
   )

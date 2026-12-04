@@ -198,6 +198,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                 readOnly
                 suggestions={[
                   { label: t("quantityUnitPIECE"), value: ItemQuantityUnit.PIECE },
+                  { label: t("quantityUnitBOTTLE"), value: ItemQuantityUnit.BOTTLE },
                   { label: t("quantityUnitKG"), value: ItemQuantityUnit.KG },
                 ]}
               />
@@ -287,7 +288,7 @@ function ItemForm({ brands, categories, form, isPlatformOwner, mode, onSubmit }:
                   <FormInputText
                     className="md:col-span-10 xl:col-span-6"
                     control={form.control}
-                    label={t("packagingSize")}
+                    label={t("packagingSizeByUnit", { quantityUnit })}
                     name="packagingSize"
                     type="number"
                   />

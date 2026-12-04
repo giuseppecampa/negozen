@@ -88,7 +88,7 @@ function ItemPriceBreakdown({ className, ...input }: { className?: string } & Li
       )}
       {showPackaging && (
         <ItemPriceBreakdownRow
-          label={t("packaging", { size: b.packagingSize })}
+          label={t("packaging", { quantityUnit: b.quantityUnit, size: b.packagingSize })}
           sign="×"
           tone="muted"
           value={formatCurrency(b.packageBasePrice)}

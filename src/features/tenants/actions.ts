@@ -13,7 +13,7 @@ import { getUser } from "@/features/access/queries"
 import { CustomerProfileOutput, customerProfileSchema } from "@/features/access/schema"
 import { ItemAttributeKey } from "@/features/items/constants"
 import { tenantRedirect } from "@/features/tenants/utils"
-import { TenantMemberRole, TenantMemberStatus } from "@/generated/prisma/client"
+import { TenantMemberRole, TenantMemberStatus, TenantPriceDisplay } from "@/generated/prisma/client"
 import { redirect } from "@/i18n/navigation"
 import { sendEmail } from "@/services/email.service"
 import { createActionError, parseValues } from "@/utils/action.utils"
@@ -240,4 +240,23 @@ export async function requestTenantMembership(values: CustomerProfileOutput) {
 
   const t = await getTranslations("actions.tenants")
   return { success: t("membershipRequested") }
+}
+
+export async function setTenantPriceDisplay(tenantId: string, priceDisplay: TenantPriceDisplay) {
+  await requirePlatformOwner()
+
+  let slug: string
+  try {
+    const tenant = await prisma.tenant.update({
+      data: { priceDisplay },
+      select: { slug: true },
+      where: { id: tenantId },
+    })
+    slug = tenant.slug
+  } catch (error) {
+    return createActionError(error)
+  }
+
+  updateTag(TAGS.TENANTS)
+  updateTag(TAGS.TENANT(slug))
 }

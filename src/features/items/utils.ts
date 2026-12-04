@@ -1,5 +1,5 @@
 import { MAX_CART_ITEM_QUANTITY } from "@/features/cart/schema"
-import { Item, ItemQuantityUnit } from "@/generated/prisma/browser"
+import { Item, ItemQuantityUnit, TenantPriceDisplay } from "@/generated/prisma/browser"
 import { formatAmount } from "@/utils/format.utils"
 
 import {
@@ -23,6 +23,14 @@ export function getItemPriceUnit(
 ): ItemQuantityUnit {
   if (item.weightPerPiece && item.weightPerPiece > 0) return ItemQuantityUnit.KG
   return item.quantityUnit
+}
+
+export function isUnitPriceDisplayed(
+  item: Pick<Item, "packagingSize" | "weightPerPiece">,
+  priceDisplay: TenantPriceDisplay
+) {
+  const hasPieceWeight = !!item.weightPerPiece && item.weightPerPiece > 0
+  return priceDisplay === TenantPriceDisplay.UNIT && item.packagingSize > 1 && !hasPieceWeight
 }
 
 export function getItemQuantityConstraints(

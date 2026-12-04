@@ -74,6 +74,7 @@ export default async function ({ children }: LayoutProps) {
   return (
     <TenantProvider
       enabledAttributes={tenant.enabledAttributes.filter(isItemAttributeKey)}
+      priceDisplay={tenant.priceDisplay}
       tenantSlug={tenant.slug}
     >
       {canUseCart ? (
