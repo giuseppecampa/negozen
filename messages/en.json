@@ -549,7 +549,7 @@
         "loginRequiredConfirm": "Sign in",
         "loginRequiredDescription": "To add items to the cart, sign in with your phone number.",
         "loginRequiredTitle": "Sign in required",
-        "packagingHint": "{priced, select, yes {{count} × {unitPrice}€ <unit>= {packagePrice}€/pack</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
+        "packagingHint": "{priced, select, yes {{count, plural, one {1 piece} other {# pieces}} <unit>× {unitPrice}€/pc</unit>} other {contains {count, plural, one {1 piece} other {# pieces}}}}",
         "unavailable": "Not available",
         "weightPerPieceHint": "{weightPerPiece} {wUnit}/pc"
       },
@@ -620,7 +620,7 @@
         "weightPerPiece": "{weight} kg/pc"
       },
       "ItemPriceTag": {
-        "pieceSymbol": "pc"
+        "packageSymbol": "pack"
       },
       "ItemShareButton": {
         "copyLink": "Copy link"

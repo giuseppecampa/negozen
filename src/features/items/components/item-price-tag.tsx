@@ -34,7 +34,9 @@ function ItemPriceTag({
   if (price && effectivePrice) {
     const hasPieceWeight = !!weightPerPiece && weightPerPiece > 0
     const cfg = ITEM_QUANTITY_UNIT_CONFIG[hasPieceWeight ? ItemQuantityUnit.KG : quantityUnit]
-    const unitSymbol = cfg.symbol || (packagingSize > 1 ? t("pieceSymbol") : "")
+    const packagePrice = hasPieceWeight ? price : price * packagingSize
+    const packageEffectivePrice = hasPieceWeight ? effectivePrice : effectivePrice * packagingSize
+    const unitSymbol = cfg.symbol || (packagingSize > 1 ? t("packageSymbol") : "")
     const unitSuffix = unitSymbol ? `/${unitSymbol}` : ""
     const textVariants = {
       lg: { effectivePrice: "lead", oldPrice: "helper", vat: "helper" },
@@ -51,7 +53,7 @@ function ItemPriceTag({
       >
         {!!discount && (
           <Text className="leading-none line-through" tone="muted" variant={textVariant.oldPrice}>
-            {`${formatCurrency(price)}${unitSuffix}`}
+            {`${formatCurrency(packagePrice)}${unitSuffix}`}
           </Text>
         )}
         <div className="flex items-center justify-between gap-2">
@@ -59,7 +61,7 @@ function ItemPriceTag({
             className={cn("leading-none", { "font-semibold": size === "sm" })}
             variant={textVariant.effectivePrice}
           >
-            {`${formatCurrency(effectivePrice)}${unitSuffix}`}
+            {`${formatCurrency(packageEffectivePrice)}${unitSuffix}`}
           </Text>
           {!!vat && (
             <Badge

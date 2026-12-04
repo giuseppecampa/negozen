@@ -19,9 +19,6 @@ function ItemPackagingBadge({ item, ...badgeProps }: ItemPackagingBadgeProps) {
     <Badge {...badgeProps}>
       {t.rich("packagingHint", {
         count: item.packagingSize,
-        packagePrice: item.effectivePrice
-          ? formatAmount(item.effectivePrice * item.packagingSize, 2)
-          : "",
         priced: item.effectivePrice && !item.weightPerPiece ? "yes" : "no",
         unit: (chunks) => <Text as="span">{chunks}</Text>,
         unitPrice: item.effectivePrice ? formatAmount(item.effectivePrice, 2) : "",
